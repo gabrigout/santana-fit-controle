@@ -1,0 +1,24 @@
+{
+  // Deploy direto, sem o Workers Builds (npm run deploy:direto).
+  // É o mesmo painel do wrangler.jsonc, com os arquivos do app embutidos no código
+  // (src/worker/embutido). Mantenha os dois arquivos com o mesmo nome, banco e vars.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "santana-fit-controle",
+  "main": "src/worker/embutido/entrada.ts",
+  "workers_dev": true,
+  // Sem versões de teste no deploy direto: elas usariam o mesmo banco da produção.
+  "preview_urls": false,
+  "compatibility_date": "2026-10-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "santana-fit-controle",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "ACCESS_EQUIPE": "santanafit.cloudflareaccess.com",
+    "ACCESS_AUD": "345f912dab140d5287231b137e31dcff72aadd609bba9c67d1c68a6d9daef2d2"
+  },
+  "observability": { "enabled": true }
+}

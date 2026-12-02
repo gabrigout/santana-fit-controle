@@ -24,3 +24,6 @@ npm-debug.log*
 .env
 *.local
 backups/
+
+# Gerado pelo deploy direto (scripts/embutir-app.mjs)
+src/worker/embutido/arquivos.ts

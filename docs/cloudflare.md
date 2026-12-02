@@ -2,7 +2,17 @@
 
 Passo a passo para colocar o painel no ar, na mesma conta Cloudflare do site. Tudo é feito pelo painel da Cloudflare; nenhum comando precisa ser rodado no computador.
 
-> O deploy é **pelo Git**: depois de configurado, cada merge na `main` publica sozinho.
+> Situação em 02/12/2026: o painel já está publicado em `https://santana-fit-controle.santanafit.workers.dev` (deploy direto, abaixo), o banco D1 `santana-fit-controle` existe com as migrations aplicadas, e o Access já tem a equipe `santanafit.cloudflareaccess.com`, o login por código no e-mail e a aplicação "Santana Fit · Painel". Falta: liberar os e-mails (passos 2 e 3) e, quando quiser, ligar o deploy pelo Git (passo 1).
+
+Há duas formas de publicar:
+
+| | Pelo Git (Workers Builds) | Direto (`npm run deploy:direto`) |
+|---|---|---|
+| Quem dispara | cada merge na `main`, sozinho | alguém com um token da Cloudflare |
+| Arquivos do app | enviados como *assets* | embutidos no código do Worker |
+| Configuração | `wrangler.jsonc` | `wrangler.direto.jsonc` |
+
+As duas publicam o mesmo painel, com o mesmo banco. O deploy direto existe porque o ambiente onde o painel foi criado não conseguia enviar os *assets* (o proxy da sessão troca a chave temporária desse envio).
 
 ## 1. Ligar o deploy pelo GitHub (Workers Builds)
 
@@ -26,9 +36,21 @@ Se o segundo passo falhar com erro de permissão, edite o token de API que o Wor
 
 O wrangler está fixado no `package.json` (`wrangler@4.170.0`). Sem isso o Workers Builds usaria o wrangler 3, que foi o que quebrou o build do site.
 
+### Deploy direto
+
+Com um token de API da Cloudflare (permissões *Workers Scripts · Editar* e *D1 · Editar*):
+
+```bash
+CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... npm run deploy:direto
+```
+
+Ele gera o app, embute os arquivos em `src/worker/embutido/arquivos.ts` (fora do Git), aplica as migrations e publica.
+
 ## 2. Proteger o painel com o Cloudflare Access
 
-Enquanto este passo não estiver pronto, o painel responde "Login ainda não configurado" para todo mundo. É de propósito: ele nunca fica aberto.
+> **Já feito pela API**: equipe `santanafit.cloudflareaccess.com`, login por *Código de uso único* e a aplicação "Santana Fit · Painel" cobrindo o `workers.dev` e as URLs de teste. Falta só a **política** com os e-mails (item 3 abaixo). Sem política, o Access barra todo mundo.
+
+Se precisar refazer pelo site da Cloudflare:
 
 1. Cloudflare → **Workers e Pages** → `santana-fit-controle` → **Configurações** → **Domínios e rotas**.
 2. Na linha do `workers.dev`, ligue o **Cloudflare Access**. Isso protege também as URLs de versões de teste (preview).
