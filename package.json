@@ -18,7 +18,8 @@
     "icones": "node scripts/gerar-icones.mjs",
     "tipos": "wrangler types --strict-vars false",
     "verificar": "tsc -b && vitest run",
-    "test": "vitest run"
+    "test": "vitest run",
+    "deploy:direto": "npm run build && node scripts/embutir-app.mjs && wrangler d1 migrations apply DB --remote -c wrangler.direto.jsonc && wrangler deploy -c wrangler.direto.jsonc"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "5.3.0",

@@ -4,6 +4,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "santana-fit-controle",
   "main": "src/worker/index.ts",
+  "workers_dev": true,
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "./dist",
@@ -22,11 +23,10 @@
     }
   ],
   "vars": {
-    // Equipe do Cloudflare Zero Trust, ex.: "minhaequipe.cloudflareaccess.com".
-    // Não é segredo. Enquanto estiver vazio, o painel recusa todo acesso.
-    "ACCESS_EQUIPE": "",
-    // "Application Audience (AUD) Tag" da aplicação do painel no Access. Não é segredo.
-    "ACCESS_AUD": ""
+    // Equipe do Cloudflare Zero Trust. Não é segredo. Se ficar vazio, o painel recusa todo acesso.
+    "ACCESS_EQUIPE": "santanafit.cloudflareaccess.com",
+    // "Application Audience (AUD) Tag" da aplicação "Santana Fit · Painel" no Access. Não é segredo.
+    "ACCESS_AUD": "345f912dab140d5287231b137e31dcff72aadd609bba9c67d1c68a6d9daef2d2"
   },
   "observability": { "enabled": true }
 }
