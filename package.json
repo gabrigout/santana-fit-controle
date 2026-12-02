@@ -1,0 +1,42 @@
+{
+  "name": "santana-fit-controle",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Painel de gestão da Santana Fit: vendas, pedidos, estoque e caixa da loja, feito para o celular.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run build && concurrently -k -n app,worker -c yellow,cyan \"vite build --watch\" \"wrangler dev\"",
+    "build": "vite build",
+    "deploy": "wrangler deploy && wrangler d1 migrations apply DB --remote",
+    "db:migrar": "wrangler d1 migrations apply DB --local",
+    "db:exemplo": "wrangler d1 execute DB --local --file=scripts/exemplo-local.sql",
+    "db:zerar": "rm -rf .wrangler/state/v3/d1 && npm run db:migrar",
+    "bairros:sql": "node scripts/gerar-sql-bairros.mjs",
+    "icones": "node scripts/gerar-icones.mjs",
+    "tipos": "wrangler types --strict-vars false",
+    "verificar": "tsc -b && vitest run",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "5.3.0",
+    "@fontsource/montserrat": "5.3.0",
+    "@hono/zod-validator": "0.9.1",
+    "hono": "4.13.23",
+    "jose": "6.2.19",
+    "lucide-preact": "1.86.0",
+    "preact": "10.29.8",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@babel/core": "7.29.17",
+    "@preact/preset-vite": "2.10.6",
+    "concurrently": "10.1.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.1",
+    "vitest": "4.0.18",
+    "wrangler": "4.170.0"
+  }
+}

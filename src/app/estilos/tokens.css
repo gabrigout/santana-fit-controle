@@ -1,0 +1,91 @@
+/*
+  Santana Fit · tokens visuais do painel
+  As mesmas cores e fontes do site (assets/css/custom.css do santana-fit-site).
+  Para mudar cor ou fonte, mude só aqui.
+*/
+:root {
+  /* Paleta da marca */
+  --sf-ink: #0e0c09;          /* preto da marca: menu, cabeçalho, botões principais */
+  --sf-ink-2: #1a1611;        /* preto de apoio: faixas, cartões no tema escuro */
+  --sf-gold: #c8a35a;         /* dourado champanhe: destaque, ação, série principal dos gráficos */
+  --sf-gold-light: #e7d2a0;   /* dourado claro: texto e ícones sobre preto */
+  --sf-gold-deep: #8a6728;    /* dourado escuro: texto dourado sobre claro (contraste AA) */
+  --sf-paper: #fbf8f3;        /* fundo da página (tema claro) */
+  --sf-cream: #f3ece0;        /* fundo de seções e cartões alternados */
+  --sf-text: #1d1914;         /* texto principal */
+  --sf-muted: #6b6357;        /* texto secundário */
+  --sf-line: #e6ddcd;         /* bordas e divisórias */
+
+  /* Situação: sempre junto de texto ou ícone, nunca só a cor */
+  --sf-bom: #2f7d4f;
+  --sf-atencao: #b7791f;
+  --sf-problema: #b23b2e;
+
+  /* Fontes */
+  --f-titulo: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  --f-texto: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+
+  /* Medidas */
+  --raio: 14px;
+  --raio-pilula: 999px;
+  --toque: 44px;              /* área mínima de toque */
+  --menu-largura: 264px;
+  --barra-inferior: 68px;
+
+  /* Tema claro (padrão) */
+  --fundo: var(--sf-paper);
+  --superficie: #ffffff;
+  --superficie-2: var(--sf-cream);
+  --texto: var(--sf-text);
+  --texto-suave: var(--sf-muted);
+  --linha: var(--sf-line);
+  --destaque: var(--sf-gold);
+  --destaque-texto: var(--sf-gold-deep);
+  --bom: var(--sf-bom);
+  --atencao: var(--sf-atencao);
+  --problema: var(--sf-problema);
+  --serie-comparacao: var(--sf-ink);
+  --resumo-fundo: var(--sf-ink);
+  --resumo-borda: transparent;
+  --sombra: 0 1px 2px rgba(14, 12, 9, 0.05);
+  color-scheme: light;
+}
+
+/* Tema escuro da marca: segue o celular, a não ser que a dona escolha outro. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --fundo: var(--sf-ink);
+    --superficie: var(--sf-ink-2);
+    --superficie-2: #231e17;
+    --texto: var(--sf-cream);
+    --texto-suave: #b3a893;
+    --linha: rgba(231, 210, 160, 0.16);
+    --destaque-texto: var(--sf-gold-light);
+    --bom: #7cc79a;
+    --atencao: #e2a54e;
+    --problema: #e5806f;
+    --serie-comparacao: var(--sf-gold-light);
+    --resumo-fundo: var(--sf-ink-2);
+    --resumo-borda: rgba(200, 163, 90, 0.35);
+    --sombra: none;
+    color-scheme: dark;
+  }
+}
+
+:root[data-tema="escuro"] {
+  --fundo: var(--sf-ink);
+  --superficie: var(--sf-ink-2);
+  --superficie-2: #231e17;
+  --texto: var(--sf-cream);
+  --texto-suave: #b3a893;
+  --linha: rgba(231, 210, 160, 0.16);
+  --destaque-texto: var(--sf-gold-light);
+  --bom: #7cc79a;
+  --atencao: #e2a54e;
+  --problema: #e5806f;
+  --serie-comparacao: var(--sf-gold-light);
+  --resumo-fundo: var(--sf-ink-2);
+  --resumo-borda: rgba(200, 163, 90, 0.35);
+  --sombra: none;
+  color-scheme: dark;
+}
