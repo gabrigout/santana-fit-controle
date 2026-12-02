@@ -1,0 +1,32 @@
+{
+  // Painel de gestão da Santana Fit no Cloudflare Workers.
+  // O Worker (src/worker) responde a API e entrega o app (pasta dist, gerada pelo Vite).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "santana-fit-controle",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Todo pedido passa pelo Worker antes, inclusive os arquivos do app:
+    // assim ninguém recebe nada sem o login do Cloudflare Access ser conferido.
+    "run_worker_first": true,
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      // Sem database_id: no primeiro deploy o wrangler cria o banco com este nome.
+      "database_name": "santana-fit-controle",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Equipe do Cloudflare Zero Trust, ex.: "minhaequipe.cloudflareaccess.com".
+    // Não é segredo. Enquanto estiver vazio, o painel recusa todo acesso.
+    "ACCESS_EQUIPE": "",
+    // "Application Audience (AUD) Tag" da aplicação do painel no Access. Não é segredo.
+    "ACCESS_AUD": ""
+  },
+  "observability": { "enabled": true }
+}

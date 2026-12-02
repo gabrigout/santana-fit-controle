@@ -1,0 +1,26 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Dependências, build e logs
+node_modules/
+dist/
+*.tsbuildinfo
+npm-debug.log*
+
+# Cloudflare (banco local, cache do wrangler e segredos locais)
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# Arquivos locais
+.env
+*.local
+backups/

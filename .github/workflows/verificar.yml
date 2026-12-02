@@ -1,0 +1,26 @@
+name: Verificar
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Tipos e testes
+        run: npm run verificar
+      - name: Build do app
+        run: npm run build
+      - name: Migrations num banco local limpo
+        run: npm run db:migrar

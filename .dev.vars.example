@@ -1,0 +1,9 @@
+# Copie este arquivo para .dev.vars (ele não vai para o Git) e ajuste.
+# Só vale no `wrangler dev`, na sua máquina.
+
+# Liga o login simulado. Nunca coloque esta variável no Cloudflare.
+AMBIENTE=desenvolvimento
+
+# Quem aparece como logado no ambiente local. Use um e-mail de exemplo
+# que exista na tabela usuarios do banco local (veja scripts/exemplo-local.sql).
+DEV_USUARIO_EMAIL=dona@exemplo.com

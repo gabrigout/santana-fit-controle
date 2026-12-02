@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Painel de gestão da Santana Fit: vendas, pedidos, estoque e caixa da loja." />
+    <meta name="theme-color" content="#0e0c09" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Santana Fit" />
+    <title>Controle da loja · Santana Fit</title>
+    <link rel="icon" href="/icones/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/icones/apple-touch-icon.png" />
+    <!-- use-credentials: o manifesto também passa pelo login do Access -->
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
+    <script>
+      // Aplica o tema salvo antes de desenhar a página, para não piscar.
+      try {
+        var t = localStorage.getItem("sf-tema");
+        if (t === "claro" || t === "escuro") document.documentElement.dataset.tema = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>O painel da Santana Fit precisa do JavaScript ligado.</noscript>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

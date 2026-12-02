@@ -1,0 +1,19 @@
+# Changelog
+
+Todas as mudanças relevantes deste projeto ficam registradas aqui.
+O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem as fases do [Roteiro](README.md#roteiro).
+
+## [Não lançado] - F0 · Base
+
+### Adicionado
+- Worker do painel em TypeScript com Hono e Zod, servindo a API (`/api/eu`, `/api/meses`, `/api/resumo`) e o app.
+- Login em duas camadas: Cloudflare Access na frente e conferência do JWT do Access (assinatura, equipe e aplicação) mais a tabela `usuarios` no próprio Worker. Sem configuração, o painel recusa tudo.
+- Banco D1 com migrations: esquema completo (produtos, variações, movimentos de estoque, clientes, pedidos, itens, pagamentos, entregas, despesas, trocas, promoções, configurações, eventos de integração e auditoria), dados públicos da loja e os 89 bairros atendidos com distância e frete.
+- Tela Início no layout do protótipo: frase-resumo do mês, seletor de mês, atalhos e os seis números (vendido, recebido, a receber, despesas, resultado e entregas pendentes), com comparação com o mês anterior e estados vazios.
+- Visual da marca (preto, dourado champanhe e off-white; Cormorant Garamond e Montserrat), tema claro e escuro, menu lateral no computador e barra inferior no celular.
+- App instalável (PWA) com ícone preto e "S" dourado.
+- Telas futuras mostram em que fase chegam e o que vão fazer.
+- Testes (Vitest) das datas no fuso de Belém, do dinheiro, da frase do mês e de todos os casos de login recusado.
+- Dados de exemplo só para o banco local (`npm run db:exemplo`).
+- Documentação: README de vitrine, configuração da Cloudflare e backup (`docs/cloudflare.md`), contrato de integração com o site (`docs/integracao.md`) e decisões (`docs/decisoes.md`).
+- Modelo Spark Admin (ThemeWagon) em `modelo/`, só como referência de layout.

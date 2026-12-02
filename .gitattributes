@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+
+# O modelo Spark Admin é só referência: não entra nas estatísticas de linguagem do GitHub
+modelo/** linguist-vendored
