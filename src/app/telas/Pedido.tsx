@@ -18,6 +18,10 @@ const ACOES: Record<string, string> = {
   "pedido.alterou": "Situação mudou",
   "pedido.cancelou": "Pedido cancelado",
   "entrega.alterou": "Entrega atualizada",
+  "site.pedido_criado": "Cliente fez o pedido no site",
+  "site.pedido_pago": "Pago no site",
+  "site.pedido_estornado": "Estornado no site",
+  "site.pedido_cancelado": "Pagamento cancelado no site",
   desfez: "Mudança desfeita",
 };
 
@@ -91,8 +95,18 @@ export function Pedido({ id }: { id: number }) {
               <div class="total"><dt>Total</dt><dd>{formatarReal(p.total_centavos)}</dd></div>
             </dl>
             <p class="apoio">
-              {p.metodo ? NOME_PAGAMENTO[p.metodo] : "Pagamento"} · {p.status_pagamento === "pago" ? `pago${p.pago_em ? ` em ${dataHoraBelem(p.pago_em)}` : ""}` : p.status_pagamento === "aguardando" ? "a receber" : p.status_pagamento}
+              {p.metodo ? NOME_PAGAMENTO[p.metodo] : "Pagamento"}
+              {p.pagamento?.canal === "infinitepay" && ` no site${p.pagamento.parcelas > 1 ? ` em ${p.pagamento.parcelas}×` : ""}`} ·{" "}
+              {p.status_pagamento === "pago"
+                ? `pago${p.pago_em ? ` em ${dataHoraBelem(p.pago_em)}` : ""}`
+                : p.status_pagamento === "aguardando"
+                  ? p.origem === "site" ? "a cliente ainda não pagou no site" : "a receber"
+                  : p.status_pagamento}
+              {p.pagamento?.comprovante_url && (
+                <> · <a href={p.pagamento.comprovante_url} target="_blank" rel="noopener noreferrer">comprovante</a></>
+              )}
             </p>
+            {p.taxa_pagamento_centavos > 0 && <p class="apoio">Taxa paga: {formatarReal(p.taxa_pagamento_centavos)}</p>}
           </section>
 
           <section class="cartao" aria-labelledby="titulo-cliente">

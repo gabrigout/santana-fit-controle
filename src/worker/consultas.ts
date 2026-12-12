@@ -5,7 +5,11 @@ import type { MesDisponivel } from "../compartilhado/tipos";
 import { montarDemonstrativo, type BaseFinanceira, type CategoriaDespesa } from "../compartilhado/financeiro";
 
 // Pedido cancelado ou estornado não conta como venda.
-export const PEDIDO_VALIDO = "status_pagamento NOT IN ('cancelado', 'estornado')";
+// Pedido que conta como venda. Pedido do site esperando pagamento ainda não é venda: a cliente
+// pode ter desistido no checkout (ele aparece em "Não concluídos").
+export const PEDIDO_VALIDO = "status_pagamento NOT IN ('cancelado', 'estornado') AND (origem <> 'site' OR status_pagamento <> 'aguardando')";
+/** Pedido do site que a cliente começou e não pagou. */
+export const NAO_CONCLUIDO = "origem = 'site' AND status_pagamento = 'aguardando' AND status_logistica <> 'cancelado'";
 
 interface LinhaBase {
   vendas: number | null;
@@ -41,7 +45,7 @@ export async function baseFinanceira(db: D1Database, mes: string): Promise<BaseF
            (SELECT COUNT(*) FROM entregas e JOIN pedidos p ON p.id = e.pedido_id
               WHERE substr(p.data_venda, 1, 7) = ?1 AND p.${PEDIDO_VALIDO} AND e.custo_motoboy_centavos IS NULL) AS entregas_sem_custo,
            (SELECT SUM(total_centavos) FROM pedidos WHERE substr(data_venda, 1, 7) = ?1 AND status_pagamento = 'pago') AS recebido,
-           (SELECT COUNT(*) FROM pedidos WHERE substr(data_venda, 1, 7) = ?1 AND status_pagamento = 'aguardando') AS sem_pagamento,
+           (SELECT COUNT(*) FROM pedidos WHERE substr(data_venda, 1, 7) = ?1 AND status_pagamento = 'aguardando' AND origem <> 'site') AS sem_pagamento,
            (SELECT SUM(valor_centavos) FROM despesas WHERE pago = 1 AND substr(pago_em, 1, 7) = ?1 AND cancelado_em IS NULL) AS despesas_pagas`,
       )
       .bind(mes),

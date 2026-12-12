@@ -15,7 +15,7 @@ Junta num lugar só as vendas do site, do WhatsApp, da loja física e do Instagr
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?logo=cloudflare&logoColor=white)
 ![Cloudflare D1](https://img.shields.io/badge/Cloudflare-D1-f38020?logo=cloudflare&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-instalável-5a0fc8?logo=pwa&logoColor=white)
-![Status](https://img.shields.io/badge/status-F3%20·%20despesas%20e%20financeiro-c8a35a)
+![Status](https://img.shields.io/badge/status-F4%20·%20pedidos%20do%20site-c8a35a)
 
 <img src="docs/prints/computador-inicio.webp" alt="Início do painel no computador, com o resumo do mês e os seis números (dados de exemplo)" width="100%">
 
@@ -33,6 +33,16 @@ Este painel é o lugar único da loja. A dona abre no celular e, em poucos segun
 
 ## Recursos
 
+Pedidos do site (F4):
+
+- **O pedido do site entra sozinho no painel**: o site avisa a cada passo (`pedido.criado`, `pedido.pago`, `pedido.estornado`, `pedido.cancelado`) em `/interno/eventos`, só com o token secreto.
+- **Só vira venda depois de pago**: o estoque baixa na confirmação do pagamento, com a taxa do dia, as parcelas e o comprovante. O estorno devolve as peças.
+- **À prova de repetição**: o mesmo evento duas vezes não faz nada de novo. Se o webhook e a volta da cliente confirmam o mesmo pagamento ao mesmo tempo, o estoque baixa uma vez só (concorrência otimista no D1). "Pago" sem "criado" cria o pedido já pago.
+- **Não concluídos**: quem começou o pedido no site e não pagou aparece numa aba própria (e num aviso no Início), com "Chamar no WhatsApp", "Pagou por fora" e "Desistiu". Não conta como venda.
+- A cliente do site é achada pelo WhatsApp e o bairro pela tabela de frete, para o mapa de vendas (M1).
+
+<img src="docs/prints/computador-nao-concluidos.webp" alt="Pedidos do site não concluídos no computador, com Chamar no WhatsApp, Pagou por fora e Desistiu (dados de exemplo)" width="100%">
+
 Despesas e financeiro (F3):
 
 - **Lucro de verdade**: lucro bruto = vendas − custo das peças − taxas da maquininha − motoboy. Lucro do mês e sobra no caixa, o mês linha a linha comparado ao anterior e avisos quando falta custo, taxa ou valor do motoboy.
@@ -47,7 +57,7 @@ Vendas e pedidos (F2):
 - **Venda de balcão em 2 toques**: tocar no produto e "Salvar venda" (Pix, pago e "levou agora" já vêm marcados). Atacado automático com 3 peças ou mais, crédito +10% e débito +5%, desconto, preço mudado à mão com motivo e frete pela tabela do bairro.
 - **Prévia ao vivo** do total, calculada pela mesma regra que o servidor usa para conferir antes de salvar.
 - **"Só tem N"**: se a venda passar do estoque registrado, o painel avisa e a dona confirma.
-- **Pedidos de todas as origens** (loja, WhatsApp, Instagram e, depois, o site) com os botões "Saiu para entrega", "Marcar entregue", "Cliente retirou", "Recebi o pagamento", WhatsApp da cliente e **romaneio** para imprimir. Cancelar devolve as peças ao estoque e nada é apagado.
+- **Pedidos de todas as origens** (loja, WhatsApp, Instagram e o site) com os botões "Saiu para entrega", "Marcar entregue", "Cliente retirou", "Recebi o pagamento", WhatsApp da cliente e **romaneio** para imprimir. Cancelar devolve as peças ao estoque e nada é apagado.
 - **Entregas do dia** por região e bairro, com link do mapa e frete cobrado × custo do motoboy.
 - **Clientes**: busca por nome ou WhatsApp, histórico, total gasto, quem compra no atacado e quem sumiu há 60 dias.
 - **Lançamentos do mês** e a lista real de pedidos em andamento no Início.
@@ -83,6 +93,12 @@ Base (F0):
 A caminho: fotos pelo celular, o site lendo o catálogo do painel no ar, pedidos do site entrando sozinhos e o mapa de vendas da Grande Belém (veja o [Roteiro](#roteiro)).
 
 ## Telas
+
+| Não concluídos | Pedido pago no site | Aviso no Início |
+|---|---|---|
+| <img src="docs/prints/celular-nao-concluidos.webp" alt="Aba Não concluídos com Pagando agora e Não pagou"> | <img src="docs/prints/celular-pedido-site.webp" alt="Pedido pago no site com Pix no site e histórico do site"> | <img src="docs/prints/celular-inicio-aviso-site.webp" alt="Início avisando que 2 clientes não concluíram o pedido no site"> |
+
+<img src="docs/prints/computador-pedido-site.webp" alt="Pedido do site no computador" width="100%">
 
 | Início com gráficos | Dica do gráfico | Tema escuro |
 |---|---|---|
@@ -224,7 +240,7 @@ Análise sempre por bairro, sem expor clientes.
 - [x] **F2 · Vendas, pedidos e clientes**: venda de balcão em 2 toques, status, romaneio, WhatsApp da cliente, entregas, lançamentos
 - [x] **F3 · Despesas e financeiro**: despesas, contas a pagar, taxas da maquininha, lucro bruto, gráficos do mês
 - [ ] **M1 · Mapa de vendas**: bairros por faixa de frete e vendas por bairro (precisa do R2)
-- [ ] **F4 · Site → painel**: pedidos do site entrando sozinhos e baixando o estoque
+- [ ] **F4 · Site → painel**: `/interno/eventos` pronto no painel ✔ (pedidos, pagamento, estorno, não concluídos); falta o site mandar os eventos
 - [ ] **F6 · Relatórios e extras**: CSV, produtos parados, trocas, backups, anexos
 
 O histórico de versões está no [CHANGELOG](CHANGELOG.md).

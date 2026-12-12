@@ -36,7 +36,8 @@ function Tela({ caminho, usuario }: { caminho: string; usuario: Usuario | null }
   if (caminho === "/categorias") return <Categorias />;
   if (caminho === "/site") return <Site />;
   if (caminho === "/venda") return <NovaVenda />;
-  if (caminho === "/pedidos") return <Pedidos />;
+  if (caminho === "/pedidos") return <Pedidos key="andamento" />;
+  if (caminho === "/pedidos/nao-concluidos") return <Pedidos key="nao-concluidos" aba="nao_concluidos" />;
   const romaneio = caminho.match(/^\/pedidos\/(\d+)\/romaneio$/);
   if (romaneio) return <Romaneio key={caminho} id={Number(romaneio[1])} />;
   const pedido = caminho.match(/^\/pedidos\/(\d+)$/);
@@ -76,7 +77,7 @@ export function App() {
       <main id="conteudo" class="conteudo">
         <AvisoConexao />
         <Tela caminho={caminho} usuario={usuario} />
-        <footer class="rodape">Santana Fit · Controle da loja · versão 0.7</footer>
+        <footer class="rodape">Santana Fit · Controle da loja · versão 0.8</footer>
       </main>
       <BarraInferior caminho={caminhoDoMenu(caminho)} />
       <AvisoFlutuante />

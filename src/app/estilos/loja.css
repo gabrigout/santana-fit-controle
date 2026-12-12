@@ -487,3 +487,20 @@ a.aviso { color: inherit; text-decoration: none; }
 .demonstrativo th:first-child, .demonstrativo td:first-child { padding-left: 16px; min-width: 120px; }
 .demonstrativo th:last-child, .demonstrativo td:last-child { padding-right: 16px; }
 .tabela-lancamentos button.link { margin-top: 4px; font-size: 13px; }
+
+/* ---------- Pedidos do site (F4) ---------- */
+.atalhos .contador {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  margin-left: 8px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--sf-gold);
+  color: var(--sf-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.atalhos button.principal .contador { background: var(--sf-ink); color: var(--sf-gold); }
+.selo.parado { color: var(--atencao); }

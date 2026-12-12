@@ -229,6 +229,20 @@ function AvisoLojaPausada() {
   );
 }
 
+function AvisoNaoConcluidos() {
+  const [qtd, setQtd] = useState(0);
+  useEffect(() => {
+    buscar<unknown[]>("/api/pedidos?situacao=nao_concluidos").then((l) => setQtd(l.length)).catch(() => setQtd(0));
+  }, []);
+  if (!qtd) return null;
+  return (
+    <a class="aviso atencao" href={link("/pedidos/nao-concluidos")}>
+      <CircleAlert size={20} aria-hidden />
+      <span>{qtd === 1 ? "1 cliente começou um pedido no site e não pagou." : `${qtd} clientes começaram um pedido no site e não pagaram.`} Toque para ver e chamar no WhatsApp.</span>
+    </a>
+  );
+}
+
 export function Inicio() {
   const [meses, setMeses] = useState<MesDisponivel[]>([]);
   const [mes, setMes] = useState<string | null>(null);
@@ -257,6 +271,7 @@ export function Inicio() {
       </header>
 
       <AvisoLojaPausada />
+      <AvisoNaoConcluidos />
 
       {erro && (
         <div class="aviso problema" role="alert">
