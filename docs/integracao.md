@@ -1,6 +1,32 @@
 # Integração loja ↔ painel
 
-Como o site da loja (`santana-fit-site`) e o painel (`santana-fit-controle`) vão conversar. É o plano das fases **F4** (pedidos do site → painel) e **F5** (catálogo do painel → site). Nada disto está ligado ainda: hoje as rotas `/interno/*` do painel respondem 404.
+Como o site da loja (`santana-fit-site`) e o painel (`santana-fit-controle`) conversam. O contrato do lado do site está em `docs/painel.md` do site.
+
+| Fase | O quê | Situação |
+|---|---|---|
+| **F5** | catálogo e frete do painel → site (`/interno/catalogo`, `/interno/frete`) | rotas prontas e testadas; falta ligar no ar (abaixo) |
+| **F4** | pedidos do site → painel (`/interno/eventos`) | planejado |
+
+## Ligar no ar (F5)
+
+1. **Token**: um valor longo e aleatório guardado como segredo `INTEGRACAO_TOKEN` nos **dois** Workers (`santana-fit-controle` e `santana-fit-site`). Nunca no repositório, no chat ou em print.
+2. **Service Binding** no `wrangler.jsonc` do site (a linha já está lá, comentada): `"services": [{ "binding": "PAINEL", "service": "santana-fit-controle" }]`, e publicar o site.
+3. **Conferir**: `https://<site>/api/catalogo.js` com o cabeçalho `x-fonte: painel`.
+
+### Teste de aceite (feito localmente em 12/12/2026)
+
+Painel e site (branch `gestao-pelo-painel`) rodando no `wrangler dev`, ligados por `PAINEL_URL` e token, banco local só com as migrations:
+
+| # | Teste | Resultado |
+|---|---|---|
+| 1 | `/interno/catalogo` com o token: o site aceita | 26 de 26 produtos, nenhum descartado, `x-fonte: painel` |
+| 2 | sem token ou com token errado | 401, sem dado nenhum |
+| 3 | catálogo do painel × `produtos.js` do site | igual (produtos, categorias, depoimentos, loja e configurações) |
+| 4 | mudar um preço no painel | apareceu no site em 25 s |
+| 5 | desativar um produto | sumiu do site em até 60 s |
+| 6 | painel fora do ar | o site seguiu respondendo com a última cópia boa (catálogo, páginas e frete) |
+
+Os itens 1, 2 e 3 também rodam a cada mudança em `tests/interno.test.ts` e `tests/catalogo.test.ts`.
 
 ## Como os dois Workers se falam
 
@@ -70,10 +96,17 @@ A confirmação de pagamento pode vir de dois lugares no site: do **webhook** da
 
 ## Catálogo (painel → site)
 
-| Rota | O que devolve |
-|---|---|
-| `GET /interno/catalogo` | produtos ativos, preços, fotos, variações e disponibilidade |
-| `GET /interno/frete` | bairros, distância e frete |
+| Rota | O que devolve | Código |
+|---|---|---|
+| `GET /interno/catalogo` | o objeto `window.SANTANA`: configurações do site, categorias e produtos ativos com foto | `src/worker/catalogo.ts` |
+| `GET /interno/frete` | o formato do `frete.json`: origem, regra e bairros por região | `src/worker/frete.ts` |
+
+- Sem custo, margem, cliente ou pedido: o catálogo é público.
+- `estoque`, `estoquePorTamanho` e `esgotado` só vão quando todos os tamanhos do produto foram contados.
+- Produto sem foto, sem tamanho ativo ou de categoria desativada fica de fora.
+- Depoimentos de exemplo só vão com a demonstração ligada; aviso vencido não vai.
+- Bairros em ordem alfabética do português; regiões na ordem de cadastro (Belém, Icoaraci, Outeiro, Ananindeua, Marituba, Benevides, Mosqueiro).
+- O token é comparado por hash (SHA-256) em tempo constante. Sem o segredo configurado, o painel responde 503 a tudo em `/interno/*`.
 
 - O site guarda a resposta em cache por 60 a 300 segundos (Cache API).
 - **Plano B**: se o painel não responder, o site usa a última versão guardada ou o `produtos.js`.

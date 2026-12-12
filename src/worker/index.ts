@@ -1,6 +1,6 @@
 // Santana Fit · Worker do painel.
 //   /api/*      API do painel (só para quem passou pelo login)
-//   /interno/*  integração com o site (fase F4; por enquanto não existe)
+//   /interno/*  integração com o site, só com o INTEGRACAO_TOKEN (catálogo e frete)
 //   o resto     o app (arquivos de dist/), também só depois do login
 import { Hono } from "hono";
 import { zValidator } from "@hono/zod-validator";
@@ -10,6 +10,7 @@ import { mesesDisponiveis, resumoDoMes } from "./consultas";
 import { mensagemRecusa, paginaRecusa } from "./paginas";
 import { mesAtualBelem, mesValido } from "../compartilhado/datas";
 import loja from "./rotas/loja";
+import interno from "./rotas/interno";
 import type { Contexto } from "./tipos";
 import type { ErroApi } from "../compartilhado/tipos";
 
@@ -24,8 +25,8 @@ app.use("*", async (c, next) => {
   c.header("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
 });
 
-// A integração com o site chega na F4, por Service Binding. Até lá, nada responde aqui.
-app.all("/interno/*", (c) => c.json<ErroApi>({ erro: "Endereço não encontrado." }, 404));
+// Integração com o site (Service Binding + INTEGRACAO_TOKEN), antes do login do Access.
+app.route("/interno", interno);
 
 // Login: tudo daqui para baixo exige um usuário liberado.
 app.use("*", async (c, next) => {
