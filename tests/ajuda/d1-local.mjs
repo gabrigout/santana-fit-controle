@@ -67,3 +67,8 @@ export function catalogoDoSite() {
   const js = readFileSync(new URL("../fixtures/produtos-site.js", import.meta.url), "utf8");
   return JSON.parse(js.slice(js.indexOf("{", js.indexOf("window.SANTANA")), js.lastIndexOf("}") + 1));
 }
+
+/** tests/fixtures/frete-site.json (cópia de assets/data/frete.json do site). */
+export function freteDoSite() {
+  return JSON.parse(readFileSync(new URL("../fixtures/frete-site.json", import.meta.url), "utf8"));
+}

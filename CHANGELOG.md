@@ -3,7 +3,18 @@
 Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem as fases do [Roteiro](README.md#roteiro).
 
-## [Não lançado] - F1 · Produtos e estoque
+## [Não lançado] - F5 · Painel → site
+
+### Adicionado
+- `GET /interno/catalogo` e `GET /interno/frete`, antes do login do Access, só com o `INTEGRACAO_TOKEN` (comparação em tempo constante; sem o segredo, 503). Formatos do contrato do site (`docs/painel.md` do site).
+- `src/worker/frete.ts`: frete por bairro no formato do `frete.json`, texto da regra e cálculo pela regra (para recalcular os bairros quando a regra mudar, fase F5c). Teste: recalcular os 89 bairros dá os valores aprovados.
+- Testes das rotas internas com os mesmos filtros do Worker do site (`tests/interno.test.ts`) e do frete (`tests/frete.test.ts`).
+- Teste de aceite da ligação feito localmente com o Worker do site: os 6 itens aprovados (`docs/integracao.md`).
+
+### Alterado
+- Bairros do frete em ordem alfabética do português (no `frete.json` do site, "Águas Lindas" ficava no fim).
+
+## [0.3.0] - 2026-12-12 - F1 · Produtos e estoque
 
 ### Adicionado
 - Importação do catálogo do site (`scripts/importar-catalogo-site.mjs` → `migrations/0005`): 26 produtos, 9 categorias, fotos e tamanhos, com estoque "não contado" e custo em branco.

@@ -1,0 +1,486 @@
+{
+ "origem": "Tv. Estrela, 604, Pedreira, Belém-PA, CEP 66083-280",
+ "regra": "Até 500 m grátis; de 500 m a 1 km R$ 3,00; cada km a mais +R$ 1,30 até 10 km, +R$ 0,90 de 11 a 20 km e +R$ 0,80 acima de 20 km. Mosqueiro a combinar. Distância de carro da loja ao centro do bairro (OpenStreetMap).",
+ "regioes": [
+  {
+   "nome": "Belém",
+   "bairros": [
+    {
+     "nome": "Aurá",
+     "km": 15.8,
+     "frete": 20.1
+    },
+    {
+     "nome": "Barreiro",
+     "km": 3.1,
+     "frete": 6.9
+    },
+    {
+     "nome": "Batista Campos",
+     "km": 5.7,
+     "frete": 9.5
+    },
+    {
+     "nome": "Bengui",
+     "km": 14.0,
+     "frete": 18.3
+    },
+    {
+     "nome": "Cabanagem",
+     "km": 10.9,
+     "frete": 15.6
+    },
+    {
+     "nome": "Campina",
+     "km": 5.2,
+     "frete": 9.5
+    },
+    {
+     "nome": "Canudos",
+     "km": 4.7,
+     "frete": 8.2
+    },
+    {
+     "nome": "Castanheira",
+     "km": 7.3,
+     "frete": 12.1
+    },
+    {
+     "nome": "Cidade Velha",
+     "km": 6.9,
+     "frete": 10.8
+    },
+    {
+     "nome": "Condor",
+     "km": 6.2,
+     "frete": 10.8
+    },
+    {
+     "nome": "Coqueiro",
+     "km": 14.4,
+     "frete": 19.2
+    },
+    {
+     "nome": "Cremação",
+     "km": 4.7,
+     "frete": 8.2
+    },
+    {
+     "nome": "Curió-Utinga",
+     "km": 11.8,
+     "frete": 16.5
+    },
+    {
+     "nome": "Fátima",
+     "km": 3.1,
+     "frete": 6.9
+    },
+    {
+     "nome": "Guamá",
+     "km": 6.5,
+     "frete": 10.8
+    },
+    {
+     "nome": "Guanabara",
+     "km": 10.2,
+     "frete": 15.6
+    },
+    {
+     "nome": "Jurunas",
+     "km": 7.0,
+     "frete": 10.8
+    },
+    {
+     "nome": "Mangueirão",
+     "km": 9.7,
+     "frete": 14.7
+    },
+    {
+     "nome": "Maracangalha",
+     "km": 4.0,
+     "frete": 6.9
+    },
+    {
+     "nome": "Marambaia",
+     "km": 6.1,
+     "frete": 10.8
+    },
+    {
+     "nome": "Marco",
+     "km": 3.1,
+     "frete": 6.9
+    },
+    {
+     "nome": "Miramar",
+     "km": 4.8,
+     "frete": 8.2
+    },
+    {
+     "nome": "Montese",
+     "km": 5.1,
+     "frete": 9.5
+    },
+    {
+     "nome": "Nazaré",
+     "km": 4.8,
+     "frete": 8.2
+    },
+    {
+     "nome": "Parque Verde",
+     "km": 12.7,
+     "frete": 17.4
+    },
+    {
+     "nome": "Pedreira",
+     "km": 1.4,
+     "frete": 4.3
+    },
+    {
+     "nome": "Pratinha",
+     "km": 9.5,
+     "frete": 14.7
+    },
+    {
+     "nome": "Reduto",
+     "km": 3.4,
+     "frete": 6.9
+    },
+    {
+     "nome": "Sacramenta",
+     "km": 0.8,
+     "frete": 3.0
+    },
+    {
+     "nome": "Souza",
+     "km": 7.9,
+     "frete": 12.1
+    },
+    {
+     "nome": "São Brás",
+     "km": 4.2,
+     "frete": 8.2
+    },
+    {
+     "nome": "São Clemente",
+     "km": 12.2,
+     "frete": 17.4
+    },
+    {
+     "nome": "Tapanã",
+     "km": 15.4,
+     "frete": 20.1
+    },
+    {
+     "nome": "Telégrafo",
+     "km": 1.7,
+     "frete": 4.3
+    },
+    {
+     "nome": "Terra Firme",
+     "km": 5.9,
+     "frete": 9.5
+    },
+    {
+     "nome": "Umarizal",
+     "km": 3.2,
+     "frete": 6.9
+    },
+    {
+     "nome": "Una",
+     "km": 12.0,
+     "frete": 16.5
+    },
+    {
+     "nome": "Universitário",
+     "km": 7.4,
+     "frete": 12.1
+    },
+    {
+     "nome": "Val-de-Cães",
+     "km": 7.6,
+     "frete": 12.1
+    },
+    {
+     "nome": "Águas Lindas",
+     "km": 15.7,
+     "frete": 20.1
+    }
+   ]
+  },
+  {
+   "nome": "Icoaraci",
+   "bairros": [
+    {
+     "nome": "Agulha",
+     "km": 18.6,
+     "frete": 22.8
+    },
+    {
+     "nome": "Campina de Icoaraci",
+     "km": 19.9,
+     "frete": 23.7
+    },
+    {
+     "nome": "Cruzeiro",
+     "km": 18.3,
+     "frete": 22.8
+    },
+    {
+     "nome": "Maracacuera",
+     "km": 23.6,
+     "frete": 26.9
+    },
+    {
+     "nome": "Paracuri",
+     "km": 17.9,
+     "frete": 21.9
+    },
+    {
+     "nome": "Parque Guajará",
+     "km": 22.0,
+     "frete": 25.3
+    },
+    {
+     "nome": "Ponta Grossa",
+     "km": 17.7,
+     "frete": 21.9
+    },
+    {
+     "nome": "Tenoné",
+     "km": 17.1,
+     "frete": 21.9
+    },
+    {
+     "nome": "Águas Negras",
+     "km": 22.8,
+     "frete": 26.1
+    }
+   ]
+  },
+  {
+   "nome": "Outeiro",
+   "bairros": [
+    {
+     "nome": "Brasília",
+     "km": 20.9,
+     "frete": 24.5
+    },
+    {
+     "nome": "Itaiteua",
+     "km": 26.9,
+     "frete": 29.3
+    },
+    {
+     "nome": "São João do Outeiro",
+     "km": 24.3,
+     "frete": 27.7
+    },
+    {
+     "nome": "Água Boa",
+     "km": 26.1,
+     "frete": 29.3
+    }
+   ]
+  },
+  {
+   "nome": "Ananindeua",
+   "bairros": [
+    {
+     "nome": "40 Horas",
+     "km": 15.4,
+     "frete": 20.1
+    },
+    {
+     "nome": "Atalaia",
+     "km": 9.6,
+     "frete": 14.7
+    },
+    {
+     "nome": "Aurá",
+     "km": 17.0,
+     "frete": 21.0
+    },
+    {
+     "nome": "Centro",
+     "km": 13.8,
+     "frete": 18.3
+    },
+    {
+     "nome": "Cidade Nova",
+     "km": 14.6,
+     "frete": 19.2
+    },
+    {
+     "nome": "Coqueiro",
+     "km": 12.9,
+     "frete": 17.4
+    },
+    {
+     "nome": "Curuçambá",
+     "km": 20.6,
+     "frete": 24.5
+    },
+    {
+     "nome": "Distrito Industrial",
+     "km": 21.3,
+     "frete": 25.3
+    },
+    {
+     "nome": "Elcione Barbalho",
+     "km": 11.0,
+     "frete": 15.6
+    },
+    {
+     "nome": "Geraldo Palmeira",
+     "km": 17.7,
+     "frete": 21.9
+    },
+    {
+     "nome": "Guajará",
+     "km": 16.6,
+     "frete": 21.0
+    },
+    {
+     "nome": "Heliolândia",
+     "km": 19.5,
+     "frete": 23.7
+    },
+    {
+     "nome": "Icuí-Guajará",
+     "km": 18.2,
+     "frete": 22.8
+    },
+    {
+     "nome": "Jaderlândia",
+     "km": 10.3,
+     "frete": 15.6
+    },
+    {
+     "nome": "Jiboia Branca",
+     "km": 14.4,
+     "frete": 19.2
+    },
+    {
+     "nome": "Júlia Seffer",
+     "km": 14.2,
+     "frete": 19.2
+    },
+    {
+     "nome": "Levilândia",
+     "km": 13.4,
+     "frete": 18.3
+    },
+    {
+     "nome": "Maguari",
+     "km": 17.5,
+     "frete": 21.9
+    },
+    {
+     "nome": "PAAR",
+     "km": 18.6,
+     "frete": 22.8
+    },
+    {
+     "nome": "Providência",
+     "km": 13.4,
+     "frete": 18.3
+    },
+    {
+     "nome": "Águas Brancas",
+     "km": 17.5,
+     "frete": 21.9
+    },
+    {
+     "nome": "Águas Lindas",
+     "km": 13.2,
+     "frete": 18.3
+    }
+   ]
+  },
+  {
+   "nome": "Marituba",
+   "bairros": [
+    {
+     "nome": "Almir Gabriel",
+     "km": 22.7,
+     "frete": 26.1
+    },
+    {
+     "nome": "Centro",
+     "km": 19.9,
+     "frete": 23.7
+    },
+    {
+     "nome": "Decouville",
+     "km": 20.7,
+     "frete": 24.5
+    },
+    {
+     "nome": "Dom Aristides",
+     "km": 19.7,
+     "frete": 23.7
+    },
+    {
+     "nome": "Mirizal",
+     "km": 20.0,
+     "frete": 23.7
+    },
+    {
+     "nome": "Nova Marituba",
+     "km": 22.5,
+     "frete": 26.1
+    },
+    {
+     "nome": "Pedreirinha",
+     "km": 17.7,
+     "frete": 21.9
+    },
+    {
+     "nome": "São João",
+     "km": 17.1,
+     "frete": 21.9
+    },
+    {
+     "nome": "Uriboca",
+     "km": 18.7,
+     "frete": 22.8
+    }
+   ]
+  },
+  {
+   "nome": "Benevides",
+   "bairros": [
+    {
+     "nome": "Centro",
+     "km": 29.3,
+     "frete": 31.7
+    }
+   ]
+  },
+  {
+   "nome": "Mosqueiro",
+   "bairros": [
+    {
+     "nome": "Chapéu Virado",
+     "km": 69.3,
+     "frete": null
+    },
+    {
+     "nome": "Farol",
+     "km": 70.8,
+     "frete": null
+    },
+    {
+     "nome": "Maracajá",
+     "km": 73.7,
+     "frete": null
+    },
+    {
+     "nome": "Vila",
+     "km": 66.2,
+     "frete": null
+    }
+   ]
+  }
+ ]
+}

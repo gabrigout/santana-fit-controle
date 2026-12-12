@@ -96,7 +96,11 @@ O e-mail precisa estar **nos dois lugares**: na política do Access e na tabela 
 - Com um e-mail liberado no Access mas fora da tabela `usuarios`: o painel mostra "Este e-mail não tem acesso".
 - Com o e-mail liberado: abre o Início.
 
-## 5. Backup e restauração
+## 5. Ligar o site ao painel (F5)
+
+O passo a passo e o teste de aceite estão em [integracao.md](integracao.md#ligar-no-ar-f5). Resumo: o mesmo segredo `INTEGRACAO_TOKEN` nos dois Workers (Workers e Pages → o Worker → Configurações → Variáveis e segredos → Adicionar → tipo *Segredo*) e o Service Binding `PAINEL` no `wrangler.jsonc` do site.
+
+## 6. Backup e restauração
 
 O D1 guarda um histórico automático (Time Travel) que permite voltar o banco a um momento do passado. Além disso, vale guardar uma cópia fora da Cloudflare de tempos em tempos.
 

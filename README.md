@@ -94,7 +94,7 @@ flowchart LR
   cliente(["Cliente no celular"]) --> site["Site da loja<br/>Worker santana-fit-site"]
   site -->|link de pagamento| ip["InfinitePay"]
   ip -.->|webhook| site
-  site == "Service Binding<br/>/interno/* + token (F4)" ==> painel
+  site == "Service Binding + token<br/>/interno/catalogo e /interno/frete" ==> painel
   dona(["Dona da loja<br/>e administrador"]) --> access["Cloudflare Access<br/>código por e-mail"]
   access --> painel["Painel<br/>Worker santana-fit-controle"]
   painel --> d1[("D1<br/>pedidos, estoque,<br/>clientes, caixa")]
@@ -102,7 +102,7 @@ flowchart LR
 ```
 
 - **Um Worker só** entrega o app e responde a API (`/api/*`). Todo pedido passa pelo Worker antes, inclusive os arquivos do app, e nada sai sem login válido.
-- **O site conversa com o painel por Service Binding** (Worker para Worker, dentro da Cloudflare), sem passar pela internet pública nem pelo login. Contrato dos eventos em [docs/integracao.md](docs/integracao.md).
+- **O site conversa com o painel por Service Binding** (Worker para Worker, dentro da Cloudflare), sem passar pela internet pública nem pelo login, e com um token secreto. O site lê daqui o catálogo e o frete, com cache de 60 s e plano B se o painel cair. Contrato e teste de aceite em [docs/integracao.md](docs/integracao.md).
 - **Uma fonte da verdade por dado**: o painel é dono de produtos, estoque, pedidos, clientes, despesas e configurações.
 
 Decisões e motivos em [docs/decisoes.md](docs/decisoes.md).
@@ -167,7 +167,7 @@ Análise sempre por bairro, sem expor clientes.
 - [x] **F0 · Base**: Worker + Hono + D1 com migrations, login com Access, Início no layout do protótipo, PWA, testes e deploy
 - [x] **F1 · Produtos e estoque**: os 26 produtos do site importados, categorias, tamanhos, movimentos, alertas, auditoria e desfazer
 - [ ] **F1b · Fotos**: enviar do celular, reduzir no aparelho, ordenar, guardar no R2
-- [ ] **F5 · Painel → site**: `/interno/catalogo` e `/interno/frete` com token, e o site lendo daqui
+- [ ] **F5 · Painel → site**: `/interno/catalogo` e `/interno/frete` com token ✔ (aceite local aprovado); falta ligar o site no ar
 - [ ] **F5b · Site**: aviso do topo, pausar a loja, textos, depoimentos, regra de cartão e atacado, demonstração
 - [ ] **F5c · Frete e promoções**
 - [ ] **F2 · Vendas, pedidos e clientes**: venda em menos de 30 s, status, romaneio, WhatsApp da cliente
