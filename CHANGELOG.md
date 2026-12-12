@@ -3,7 +3,15 @@
 Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem as fases do [Roteiro](README.md#roteiro).
 
-## [Não lançado] - F5c · Frete e equipe
+## [Não lançado] - F6a · Relatórios
+
+### Adicionado
+- **Relatórios** deixa de ser "em breve": vendas e ticket médio do mês, mais vendidos (top 10), formas de pagamento, origem das vendas e pedidos por bairro.
+- **Produtos parados**: sem venda há 30, 60 ou 90 dias, com peça em estoque ou ainda sem contagem. Produto recém-cadastrado só vira "parado" depois do prazo.
+- **Exportar CSV** de vendas e de despesas do mês (`/api/relatorios/vendas.csv`, `/api/relatorios/despesas.csv`): separador `;`, vírgula decimal, BOM UTF-8, texto que começa com `=`, `+`, `-` ou `@` recebe aspa para o Excel não ler como fórmula. O CSV de vendas não leva nome, WhatsApp nem endereço de cliente.
+- 9 testes novos (168 no total).
+
+## [0.9.0] - F5c · Frete, equipe e promoções
 
 ### Adicionado
 - **Configurações** deixa de ser "em breve": atalhos para Frete, Equipe, Site da loja e taxas da maquininha.

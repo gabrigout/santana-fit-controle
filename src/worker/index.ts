@@ -14,6 +14,7 @@ import interno from "./rotas/interno";
 import siteRotas from "./rotas/site";
 import configuracoesRotas from "./rotas/configuracoes";
 import promocoesRotas from "./rotas/promocoes";
+import relatoriosRotas from "./rotas/relatorios";
 import vendasRotas from "./rotas/vendas";
 import financeiroRotas from "./rotas/financeiro";
 import type { Contexto } from "./tipos";
@@ -75,6 +76,7 @@ api.route("/", loja);
 api.route("/", siteRotas);
 api.route("/", configuracoesRotas);
 api.route("/", promocoesRotas);
+api.route("/", relatoriosRotas);
 api.route("/", vendasRotas);
 api.route("/", financeiroRotas);
 
