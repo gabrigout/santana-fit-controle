@@ -9,9 +9,9 @@ import { AcessoRecusado, identificar } from "./acesso";
 import { mesesDisponiveis, resumoDoMes } from "./consultas";
 import { mensagemRecusa, paginaRecusa } from "./paginas";
 import { mesAtualBelem, mesValido } from "../compartilhado/datas";
-import type { ErroApi, Usuario } from "../compartilhado/tipos";
-
-type Contexto = { Bindings: Env; Variables: { usuario: Usuario } };
+import loja from "./rotas/loja";
+import type { Contexto } from "./tipos";
+import type { ErroApi } from "../compartilhado/tipos";
 
 const app = new Hono<Contexto>();
 
@@ -64,6 +64,8 @@ api.get(
     return c.json(await resumoDoMes(c.env.DB, mes));
   },
 );
+
+api.route("/", loja);
 
 api.notFound((c) => c.json<ErroApi>({ erro: "Endereço não encontrado." }, 404));
 

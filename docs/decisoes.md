@@ -40,3 +40,21 @@ O Vitest 4.1 dispara um erro interno do npm 10 (`Cannot read properties of null 
 
 ### 12. Deploy direto com os arquivos embutidos (F0)
 O envio de *assets* do wrangler usa uma chave temporária no cabeçalho `Authorization`, e o proxy do ambiente onde o painel foi criado troca esse cabeçalho pelo token da conta, o que faz o envio falhar. A saída foi uma segunda entrada (`src/worker/embutido/entrada.ts` + `wrangler.direto.jsonc`) que embute os arquivos do app no código do Worker e entrega o mesmo `index.ts` com um `ASSETS` próprio. São 271 KB, bem abaixo do limite do Worker. O deploy pelo Git continua sendo o caminho normal.
+
+### 13. O catálogo nasce igual ao do site (F1)
+Os produtos foram importados do `produtos.js` do site por um script que gera uma migration. `tests/catalogo.test.ts` remonta o catálogo a partir do banco e compara com uma cópia do `produtos.js` (`tests/fixtures/`): ids, preços, atacado, tamanhos, fotos, categorias, destaque, depoimentos e loja. Assim, no dia em que o site passar a ler o painel, nada muda para a cliente.
+
+### 14. Tamanho vazio = sem escolha de tamanho (F1)
+A perfumaria não tem tamanho (`tamanhos: []` no site). No painel ela tem uma variação com tamanho `''`, que guarda o estoque e vira `[]` no catálogo. A categoria do produto continua sendo o nome (texto), como no site; renomear uma categoria atualiza os produtos no mesmo passo.
+
+### 15. Depoimentos de exemplo marcados (F1)
+Os 3 depoimentos fictícios do modo demonstração foram importados com `exemplo = 1`. Eles só vão para o site enquanto a demonstração estiver ligada; desligada, só saem os reais.
+
+### 16. Estoque: contagem, entrada e ajuste (F1)
+"Contar" grava o número exato (o movimento guarda a diferença, ex.: "Contagem: 3 → 5"); o − / + grava um ajuste de 1 com motivo; a entrada guarda fornecedor e custo. O saldo da variação é sempre a soma dos movimentos. Contar zero num tamanho "não contado" marca como contado sem criar movimento (não houve mudança de peças).
+
+### 17. Desfazer só a mudança mais recente (F1)
+Cada mudança devolve o id da auditoria. Desfazer só vale para a mudança mais recente daquele produto, categoria ou tamanho, para não apagar o que veio depois. No estoque, só desfaz se o saldo ainda for o mesmo (uma venda no meio impede). Desfazer também fica registrado.
+
+### 18. Testes com SQLite do Node (F1)
+`tests/ajuda/d1-local.mjs` usa o `node:sqlite` com a mesma interface do D1 e roda todas as migrations. Os testes da API chamam o Worker de verdade, sem servidor. O `@cloudflare/vitest-pool-workers` exigiria o Vitest 4.1, que esbarra no erro do npm da decisão 11.

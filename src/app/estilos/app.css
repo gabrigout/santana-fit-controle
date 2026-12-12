@@ -158,6 +158,8 @@ textarea {
     display: grid;
     grid-template-columns: var(--menu-largura) 1fr;
     padding-bottom: 0;
+    /* O preto do menu vai até o fim da página, mesmo em telas longas. */
+    background: linear-gradient(to right, var(--sf-ink) var(--menu-largura), var(--fundo) var(--menu-largura));
   }
 
   .topo,
@@ -659,6 +661,11 @@ textarea {
 
 .aviso button {
   margin-left: auto;
+}
+
+.aviso > svg {
+  flex: none;
+  margin-top: 2px;
 }
 
 .esqueleto {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diaEMes, hojeBelem, mesAnterior, mesAtualBelem, mesValido, nomeDoMes } from "../src/compartilhado/datas";
+import { dataHoraBelem, diaEMes, hojeBelem, mesAnterior, mesAtualBelem, mesValido, nomeDoMes } from "../src/compartilhado/datas";
 
 describe("datas no fuso de Belém (UTC−3)", () => {
   it("às 23h de Belém ainda é o mesmo dia, mesmo já sendo o dia seguinte em UTC", () => {
@@ -28,5 +28,6 @@ describe("datas no fuso de Belém (UTC−3)", () => {
     expect(nomeDoMes("2026-12")).toBe("dezembro de 2026");
     expect(nomeDoMes("2027-03")).toBe("março de 2027");
     expect(diaEMes("2026-12-02")).toBe("02/12");
+    expect(dataHoraBelem("2026-12-03T02:30:00.000Z")).toBe("02/12 23:30");
   });
 });
