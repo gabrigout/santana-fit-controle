@@ -176,6 +176,20 @@ function Secoes({ resumo }: { resumo: Resumo }) {
   );
 }
 
+function AvisoLojaPausada() {
+  const [pausada, setPausada] = useState(false);
+  useEffect(() => {
+    buscar<{ pausada: boolean }>("/api/site").then((s) => setPausada(s.pausada)).catch(() => setPausada(false));
+  }, []);
+  if (!pausada) return null;
+  return (
+    <a class="aviso problema" href={link("/site")}>
+      <CircleAlert size={20} aria-hidden />
+      <span>A loja está pausada no site: ninguém consegue comprar. Toque para reabrir.</span>
+    </a>
+  );
+}
+
 export function Inicio() {
   const [meses, setMeses] = useState<MesDisponivel[]>([]);
   const [mes, setMes] = useState<string | null>(null);
@@ -202,6 +216,8 @@ export function Inicio() {
           </div>
         )}
       </header>
+
+      <AvisoLojaPausada />
 
       {erro && (
         <div class="aviso problema" role="alert">

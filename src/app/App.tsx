@@ -15,6 +15,7 @@ import { Estoque } from "./telas/Estoque";
 import { Produtos } from "./telas/Produtos";
 import { ProdutoEditar } from "./telas/ProdutoEditar";
 import { Categorias } from "./telas/Categorias";
+import { Site } from "./telas/Site";
 import type { Usuario } from "../compartilhado/tipos";
 
 function Tela({ caminho, usuario }: { caminho: string; usuario: Usuario | null }) {
@@ -23,6 +24,7 @@ function Tela({ caminho, usuario }: { caminho: string; usuario: Usuario | null }
   if (caminho === "/produtos") return <Produtos />;
   if (caminho.startsWith("/produtos/")) return <ProdutoEditar key={caminho} id={decodeURIComponent(caminho.slice("/produtos/".length))} />;
   if (caminho === "/categorias") return <Categorias />;
+  if (caminho === "/site") return <Site />;
   const rota = rotaDoCaminho(caminho);
   if (rota?.fase) return <EmBreve rota={rota} />;
   return <Inicio />;

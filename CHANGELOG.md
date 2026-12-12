@@ -3,7 +3,18 @@
 Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem as fases do [Roteiro](README.md#roteiro).
 
-## [Não lançado] - F5 · Painel → site
+## [Não lançado] - F5b · Site pelo painel
+
+### Adicionado
+- Tela **Site da loja**: pausar e reabrir a loja (com mensagem), aviso do topo com data para acabar, endereço, e-mail, "sobre a loja" e WhatsApp, atacado mínimo e acréscimo do cartão pelo site, depoimentos (adicionar, esconder) e modo demonstração.
+- API `GET/PATCH /api/site` e `POST/PATCH /api/depoimentos`, com Zod, auditoria (`configuracao.alterou`, `depoimento.criou`, `depoimento.alterou`) e desfazer.
+- Faixa no Início quando a loja está pausada no site.
+- Testes da tela Site conferidos pelo catálogo que vai ao site (`tests/site.test.ts`, 64 testes no total).
+
+### Regras
+- A demonstração só desliga com um endereço real (sem "exemplo"); os depoimentos de exemplo não podem ser editados, só escondidos.
+
+## [0.4.0] - 2026-12-12 - F5 · Painel → site
 
 ### Adicionado
 - `GET /interno/catalogo` e `GET /interno/frete`, antes do login do Access, só com o `INTEGRACAO_TOKEN` (comparação em tempo constante; sem o segredo, 503). Formatos do contrato do site (`docs/painel.md` do site).
