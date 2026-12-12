@@ -119,3 +119,9 @@ Assim o estoque nunca baixa duas vezes, sem trava e sem tabela extra.
 - O total do `pago` vale: se a cliente pagou no cartão com acréscimo, a diferença vira `acrescimo_centavos`.
 - A taxa do pedido do site usa as mesmas taxas por forma de pagamento da decisão 25, por enquanto. Se a taxa do checkout online for diferente da maquininha, ela ganha campos próprios na F5c.
 - Tudo do site entra na auditoria como usuário `site` (`site.pedido_criado`, `site.pedido_pago`...), sem desfazer: quem manda nesses passos é o pagamento.
+
+### 31. Frete editável e equipe (F5c)
+- O preço de cada bairro continua em `bairros.frete_centavos` (`NULL` = a combinar); a regra continua em `configuracoes.regra_frete`. O formato de `/interno/frete` não muda, então o site não precisa de ajuste.
+- Salvar a regra **pergunta** se recalcula os bairros, porque recalcular apaga os preços que a dona ajustou à mão. A auditoria guarda o preço de todos os bairros antes e depois.
+- Desfazer a regra só vale se nenhum bairro mudou desde então (409 caso contrário): desfazer pela metade deixaria o frete incoerente.
+- A equipe nunca é apagada: "tirar acesso" põe `ativo = 0`. Ninguém tira o próprio acesso. Adicionar pessoa no painel **não** libera o login: o mesmo e-mail precisa entrar na política do Cloudflare Access (o painel avisa).
