@@ -532,3 +532,10 @@ a.aviso { color: inherit; text-decoration: none; }
 .aviso-promocao small { opacity: 0.8; }
 .linha-promocao .selo.no-ar { background: color-mix(in srgb, var(--sf-bom, #2e7d4f) 18%, transparent); }
 .grade-dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* Relatórios (F6) */
+.ranking { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ranking-texto { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+.ranking-barra { height: 8px; margin-top: 6px; border-radius: 4px; background: color-mix(in srgb, currentColor 10%, transparent); overflow: hidden; }
+.ranking-barra span { display: block; height: 100%; border-radius: 4px; background: var(--serie-vendas, var(--sf-dourado, #c8a35a)); }
+.tela-relatorios .linha-acoes { display: flex; flex-wrap: wrap; gap: 10px; }

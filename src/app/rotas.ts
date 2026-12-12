@@ -33,9 +33,7 @@ export const ROTAS: Rota[] = [
   },
   { caminho: "/site", titulo: "Site da loja", icone: Globe, grupo: "gestao" },
   {
-    caminho: "/relatorios", titulo: "Relatórios", icone: ChartColumn, grupo: "gestao", fase: "F6",
-    promessa: ["Mais vendidos e produtos parados", "Vendas por bairro e por forma de pagamento", "Exportar CSV"],
-  },
+    caminho: "/relatorios", titulo: "Relatórios", icone: ChartColumn, grupo: "gestao" },
   {
     caminho: "/configuracoes", titulo: "Configurações", icone: Settings, grupo: "gestao" },
 ];

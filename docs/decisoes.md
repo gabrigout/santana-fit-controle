@@ -132,3 +132,10 @@ Assim o estoque nunca baixa duas vezes, sem trava e sem tabela extra.
 - Desconto "por produto" ou "por categoria" incide só nesses itens; "valor" nunca passa do que os itens custam. "Por bairro" e "por região" valem para a venda toda quando a entrega é ali.
 - No painel a promoção é **sugerida**, não imposta: a dona toca em "Aplicar" e pode mudar o desconto. Assim a venda guarda um desconto comum e nada muda no financeiro.
 - Contrato com o site (aditivo): `/interno/catalogo` leva `promocoes` (só as no ar). A conta está em `src/compartilhado/promocoes.ts` para o site poder copiar a mesma regra. Aplicar no checkout é outro PR, no repositório do site.
+
+### 33. Relatórios sem dados de pessoa (F6a)
+- Os relatórios agrupam por produto, forma de pagamento, origem e **bairro**. Não há ranking de clientes: nem na tela, nem no CSV (LGPD: análise por bairro, nunca por pessoa).
+- Só entram pedidos que contam como venda (`PEDIDO_VALIDO`): cancelado, estornado e pedido do site ainda não pago ficam de fora. A forma de pagamento usa só pagamentos já recebidos.
+- "Parado" = tem peça (ou ainda não foi contado) e a última venda, ou o cadastro se nunca vendeu, passou do prazo. Enquanto o estoque real não for informado, produto sem contagem aparece como "estoque não contado".
+- CSV em português para planilha: `;` como separador, vírgula decimal, BOM UTF-8. Texto que o Excel leria como fórmula ganha uma aspa na frente.
+- Ficam para as próximas partes da F6: trocas e devoluções, backup e anexos (anexos precisam do R2).

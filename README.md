@@ -15,7 +15,7 @@ Junta num lugar só as vendas do site, do WhatsApp, da loja física e do Instagr
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?logo=cloudflare&logoColor=white)
 ![Cloudflare D1](https://img.shields.io/badge/Cloudflare-D1-f38020?logo=cloudflare&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-instalável-5a0fc8?logo=pwa&logoColor=white)
-![Status](https://img.shields.io/badge/status-F5c%20·%20frete%20e%20equipe-c8a35a)
+![Status](https://img.shields.io/badge/status-F6a%20·%20relat%C3%B3rios-c8a35a)
 
 <img src="docs/prints/computador-inicio.webp" alt="Início do painel no computador, com o resumo do mês e os seis números (dados de exemplo)" width="100%">
 
@@ -32,6 +32,14 @@ Este painel é o lugar único da loja. A dona abre no celular e, em poucos segun
 É um trabalho real para uma cliente e faz parte do meu portfólio.
 
 ## Recursos
+
+Relatórios (F6a):
+
+- **Mais vendidos** do mês, **como as clientes pagam**, **de onde vêm as vendas** e **pedidos por bairro**, com barras e o mesmo mês escolhido no resto do painel. Nunca por pessoa (LGPD).
+- **Produtos parados**: sem venda há 30, 60 ou 90 dias e com peça em estoque (ou ainda sem contagem), para a dona saber o que promover.
+- **Baixar para planilha** (CSV): vendas e despesas do mês, com acentos certos no Excel, vírgula nos decimais e proteção contra fórmulas. Sem nome nem WhatsApp de cliente.
+
+<img src="docs/prints/computador-relatorios.webp" alt="Tela Relatórios no computador, com mais vendidos, formas de pagamento, bairros e produtos parados (dados de exemplo)" width="100%">
 
 Configurações (F5c):
 
@@ -105,6 +113,10 @@ Base (F0):
 A caminho: fotos pelo celular, o site lendo o catálogo do painel no ar, pedidos do site entrando sozinhos e o mapa de vendas da Grande Belém (veja o [Roteiro](#roteiro)).
 
 ## Telas
+
+| Relatórios |
+|---|
+| <img src="docs/prints/celular-relatorios.webp" alt="Relatórios no celular" width="320"> |
 
 | Promoções | Sugestão na venda |
 |---|---|
@@ -261,7 +273,7 @@ Análise sempre por bairro, sem expor clientes.
 - [x] **F3 · Despesas e financeiro**: despesas, contas a pagar, taxas da maquininha, lucro bruto, gráficos do mês
 - [ ] **M1 · Mapa de vendas**: bairros por faixa de frete e vendas por bairro (precisa do R2)
 - [x] **F4 · Site → painel**: pedidos, pagamento, estorno e não concluídos chegam sozinhos (o webhook da InfinitePay fica ligado só depois de um teste com pagamento real)
-- [ ] **F6 · Relatórios e extras**: CSV, produtos parados, trocas, backups, anexos
+- [ ] **F6 · Relatórios e extras**: relatórios, produtos parados e CSV ✔ (F6a); faltam trocas e devoluções, backups e anexos
 
 O histórico de versões está no [CHANGELOG](CHANGELOG.md).
 
