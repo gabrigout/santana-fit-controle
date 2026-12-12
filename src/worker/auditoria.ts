@@ -13,6 +13,12 @@ export type AcaoAuditada =
   | "configuracao.alterou"
   | "depoimento.criou"
   | "depoimento.alterou"
+  | "pedido.criou"
+  | "pedido.alterou"
+  | "pedido.cancelou"
+  | "cliente.criou"
+  | "cliente.alterou"
+  | "entrega.alterou"
   | "desfez";
 
 /** Use como entidadeId quando o registro acabou de ser criado no mesmo batch. */

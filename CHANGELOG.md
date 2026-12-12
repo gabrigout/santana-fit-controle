@@ -3,7 +3,20 @@
 Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem as fases do [Roteiro](README.md#roteiro).
 
-## [Não lançado] - F5b · Site pelo painel
+## [Não lançado] - F2 · Vendas, pedidos e clientes
+
+### Adicionado
+- **Lançar venda**: busca de produto, tamanho, quantidade, atacado automático, preço mudado à mão com motivo, desconto, Pix/dinheiro/crédito (+10%)/débito (+5%), "já recebi", levou agora / vai retirar / entrega com frete pelo bairro (ou valor combinado), origem (loja, WhatsApp, Instagram), cliente nova ou existente (busca por nome ou WhatsApp), data e observação. Prévia ao vivo e barra de salvar sempre à mão.
+- Regra da venda única (`src/compartilhado/venda.ts`) para a prévia do app e a conferência do servidor; o navegador nunca define o preço.
+- Aviso "Só tem N" quando a venda passa do estoque registrado, com "Vender assim mesmo". Tamanhos ainda não contados vendem sem mexer no estoque.
+- **Pedidos**: em andamento (de qualquer mês) ou todos do mês, filtro por origem, próximos passos ("Saiu para entrega", "Marcar entregue", "Cliente retirou"), "Recebi o pagamento" com desfazer, WhatsApp da cliente com mensagem pronta, detalhe com itens, totais e histórico, cancelar com motivo (devolve ao estoque; pago vira estornado) e **romaneio** para imprimir.
+- **Entregas do dia** por região e bairro, link do mapa, custo do motoboy por entrega e frete cobrado × custo.
+- **Clientes**: busca, histórico, total gasto, última compra, atacado, sumidas há 60 dias, edição e aniversário opcional.
+- **Lançamentos do mês** (vendas e despesas) e pedidos em andamento de verdade no Início.
+- Número do pedido manual no formato do site (`SF-AAAAMMDD-xxxxxxxx`) com a data de Belém.
+- 24 testes novos (88 no total).
+
+## [0.5.0] - 2026-12-12 - F5b · Site pelo painel
 
 ### Adicionado
 - Tela **Site da loja**: pausar e reabrir a loja (com mensagem), aviso do topo com data para acabar, endereço, e-mail, "sobre a loja" e WhatsApp, atacado mínimo e acréscimo do cartão pelo site, depoimentos (adicionar, esconder) e modo demonstração.

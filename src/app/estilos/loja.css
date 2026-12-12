@@ -322,3 +322,99 @@ a.aviso { color: inherit; text-decoration: none; }
 
 .botao:disabled { opacity: 0.45; cursor: not-allowed; filter: none; }
 .dupla { align-items: end; }
+
+/* ---------- Vendas e pedidos (F2) ---------- */
+.tela-venda .cartao { margin-bottom: 14px; }
+.escolha-produtos { display: grid; gap: 4px; max-height: 320px; margin: 10px 0 0; padding: 0; overflow-y: auto; list-style: none; }
+.linha-escolha {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 6px 8px;
+  border: 0; border-radius: 10px; background: transparent; color: inherit; text-align: left; cursor: pointer;
+}
+.linha-escolha:hover, .linha-escolha.aberto { background: var(--superficie-2); }
+.linha-escolha .mais { flex: none; color: var(--destaque-texto); }
+.tamanhos-escolha { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 8px 10px 62px; }
+.qtd-estoque { margin-left: 6px; padding: 0 6px; border-radius: 99px; background: var(--superficie-2); font-size: 12px; }
+.qtd-estoque.zero { color: var(--problema); }
+.linhas-venda { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.linhas-venda li { padding: 10px; border-radius: 10px; background: var(--superficie-2); }
+.linha-topo, .linha-baixo { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.linha-baixo { margin-top: 6px; }
+.preco-linha {
+  display: flex; flex-direction: column; align-items: flex-end; min-height: var(--toque); border: 0; background: none;
+  color: var(--texto-suave); font-size: 13px; cursor: pointer;
+}
+.preco-linha b { color: var(--texto); font-size: 16px; }
+.preco-linha.ajustado b { color: var(--atencao); }
+.ajuste-preco { display: grid; gap: 6px; margin-top: 8px; }
+.ajuste-preco input, .tela-venda .dupla > input, .cliente-escolhida + * input {
+  width: 100%; min-height: var(--toque); padding: 10px 12px; border: 1px solid var(--linha); border-radius: 10px; background: var(--superficie);
+}
+.tela-venda .dupla > input { width: 100%; }
+.bloco-entrega { padding: 12px; border-radius: 10px; background: var(--superficie-2); }
+.cliente-escolhida { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 12px; border-radius: 10px; background: var(--superficie-2); }
+.cliente-escolhida span { flex: 1; }
+.sugestoes { display: grid; gap: 4px; margin: 6px 0 0; padding: 0; list-style: none; }
+.sugestoes button {
+  width: 100%; min-height: var(--toque); padding: 8px 12px; border: 1px solid var(--linha); border-radius: 10px;
+  background: var(--superficie); color: inherit; text-align: left; font-size: 14px; cursor: pointer;
+}
+.barra-venda {
+  position: sticky; bottom: calc(var(--barra-inferior) + env(safe-area-inset-bottom) + 8px); z-index: 10;
+  display: flex; align-items: center; gap: 12px; margin: 8px 0; padding: 12px 12px 12px 16px;
+  border-radius: var(--raio); background: var(--sf-ink); color: var(--sf-cream); box-shadow: 0 8px 24px rgba(14, 12, 9, 0.25);
+}
+.barra-venda .previa { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.barra-venda .previa .apoio { font-size: 12px; color: #b3a893; }
+.barra-venda .previa b { font: 600 1.6rem/1.1 var(--f-titulo); font-variant-numeric: lining-nums tabular-nums; color: var(--sf-gold-light); }
+@media (min-width: 1024px) { .barra-venda { bottom: 16px; } }
+.centro { text-align: center; }
+
+.cartao-pedido { display: grid; gap: 6px; padding: 14px; }
+.cartao-pedido p { margin: 0; }
+.topo-pedido { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; color: inherit; text-decoration: none; }
+.topo-pedido b { font-weight: 600; }
+.botoes-pedido { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.botoes-pedido.grande { margin: 0 0 16px; }
+.tela-pedido section.cartao { margin-bottom: 14px; }
+.itens-pedido { display: grid; gap: 6px; margin: 0 0 10px; padding: 0; list-style: none; }
+.itens-pedido li { display: flex; justify-content: space-between; gap: 10px; }
+.totais { display: grid; gap: 4px; margin: 0 0 10px; padding-top: 10px; border-top: 1px solid var(--linha); }
+.totais div { display: flex; justify-content: space-between; }
+.totais dt { color: var(--texto-suave); }
+.totais dd { margin: 0; }
+.totais .total { font: 600 1.35rem/1.3 var(--f-titulo); font-variant-numeric: lining-nums; }
+.totais .total dt { color: var(--texto); }
+.titulo-secao-simples { margin: 18px 0 10px; font-size: 1.35rem; }
+.inicial-cliente {
+  display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--superficie-2); color: var(--destaque-texto); font-weight: 600;
+}
+.tabela-rolavel { padding: 0; overflow-x: auto; }
+.tabela-lancamentos { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabela-lancamentos th, .tabela-lancamentos td { padding: 10px 12px; border-bottom: 1px solid var(--linha); text-align: left; vertical-align: top; }
+.tabela-lancamentos th { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-suave); }
+.tabela-lancamentos .direita, .direita { text-align: right; white-space: nowrap; }
+.tabela-lancamentos .entra { color: var(--bom); font-weight: 600; }
+.tabela-lancamentos .sai { color: var(--problema); font-weight: 600; }
+.tabela-lancamentos tr.cancelado td { color: var(--texto-suave); text-decoration: line-through; }
+
+/* ---------- Romaneio (impressão) ---------- */
+.romaneio { max-width: 620px; padding: 24px; border: 1px solid var(--linha); border-radius: var(--raio); background: #fff; color: #111; }
+.romaneio header { display: flex; flex-direction: column; gap: 2px; padding-bottom: 12px; border-bottom: 2px solid #111; }
+.marca-romaneio { font: 600 1.8rem/1 var(--f-titulo); }
+.romaneio section { padding: 12px 0; border-bottom: 1px dashed #999; }
+.romaneio h2 { margin: 0 0 6px; font: 600 12px/1.4 var(--f-texto); letter-spacing: 0.14em; text-transform: uppercase; color: #555; }
+.romaneio p { margin: 0 0 4px; }
+.romaneio .grande { font-size: 18px; font-weight: 600; }
+.romaneio table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.romaneio td { padding: 4px 0; }
+.qtd-romaneio { width: 40px; font-weight: 600; }
+.romaneio footer { padding-top: 12px; font-size: 12px; color: #555; }
+@media print {
+  .menu-lateral, .topo, .barra-inferior, .rodape, .aviso-flutuante, .nao-imprimir, .aviso { display: none !important; }
+  .layout { display: block; padding: 0; background: #fff; }
+  body { background: #fff; }
+  .conteudo { padding: 0; }
+  .romaneio { border: 0; padding: 0; max-width: none; }
+}
+.linha-baixo .numero-estoque { display: inline-grid; place-items: center; min-width: 48px; }
