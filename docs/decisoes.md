@@ -125,3 +125,10 @@ Assim o estoque nunca baixa duas vezes, sem trava e sem tabela extra.
 - Salvar a regra **pergunta** se recalcula os bairros, porque recalcular apaga os preços que a dona ajustou à mão. A auditoria guarda o preço de todos os bairros antes e depois.
 - Desfazer a regra só vale se nenhum bairro mudou desde então (409 caso contrário): desfazer pela metade deixaria o frete incoerente.
 - A equipe nunca é apagada: "tirar acesso" põe `ativo = 0`. Ninguém tira o próprio acesso. Adicionar pessoa no painel **não** libera o login: o mesmo e-mail precisa entrar na política do Cloudflare Access (o painel avisa).
+
+### 32. Como as promoções funcionam (F5c)
+- Datas são dias de Belém (`AAAA-MM-DD`), início e fim inclusos. "Valor" é em centavos; "porcentagem" em centésimos de ponto (1000 = 10%), entre 1% e 70%.
+- **Só vale a promoção de desconto que mais desconta**, sem somar, para a dona nunca dar desconto em cascata sem querer. O frete grátis vale junto com ela.
+- Desconto "por produto" ou "por categoria" incide só nesses itens; "valor" nunca passa do que os itens custam. "Por bairro" e "por região" valem para a venda toda quando a entrega é ali.
+- No painel a promoção é **sugerida**, não imposta: a dona toca em "Aplicar" e pode mudar o desconto. Assim a venda guarda um desconto comum e nada muda no financeiro.
+- Contrato com o site (aditivo): `/interno/catalogo` leva `promocoes` (só as no ar). A conta está em `src/compartilhado/promocoes.ts` para o site poder copiar a mesma regra. Aplicar no checkout é outro PR, no repositório do site.

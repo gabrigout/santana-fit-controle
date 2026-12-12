@@ -26,6 +26,7 @@ import { Entregas } from "./telas/Entregas";
 import { Lancamentos } from "./telas/Lancamentos";
 import { Despesas } from "./telas/Despesas";
 import { Financeiro } from "./telas/Financeiro";
+import { Promocoes } from "./telas/Promocoes";
 import { Configuracoes, Equipe, Frete } from "./telas/Configuracoes";
 import type { Usuario } from "../compartilhado/tipos";
 
@@ -38,6 +39,7 @@ function Tela({ caminho, usuario }: { caminho: string; usuario: Usuario | null }
   if (caminho === "/site") return <Site />;
   if (caminho === "/configuracoes") return <Configuracoes />;
   if (caminho === "/configuracoes/frete") return <Frete />;
+  if (caminho === "/configuracoes/promocoes") return <Promocoes />;
   if (caminho === "/configuracoes/equipe") return <Equipe />;
   if (caminho === "/venda") return <NovaVenda />;
   if (caminho === "/pedidos") return <Pedidos key="andamento" />;

@@ -165,7 +165,7 @@ O site continua vendendo normalmente se o painel estiver fora: o aviso ao painel
 
 | Rota | O que devolve | Código |
 |---|---|---|
-| `GET /interno/catalogo` | o objeto `window.SANTANA`: configurações do site, categorias e produtos ativos com foto | `src/worker/catalogo.ts` |
+| `GET /interno/catalogo` | o objeto `window.SANTANA`: configurações do site, categorias e produtos ativos com foto, e (opcional) `promocoes` no ar hoje: `{id, nome, tipo, alvo_tipo, alvo, valor, inicio, fim}` | `src/worker/catalogo.ts` |
 | `GET /interno/frete` | o formato do `frete.json`: origem, regra e bairros por região | `src/worker/frete.ts` |
 
 - Sem custo, margem, cliente ou pedido: o catálogo é público.

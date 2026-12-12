@@ -95,6 +95,9 @@ export interface DadosVenda {
   }[];
   bairros: Bairro[];
   regras: { atacadoMinimo: number; acrescimoCartao: { credito: number; debito: number } };
+  /** Promoções no ar hoje (F5c). */
+  promocoes: import("./promocoes").Promocao[];
+  hoje: string;
 }
 
 export interface Lancamento {

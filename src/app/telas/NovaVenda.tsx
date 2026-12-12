@@ -1,7 +1,7 @@
 // Lançar venda: feita para o balcão, com uma mão, em menos de 30 segundos.
 // Caminho mais curto: tocar no produto → (tamanho) → Salvar. Pix, pago e "levou agora" já vêm marcados.
 import { useEffect, useMemo, useState } from "preact/hooks";
-import { CircleAlert, Minus, Plus, Search, Trash2, UserRound, X } from "lucide-preact";
+import { CircleAlert, Minus, Plus, Search, Tag, Trash2, UserRound, X } from "lucide-preact";
 import { buscar, enviar, FalhaApi } from "../api";
 import { avisarErro, avisarSalvo } from "../avisos";
 import { useDados } from "../usarDados";
@@ -10,6 +10,7 @@ import { Escolhas, Cabecalho, Carregando, ErroComBotao, FotoProduto } from "../c
 import { formatarReal } from "../../compartilhado/dinheiro";
 import { hojeBelem } from "../../compartilhado/datas";
 import { centavosParaTexto, paraCentavos } from "../../compartilhado/produtos";
+import { aplicarPromocoes, resumoDaPromocao, type Promocao } from "../../compartilhado/promocoes";
 import { calcularVenda, formatarWhatsapp, NOME_PAGAMENTO, type LinhaVenda, type MetodoPagamento, type Origem, type TipoEntrega } from "../../compartilhado/venda";
 import type { Cliente, DadosVenda } from "../../compartilhado/pedidos";
 
@@ -95,6 +96,23 @@ function Formulario({ dados, aoSalvar }: { dados: DadosVenda; aoSalvar: () => vo
     { desconto: paraCentavos(desconto) ?? 0, pagamento, frete },
     dados.regras,
   );
+
+  const promo = aplicarPromocoes(dados.promocoes, {
+    itens: calculo.itens.map((i) => ({ produto_id: i.produtoId, categoria: dados.produtos.find((p) => p.id === i.produtoId)?.categoria ?? "", subtotal_centavos: i.subtotal })),
+    bairro: entrega === "entrega" ? bairro : null,
+    hoje: dados.hoje,
+  });
+  const descontoDigitado = paraCentavos(desconto) ?? 0;
+  const oferecerDesconto = promo.desconto_centavos > 0 && descontoDigitado !== promo.desconto_centavos;
+  const oferecerFrete = promo.frete_gratis && entrega === "entrega" && frete > 0;
+
+  function aplicarPromo() {
+    if (oferecerDesconto) {
+      setDesconto(centavosParaTexto(promo.desconto_centavos));
+      setMaisOpcoes(true);
+    }
+    if (oferecerFrete) setFreteManual("0,00");
+  }
 
   function adicionar(p: Produto, v: Produto["variacoes"][number]) {
     setEscolhendo(null);
@@ -357,6 +375,19 @@ function Formulario({ dados, aoSalvar }: { dados: DadosVenda; aoSalvar: () => vo
           <CircleAlert size={20} aria-hidden />
           <span>{estoqueCurto}</span>
           <button type="button" class="botao pequeno" onClick={() => salvar(true)}>Vender assim mesmo</button>
+        </div>
+      )}
+
+      {(oferecerDesconto || oferecerFrete) && (
+        <div class="aviso-promocao" role="status">
+          <Tag size={20} aria-hidden />
+          <span>
+            <strong>{[oferecerDesconto ? promo.desconto_de : null, oferecerFrete ? promo.frete_de : null].filter((p): p is Promocao => !!p).map((p) => p.nome).join(" + ")}</strong>
+            <small>
+              {[oferecerDesconto && `${resumoDaPromocao(promo.desconto_de!)}: −${formatarReal(promo.desconto_centavos)}`, oferecerFrete && "frete grátis"].filter(Boolean).join(" · ")}
+            </small>
+          </span>
+          <button type="button" class="botao pequeno preto" onClick={aplicarPromo}>Aplicar</button>
         </div>
       )}
 

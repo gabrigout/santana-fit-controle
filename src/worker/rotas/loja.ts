@@ -447,6 +447,16 @@ loja.post("/desfazer/:id", async (c) => {
     case "bairro.alterou":
       mudancas.push(db.prepare("UPDATE bairros SET frete_centavos = ?, ativo = ? WHERE id = ?").bind(antes.frete_centavos ?? null, antes.ativo, Number(alvo)));
       break;
+    case "promocao.criou":
+      mudancas.push(db.prepare("UPDATE promocoes SET ativa = 0 WHERE id = ?").bind(Number(alvo)));
+      break;
+    case "promocao.alterou":
+      mudancas.push(
+        db
+          .prepare("UPDATE promocoes SET nome = ?, tipo = ?, alvo_tipo = ?, alvo = ?, valor = ?, inicio = ?, fim = ?, ativa = ? WHERE id = ?")
+          .bind(antes.nome, antes.tipo, antes.alvo_tipo, antes.alvo ?? null, antes.valor, antes.inicio, antes.fim, antes.ativa, Number(alvo)),
+      );
+      break;
     case "equipe.criou":
       if (alvo.toLowerCase() === usuario.toLowerCase()) return erro(c, 400, "Você não pode tirar o próprio acesso.");
       mudancas.push(db.prepare("UPDATE usuarios SET ativo = 0 WHERE email = ?").bind(alvo));
