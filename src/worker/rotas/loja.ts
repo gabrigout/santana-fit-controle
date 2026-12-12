@@ -427,6 +427,34 @@ loja.post("/desfazer/:id", async (c) => {
     case "depoimento.alterou":
       mudancas.push(db.prepare("UPDATE depoimentos SET nome = ?, texto = ?, ativo = ? WHERE id = ?").bind(antes.nome, antes.texto, antes.ativo, Number(alvo)));
       break;
+    case "frete.regra": {
+      const atuais = await db.prepare("SELECT id, frete_centavos FROM bairros").all<{ id: number; frete_centavos: number | null }>();
+      const esperado = new Map((depois.precos as { id: number; frete_centavos: number | null }[]).map((p) => [p.id, p.frete_centavos]));
+      if (atuais.results.some((b) => esperado.has(b.id) && esperado.get(b.id) !== b.frete_centavos)) {
+        return erro(c, 409, "Algum frete de bairro mudou depois disso. Ajuste à mão.");
+      }
+      const regra = antes.regra as Record<string, unknown>;
+      mudancas.push(
+        db
+          .prepare("UPDATE configuracoes SET valor = ?, atualizado_por = ?, atualizado_em = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE chave = 'regra_frete'")
+          .bind(JSON.stringify(regra), usuario),
+      );
+      for (const p of antes.precos as { id: number; frete_centavos: number | null }[]) {
+        if (esperado.get(p.id) !== p.frete_centavos) mudancas.push(db.prepare("UPDATE bairros SET frete_centavos = ? WHERE id = ?").bind(p.frete_centavos, p.id));
+      }
+      break;
+    }
+    case "bairro.alterou":
+      mudancas.push(db.prepare("UPDATE bairros SET frete_centavos = ?, ativo = ? WHERE id = ?").bind(antes.frete_centavos ?? null, antes.ativo, Number(alvo)));
+      break;
+    case "equipe.criou":
+      if (alvo.toLowerCase() === usuario.toLowerCase()) return erro(c, 400, "Você não pode tirar o próprio acesso.");
+      mudancas.push(db.prepare("UPDATE usuarios SET ativo = 0 WHERE email = ?").bind(alvo));
+      break;
+    case "equipe.alterou":
+      if (alvo.toLowerCase() === usuario.toLowerCase() && antes.ativo === 0) return erro(c, 400, "Você não pode tirar o próprio acesso.");
+      mudancas.push(db.prepare("UPDATE usuarios SET nome = ?, perfil = ?, ativo = ? WHERE email = ?").bind(antes.nome, antes.perfil, antes.ativo, alvo));
+      break;
     case "pedido.alterou": {
       const atual = await db.prepare("SELECT status_logistica, status_pagamento FROM pedidos WHERE id = ?").bind(Number(alvo)).first<Record<string, string>>();
       if (!atual || atual.status_logistica === "cancelado") return erro(c, 409, "O pedido mudou depois disso. Ajuste à mão.");

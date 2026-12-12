@@ -15,7 +15,7 @@ Junta num lugar só as vendas do site, do WhatsApp, da loja física e do Instagr
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?logo=cloudflare&logoColor=white)
 ![Cloudflare D1](https://img.shields.io/badge/Cloudflare-D1-f38020?logo=cloudflare&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-instalável-5a0fc8?logo=pwa&logoColor=white)
-![Status](https://img.shields.io/badge/status-F4%20·%20pedidos%20do%20site-c8a35a)
+![Status](https://img.shields.io/badge/status-F5c%20·%20frete%20e%20equipe-c8a35a)
 
 <img src="docs/prints/computador-inicio.webp" alt="Início do painel no computador, com o resumo do mês e os seis números (dados de exemplo)" width="100%">
 
@@ -32,6 +32,15 @@ Este painel é o lugar único da loja. A dona abre no celular e, em poucos segun
 É um trabalho real para uma cliente e faz parte do meu portfólio.
 
 ## Recursos
+
+Configurações (F5c):
+
+- **Frete por bairro**: a dona muda o preço de qualquer bairro, deixa "a combinar" ou tira das entregas, e o checkout do site passa a usar o novo valor em até 1 minuto.
+- **Regra do frete**: grátis até X metros, valor do 1º km e faixas por km. Ao salvar, o painel recalcula todos os bairros (se a dona quiser) e escreve o texto da regra que a cliente lê no site.
+- **Equipe**: adicionar e tirar o acesso de quem usa o painel, sem mexer no banco. Ninguém tira o próprio acesso por engano.
+- Tudo com auditoria e "Desfazer". Desfazer a regra só vale se nenhum bairro foi mexido depois.
+
+<img src="docs/prints/computador-frete.webp" alt="Tela Frete no computador, com a regra do frete e o preço por bairro (dados de exemplo)" width="100%">
 
 Pedidos do site (F4):
 
@@ -93,6 +102,10 @@ Base (F0):
 A caminho: fotos pelo celular, o site lendo o catálogo do painel no ar, pedidos do site entrando sozinhos e o mapa de vendas da Grande Belém (veja o [Roteiro](#roteiro)).
 
 ## Telas
+
+| Configurações | Frete | Equipe |
+|---|---|---|
+| <img src="docs/prints/celular-configuracoes.webp" alt="Configurações com atalhos para frete, equipe, site e taxas"> | <img src="docs/prints/celular-frete.webp" alt="Preço por bairro com Salvar e aviso de Desfazer"> | <img src="docs/prints/celular-equipe.webp" alt="Equipe com formulário de nova pessoa"> |
 
 | Não concluídos | Pedido pago no site | Aviso no Início |
 |---|---|---|
@@ -236,11 +249,11 @@ Análise sempre por bairro, sem expor clientes.
 - [ ] **F1b · Fotos**: enviar do celular, reduzir no aparelho, ordenar, guardar no R2
 - [ ] **F5 · Painel → site**: `/interno/catalogo` e `/interno/frete` com token ✔ (aceite local aprovado); falta ligar o site no ar
 - [x] **F5b · Site**: aviso do topo, pausar a loja, dados da loja, depoimentos, regra de cartão e atacado, demonstração
-- [ ] **F5c · Frete e promoções**
+- [ ] **F5c · Frete, equipe e promoções**: frete por bairro, regra do frete e equipe ✔; faltam as promoções
 - [x] **F2 · Vendas, pedidos e clientes**: venda de balcão em 2 toques, status, romaneio, WhatsApp da cliente, entregas, lançamentos
 - [x] **F3 · Despesas e financeiro**: despesas, contas a pagar, taxas da maquininha, lucro bruto, gráficos do mês
 - [ ] **M1 · Mapa de vendas**: bairros por faixa de frete e vendas por bairro (precisa do R2)
-- [ ] **F4 · Site → painel**: `/interno/eventos` pronto no painel ✔ (pedidos, pagamento, estorno, não concluídos); falta o site mandar os eventos
+- [x] **F4 · Site → painel**: pedidos, pagamento, estorno e não concluídos chegam sozinhos (o webhook da InfinitePay fica ligado só depois de um teste com pagamento real)
 - [ ] **F6 · Relatórios e extras**: CSV, produtos parados, trocas, backups, anexos
 
 O histórico de versões está no [CHANGELOG](CHANGELOG.md).

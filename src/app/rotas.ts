@@ -37,9 +37,7 @@ export const ROTAS: Rota[] = [
     promessa: ["Mais vendidos e produtos parados", "Vendas por bairro e por forma de pagamento", "Exportar CSV"],
   },
   {
-    caminho: "/configuracoes", titulo: "Configurações", icone: Settings, grupo: "gestao", fase: "F5c",
-    promessa: ["Tabela de frete por bairro e regra do atacado", "Promoções do site", "As taxas da maquininha já estão em Financeiro"],
-  },
+    caminho: "/configuracoes", titulo: "Configurações", icone: Settings, grupo: "gestao" },
 ];
 
 export const GRUPOS: Record<Rota["grupo"], string> = {

@@ -3,7 +3,17 @@
 Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem as fases do [Roteiro](README.md#roteiro).
 
-## [Não lançado] - F4 · Pedidos do site
+## [Não lançado] - F5c · Frete e equipe
+
+### Adicionado
+- **Configurações** deixa de ser "em breve": atalhos para Frete, Equipe, Site da loja e taxas da maquininha.
+- **Frete**: editar o preço de cada bairro (ou deixar "a combinar", ou tirar das entregas), com busca e filtro por região. O site lê pelo `/interno/frete`, que não mudou de formato.
+- **Regra do frete** editável (grátis até X m, 1º km, faixas por km, regiões "a combinar") com opção de recalcular todos os bairros. O texto da regra que a cliente lê no site é refeito sozinho.
+- **Equipe**: adicionar pessoa (nome, e-mail, perfil), tirar e devolver o acesso. Não deixa a pessoa tirar o próprio acesso.
+- Tudo auditado (`frete.regra`, `bairro.alterou`, `equipe.criou`, `equipe.alterou`) e com "Desfazer". Desfazer a regra recusa se algum bairro foi mexido depois.
+- 10 testes novos.
+
+## [0.8.0] - F4 · Pedidos do site
 
 ### Adicionado
 - **`POST /interno/eventos`**: o site avisa cada passo do pedido (`pedido.criado`, `pedido.pago`, `pedido.estornado`, `pedido.cancelado`), só com o `INTEGRACAO_TOKEN`. Formato conferido campo a campo (Zod); 400 para evento fora do formato, 409 para número de pedido que não é do site, 500 para "mande de novo".

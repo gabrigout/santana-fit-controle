@@ -12,6 +12,7 @@ import { mesAtualBelem, mesValido } from "../compartilhado/datas";
 import loja from "./rotas/loja";
 import interno from "./rotas/interno";
 import siteRotas from "./rotas/site";
+import configuracoesRotas from "./rotas/configuracoes";
 import vendasRotas from "./rotas/vendas";
 import financeiroRotas from "./rotas/financeiro";
 import type { Contexto } from "./tipos";
@@ -71,6 +72,7 @@ api.get(
 
 api.route("/", loja);
 api.route("/", siteRotas);
+api.route("/", configuracoesRotas);
 api.route("/", vendasRotas);
 api.route("/", financeiroRotas);
 

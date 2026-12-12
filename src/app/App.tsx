@@ -26,6 +26,7 @@ import { Entregas } from "./telas/Entregas";
 import { Lancamentos } from "./telas/Lancamentos";
 import { Despesas } from "./telas/Despesas";
 import { Financeiro } from "./telas/Financeiro";
+import { Configuracoes, Equipe, Frete } from "./telas/Configuracoes";
 import type { Usuario } from "../compartilhado/tipos";
 
 function Tela({ caminho, usuario }: { caminho: string; usuario: Usuario | null }) {
@@ -35,6 +36,9 @@ function Tela({ caminho, usuario }: { caminho: string; usuario: Usuario | null }
   if (caminho.startsWith("/produtos/")) return <ProdutoEditar key={caminho} id={decodeURIComponent(caminho.slice("/produtos/".length))} />;
   if (caminho === "/categorias") return <Categorias />;
   if (caminho === "/site") return <Site />;
+  if (caminho === "/configuracoes") return <Configuracoes />;
+  if (caminho === "/configuracoes/frete") return <Frete />;
+  if (caminho === "/configuracoes/equipe") return <Equipe />;
   if (caminho === "/venda") return <NovaVenda />;
   if (caminho === "/pedidos") return <Pedidos key="andamento" />;
   if (caminho === "/pedidos/nao-concluidos") return <Pedidos key="nao-concluidos" aba="nao_concluidos" />;
@@ -77,7 +81,7 @@ export function App() {
       <main id="conteudo" class="conteudo">
         <AvisoConexao />
         <Tela caminho={caminho} usuario={usuario} />
-        <footer class="rodape">Santana Fit · Controle da loja · versão 0.8</footer>
+        <footer class="rodape">Santana Fit · Controle da loja · versão 0.9</footer>
       </main>
       <BarraInferior caminho={caminhoDoMenu(caminho)} />
       <AvisoFlutuante />
