@@ -23,6 +23,10 @@ export type AcaoAuditada =
   | "despesa.alterou"
   | "despesa.cancelou"
   | "taxas.alterou"
+  | "site.pedido_criado"
+  | "site.pedido_pago"
+  | "site.pedido_estornado"
+  | "site.pedido_cancelado"
   | "desfez";
 
 /** Use como entidadeId quando o registro acabou de ser criado no mesmo batch. */

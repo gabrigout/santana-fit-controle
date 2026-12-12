@@ -51,6 +51,8 @@ export interface PedidoDetalhe extends PedidoResumo {
   itens_lista: ItemPedido[];
   entrega: { motoboy: string | null; custo_motoboy_centavos: number | null; saiu_em: string | null; entregue_em: string | null } | null;
   historico: { acao: string; usuario_email: string; em: string; depois: string | null }[];
+  /** O último pagamento: "infinitepay" quando a cliente pagou no site. */
+  pagamento: { canal: "loja" | "infinitepay"; parcelas: number; transaction_nsu: string | null; comprovante_url: string | null } | null;
 }
 
 export interface Cliente {

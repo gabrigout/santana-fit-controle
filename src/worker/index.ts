@@ -1,6 +1,6 @@
 // Santana Fit · Worker do painel.
 //   /api/*      API do painel (só para quem passou pelo login)
-//   /interno/*  integração com o site, só com o INTEGRACAO_TOKEN (catálogo e frete)
+//   /interno/*  integração com o site, só com o INTEGRACAO_TOKEN (catálogo, frete e pedidos)
 //   o resto     o app (arquivos de dist/), também só depois do login
 import { Hono } from "hono";
 import { zValidator } from "@hono/zod-validator";

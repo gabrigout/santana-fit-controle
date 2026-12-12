@@ -10,6 +10,7 @@ import type { Bairro, Cliente, DadosVenda, Lancamento, PedidoDetalhe, PedidoResu
 import type { ErroApi } from "../../compartilhado/tipos";
 import { calcularTaxa } from "../../compartilhado/financeiro";
 import { taxasDaLoja } from "./financeiro";
+import { NAO_CONCLUIDO, PEDIDO_VALIDO } from "../consultas";
 
 const vendas = new Hono<Contexto>();
 const AGORA = "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')";
@@ -69,7 +70,7 @@ const SELECT_CLIENTE = `
          MAX(p.data_venda) AS ultima_compra, COALESCE(SUM(p.preco_tipo = 'atacado'), 0) AS atacado
   FROM clientes c
   LEFT JOIN bairros b ON b.id = c.bairro_id
-  LEFT JOIN pedidos p ON p.cliente_id = c.id AND p.status_pagamento NOT IN ('cancelado', 'estornado')`;
+  LEFT JOIN pedidos p ON p.cliente_id = c.id AND p.${PEDIDO_VALIDO}`;
 
 vendas.get("/clientes", async (c) => {
   const busca = (c.req.query("busca") ?? "").trim();
@@ -376,14 +377,17 @@ vendas.get("/pedidos", async (c) => {
   let filtro: string;
   const params: unknown[] = [];
   if (situacao === "andamento") {
-    filtro = `WHERE p.status_logistica <> 'cancelado' AND p.status_pagamento NOT IN ('cancelado', 'estornado')
+    filtro = `WHERE p.status_logistica <> 'cancelado' AND p.${PEDIDO_VALIDO}
               AND (p.status_logistica NOT IN ('entregue', 'retirado') OR p.status_pagamento = 'aguardando')`;
+  } else if (situacao === "nao_concluidos") {
+    filtro = `WHERE p.${NAO_CONCLUIDO}`;
   } else {
     const m = mes && mesValido(mes) ? mes : mesAtualBelem();
     filtro = "WHERE substr(p.data_venda, 1, 7) = ?";
     params.push(m);
   }
   const ordem = situacao === "andamento" ? "p.data_venda, p.id" : "p.data_venda DESC, p.id DESC";
+  // "nao_concluidos" também vem do mais novo para o mais antigo.
   const { results } = await db.prepare(`${SELECT_PEDIDO} ${filtro} GROUP BY p.id ORDER BY ${ordem} LIMIT 500`).bind(...params).all<PedidoResumo>();
   return c.json(results);
 });
@@ -391,7 +395,7 @@ vendas.get("/pedidos", async (c) => {
 vendas.get("/pedidos/:id", async (c) => {
   const id = Number(c.req.param("id"));
   const db = c.env.DB;
-  const [resumo, detalhe, itens, entrega, historico] = await db.batch([
+  const [resumo, detalhe, itens, entrega, historico, pagamento] = await db.batch([
     db.prepare(`${SELECT_PEDIDO} WHERE p.id = ? GROUP BY p.id`).bind(id),
     db
       .prepare(
@@ -402,6 +406,7 @@ vendas.get("/pedidos/:id", async (c) => {
     db.prepare("SELECT id, produto_id, nome_snapshot, variacao_snapshot, qtd, unit_centavos, ajuste_motivo FROM pedido_itens WHERE pedido_id = ? ORDER BY id").bind(id),
     db.prepare("SELECT motoboy, custo_motoboy_centavos, saiu_em, entregue_em FROM entregas WHERE pedido_id = ?").bind(id),
     db.prepare("SELECT acao, usuario_email, em, depois FROM auditoria WHERE entidade = 'pedido' AND entidade_id = ? ORDER BY id").bind(String(id)),
+    db.prepare("SELECT canal, parcelas, transaction_nsu, comprovante_url FROM pagamentos WHERE pedido_id = ? ORDER BY id DESC LIMIT 1").bind(id),
   ]);
   const r = resumo!.results[0] as PedidoResumo | undefined;
   if (!r) return erro(c, 404, "Pedido não encontrado.");
@@ -411,6 +416,7 @@ vendas.get("/pedidos/:id", async (c) => {
     itens_lista: itens!.results,
     entrega: (entrega!.results[0] as PedidoDetalhe["entrega"]) ?? null,
     historico: historico!.results,
+    pagamento: (pagamento!.results[0] as PedidoDetalhe["pagamento"]) ?? null,
   } as PedidoDetalhe);
 });
 
@@ -421,7 +427,7 @@ vendas.post(
     const id = Number(c.req.param("id"));
     const d = c.req.valid("json");
     const db = c.env.DB;
-    const p = await db.prepare("SELECT status_logistica, status_pagamento, entrega_tipo, pago_em, entregue_em FROM pedidos WHERE id = ?").bind(id).first<{ status_logistica: StatusLogistica; status_pagamento: string; entrega_tipo: string; pago_em: string | null; entregue_em: string | null }>();
+    const p = await db.prepare("SELECT order_nsu, origem, status_logistica, status_pagamento, entrega_tipo, pago_em, entregue_em FROM pedidos WHERE id = ?").bind(id).first<{ order_nsu: string; origem: string; status_logistica: StatusLogistica; status_pagamento: string; entrega_tipo: string; pago_em: string | null; entregue_em: string | null }>();
     if (!p) return erro(c, 404, "Pedido não encontrado.");
     if (p.status_logistica === "cancelado") return erro(c, 409, "Pedido cancelado não muda mais.");
     const mudancas: D1PreparedStatement[] = [];
@@ -448,6 +454,25 @@ vendas.post(
       depois.status_pagamento = "pago";
       mudancas.push(db.prepare(`UPDATE pedidos SET status_pagamento = 'pago', pago_em = ${AGORA}, atualizado_em = ${AGORA} WHERE id = ?`).bind(id));
       mudancas.push(db.prepare(`UPDATE pagamentos SET status = 'pago', pago_em = ${AGORA} WHERE pedido_id = ?`).bind(id));
+      // Pedido do site só baixa o estoque quando é pago (ex.: a cliente pagou por Pix direto no WhatsApp).
+      if (p.origem === "site" && !(await db.prepare("SELECT 1 FROM movimentos_estoque WHERE pedido_id = ? AND tipo = 'venda'").bind(id).first())) {
+        const { results: baixar } = await db
+          .prepare(
+            `SELECT i.variacao_id, SUM(i.qtd) AS qtd FROM pedido_itens i JOIN variacoes v ON v.id = i.variacao_id
+             WHERE i.pedido_id = ? AND v.estoque IS NOT NULL GROUP BY i.variacao_id`,
+          )
+          .bind(id)
+          .all<{ variacao_id: number; qtd: number }>();
+        for (const b of baixar) {
+          mudancas.push(db.prepare("UPDATE variacoes SET estoque = estoque - ? WHERE id = ?").bind(b.qtd, b.variacao_id));
+          mudancas.push(
+            db
+              .prepare("INSERT INTO movimentos_estoque (variacao_id, tipo, qtd, motivo, pedido_id, criado_por) VALUES (?, 'venda', ?, ?, ?, ?)")
+              .bind(b.variacao_id, -b.qtd, `Venda no site ${p.order_nsu} (pagamento confirmado no painel)`, id, c.get("usuario").email),
+          );
+        }
+        if (baixar.length) depois.estoque_baixado = true;
+      }
       mensagem = Object.keys(depois).length > 1 ? `${mensagem} Pagamento recebido.` : "Pagamento recebido.";
     }
     if (!mudancas.length) return c.json({ ok: true, auditoria_id: 0, mensagem: "Nada mudou." });
@@ -524,7 +549,7 @@ vendas.get("/entregas", async (c) => {
        LEFT JOIN clientes c ON c.id = p.cliente_id
        LEFT JOIN entregas e ON e.pedido_id = p.id
        LEFT JOIN bairros b ON b.id = p.bairro_id
-       WHERE p.entrega_tipo = 'entrega' AND p.status_logistica <> 'cancelado'
+       WHERE p.entrega_tipo = 'entrega' AND p.status_logistica <> 'cancelado' AND p.${PEDIDO_VALIDO}
          AND (p.status_logistica <> 'entregue' OR substr(e.entregue_em, 1, 10) >= ?)
        ORDER BY p.status_logistica = 'entregue', b.km IS NULL, b.km, p.id`,
     )

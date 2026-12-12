@@ -7,3 +7,7 @@ AMBIENTE=desenvolvimento
 # Quem aparece como logado no ambiente local. Use um e-mail de exemplo
 # que exista na tabela usuarios do banco local (veja scripts/exemplo-local.sql).
 DEV_USUARIO_EMAIL=dona@exemplo.com
+
+# Para testar a integração com o site localmente (catálogo, frete e pedidos).
+# Use um valor de teste aqui; o de verdade fica só como secret no Cloudflare.
+# INTEGRACAO_TOKEN=token-local-de-teste

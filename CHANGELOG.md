@@ -3,7 +3,24 @@
 Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem as fases do [Roteiro](README.md#roteiro).
 
-## [Não lançado] - F3 · Despesas e financeiro
+## [Não lançado] - F4 · Pedidos do site
+
+### Adicionado
+- **`POST /interno/eventos`**: o site avisa cada passo do pedido (`pedido.criado`, `pedido.pago`, `pedido.estornado`, `pedido.cancelado`), só com o `INTEGRACAO_TOKEN`. Formato conferido campo a campo (Zod); 400 para evento fora do formato, 409 para número de pedido que não é do site, 500 para "mande de novo".
+- Pedido do site **só vira venda depois de pago**: estoque baixa na confirmação (só nos tamanhos contados), com taxa do dia, método, parcelas, `transaction_nsu` e comprovante em `pagamentos` (canal `infinitepay`). Acréscimo do cartão vira `acrescimo_centavos`.
+- **Estorno e cancelamento** devolvem ao estoque o que tinha baixado. Pagamento que chega depois de um cancelamento reabre o pedido como pago.
+- **Idempotência e concorrência**: cada evento fica em `eventos_integracao`; evento repetido responde "repetido". O 1º comando do batch grava o evento só se o pedido ainda está como foi lido; se outra chamada mexeu no meio, tudo é desfeito e a leitura recomeça. Dois "pago" ao mesmo tempo baixam o estoque uma vez só.
+- "Pago" sem "criado" cria o pedido já pago; "criado" atrasado é ignorado.
+- Cliente do site achada pelo WhatsApp (ou cadastrada), bairro pela tabela de frete, produto e tamanho pelo id e pelo texto do site. Produto que o painel não conhece entra pelo nome, sem mexer no estoque.
+- **Não concluídos**: aba em Pedidos e aviso no Início para os pedidos do site sem pagamento ("Pagando agora" na 1ª hora, depois "Não pagou"), com "Chamar no WhatsApp" (mensagem pronta), "Pagou por fora" (baixa o estoque) e "Desistiu".
+- Detalhe do pedido mostra "Pix no site", parcelas, comprovante, taxa paga e o histórico do site (usuário `site`).
+- Eventos curtos: `pago`, `estornado` e `cancelado` podem vir só com o número do pedido e o pagamento (o site não guarda o pedido). Se o painel ainda não tem o pedido, responde 404 para o site mandar o `criado` antes.
+- 25 testes novos (136 no total), incluindo os dois "pago" simultâneos.
+
+### Mudado
+- Pedido do site esperando pagamento não conta em vendas, lucro, "falta receber", clientes, entregas nem pedidos em andamento.
+
+## [0.7.0] - 2026-12-12 - F3 · Despesas e financeiro
 
 ### Adicionado
 - **Despesas**: lançar em poucos toques (valor, categoria, o que foi, fornecedor, data), **contas a pagar** com vencimento ("atrasada", "vence hoje"), "Marcar como paga" com desfazer e cancelar sem apagar.

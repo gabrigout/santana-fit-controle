@@ -96,3 +96,26 @@ São só três gráficos, então SVG e HTML próprios, sem biblioteca, o que man
 - **Vendas × despesas por dia**: vendas sobem e despesas descem a partir da mesma linha do zero, com um eixo só. Assim cabe um dia por coluna no celular.
 - **Cores**: vendas em dourado e despesas em azul (`--serie-vendas` e `--serie-despesas`). O validador de paleta aprovou brilho, saturação, separação para daltonismo e contraste, sobre o fundo claro e sobre o escuro. O preto da marca não serve como série: lê como cinza.
 - **Acessibilidade**: dica ao tocar, com as setas do teclado ou ao passar o mouse, e "Ver em tabela" com os mesmos números.
+
+### 28. Pedido do site só é venda depois de pago (F4)
+O site manda `pedido.criado` quando gera o link de pagamento, mas a cliente pode desistir no checkout. Por isso o pedido do site com pagamento `aguardando` não conta em vendas, lucro, "falta receber", clientes, entregas nem pedidos em andamento (`PEDIDO_VALIDO` em `src/worker/consultas.ts`), e não baixa o estoque. Ele aparece em **Não concluídos** para a dona chamar a cliente. O estoque baixa no `pedido.pago` (ou no "Pagou por fora"). O site já confere o estoque antes do checkout, então o risco de vender a mesma última peça duas vezes fica no intervalo entre o link e o pagamento; se acontecer, o saldo fica negativo e aparece no Estoque (decisão 8).
+
+### 29. Eventos idempotentes com concorrência otimista (F4)
+O pagamento pode ser confirmado por dois caminhos ao mesmo tempo (webhook da InfinitePay e volta da cliente para `/pedido`), cada um com um `id` de evento diferente. O D1 não tem `SELECT ... FOR UPDATE`, então:
+- o painel lê a situação do pedido e monta as mudanças;
+- o 1º comando do batch grava o evento em `eventos_integracao` com `payload = CASE WHEN situação ainda é a lida THEN ... ELSE NULL END`; como `payload` é `NOT NULL`, se a situação mudou o batch inteiro é desfeito;
+- o mesmo vale para o mesmo `id` chegando duas vezes (chave primária);
+- o painel lê de novo (até 4 vezes) e, agora, responde "repetido" ou "ignorado".
+Assim o estoque nunca baixa duas vezes, sem trava e sem tabela extra.
+
+### 30. Como cada evento muda o pedido (F4)
+| Evento | Pedido não existe | aguardando | pago | cancelado | estornado |
+|---|---|---|---|---|---|
+| `criado` | cria (aguardando) | ignora | ignora | ignora | ignora |
+| `pago` | cria e paga | paga e baixa | ignora | reabre como pago | ignora |
+| `cancelado` | ignora | cancela | estorna e devolve | ignora | ignora |
+| `estornado` | ignora | cancela | estorna e devolve | ignora | ignora |
+
+- O total do `pago` vale: se a cliente pagou no cartão com acréscimo, a diferença vira `acrescimo_centavos`.
+- A taxa do pedido do site usa as mesmas taxas por forma de pagamento da decisão 25, por enquanto. Se a taxa do checkout online for diferente da maquininha, ela ganha campos próprios na F5c.
+- Tudo do site entra na auditoria como usuário `site` (`site.pedido_criado`, `site.pedido_pago`...), sem desfazer: quem manda nesses passos é o pagamento.
