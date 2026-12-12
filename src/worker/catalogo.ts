@@ -1,3 +1,4 @@
+import { hojeBelem } from "../compartilhado/datas";
 // Catálogo do site no formato do contrato (santana-fit-site/docs/painel.md):
 // o mesmo objeto que as páginas recebem como window.SANTANA.
 //
@@ -30,6 +31,8 @@ export interface CatalogoDoSite {
   depoimentos: { nome: string; texto: string }[];
   categorias: string[];
   produtos: ProdutoDoSite[];
+  /** Só as promoções no ar hoje; o campo some quando não há nenhuma (F5c). */
+  promocoes?: { id: number; nome: string; tipo: string; alvo_tipo: string; alvo: string | null; valor: number; inicio: string; fim: string }[];
   aviso?: { texto: string; ate?: string };
   pausada: boolean;
   mensagemPausa?: string;
@@ -171,7 +174,12 @@ export async function carregarCatalogo(db: D1Database, agora: Date = new Date())
   ]);
 
   const cfg = new Map((config!.results as { chave: string; valor: string }[]).map((r) => [r.chave, JSON.parse(r.valor)]));
-  return montarCatalogo(
+  const hoje = hojeBelem(agora);
+  const noAr = await db
+    .prepare("SELECT id, nome, tipo, alvo_tipo, alvo, valor, inicio, fim FROM promocoes WHERE ativa = 1 AND inicio <= ? AND fim >= ? ORDER BY id")
+    .bind(hoje, hoje)
+    .all<NonNullable<CatalogoDoSite["promocoes"]>[number]>();
+  const catalogo = montarCatalogo(
     {
       site: cfg.get("site") as ConfigSite,
       whatsapp: (cfg.get("loja") as { whatsapp: string }).whatsapp,
@@ -184,4 +192,5 @@ export async function carregarCatalogo(db: D1Database, agora: Date = new Date())
     },
     agora,
   );
+  return noAr.results.length ? { ...catalogo, promocoes: noAr.results } : catalogo;
 }

@@ -39,6 +39,9 @@ Configurações (F5c):
 - **Regra do frete**: grátis até X metros, valor do 1º km e faixas por km. Ao salvar, o painel recalcula todos os bairros (se a dona quiser) e escreve o texto da regra que a cliente lê no site.
 - **Equipe**: adicionar e tirar o acesso de quem usa o painel, sem mexer no banco. Ninguém tira o próprio acesso por engano.
 - Tudo com auditoria e "Desfazer". Desfazer a regra só vale se nenhum bairro foi mexido depois.
+- **Promoções**: porcentagem, valor em reais ou frete grátis, para a loja toda, um produto, uma categoria, um bairro ou uma região, com dia de início e de fim. Ao lançar uma venda no painel, a promoção que vale aparece como sugestão com um toque em "Aplicar". Vale só a que mais desconta; o frete grátis vale junto. O catálogo do site já leva as promoções no ar (campo novo `promocoes`, que some quando não há nenhuma); falta o site usá-las no checkout.
+
+<img src="docs/prints/computador-promocoes.webp" alt="Tela Promoções no computador, com nova promoção e a lista (dados de exemplo)" width="100%">
 
 <img src="docs/prints/computador-frete.webp" alt="Tela Frete no computador, com a regra do frete e o preço por bairro (dados de exemplo)" width="100%">
 
@@ -102,6 +105,10 @@ Base (F0):
 A caminho: fotos pelo celular, o site lendo o catálogo do painel no ar, pedidos do site entrando sozinhos e o mapa de vendas da Grande Belém (veja o [Roteiro](#roteiro)).
 
 ## Telas
+
+| Promoções | Sugestão na venda |
+|---|---|
+| <img src="docs/prints/celular-promocoes.webp" alt="Promoções no ar e nova promoção"> | <img src="docs/prints/celular-venda-promocao.webp" alt="Lançar venda sugerindo a promoção com o botão Aplicar"> |
 
 | Configurações | Frete | Equipe |
 |---|---|---|
@@ -249,7 +256,7 @@ Análise sempre por bairro, sem expor clientes.
 - [ ] **F1b · Fotos**: enviar do celular, reduzir no aparelho, ordenar, guardar no R2
 - [ ] **F5 · Painel → site**: `/interno/catalogo` e `/interno/frete` com token ✔ (aceite local aprovado); falta ligar o site no ar
 - [x] **F5b · Site**: aviso do topo, pausar a loja, dados da loja, depoimentos, regra de cartão e atacado, demonstração
-- [ ] **F5c · Frete, equipe e promoções**: frete por bairro, regra do frete e equipe ✔; faltam as promoções
+- [ ] **F5c · Frete, equipe e promoções**: frete por bairro, regra do frete, equipe e promoções no painel ✔; falta o checkout do site aplicar as promoções
 - [x] **F2 · Vendas, pedidos e clientes**: venda de balcão em 2 toques, status, romaneio, WhatsApp da cliente, entregas, lançamentos
 - [x] **F3 · Despesas e financeiro**: despesas, contas a pagar, taxas da maquininha, lucro bruto, gráficos do mês
 - [ ] **M1 · Mapa de vendas**: bairros por faixa de frete e vendas por bairro (precisa do R2)

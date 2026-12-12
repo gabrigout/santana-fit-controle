@@ -11,7 +11,10 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - **Regra do frete** editável (grátis até X m, 1º km, faixas por km, regiões "a combinar") com opção de recalcular todos os bairros. O texto da regra que a cliente lê no site é refeito sozinho.
 - **Equipe**: adicionar pessoa (nome, e-mail, perfil), tirar e devolver o acesso. Não deixa a pessoa tirar o próprio acesso.
 - Tudo auditado (`frete.regra`, `bairro.alterou`, `equipe.criou`, `equipe.alterou`) e com "Desfazer". Desfazer a regra recusa se algum bairro foi mexido depois.
-- 10 testes novos.
+- **Promoções** (`/configuracoes/promocoes`): criar, pausar e acompanhar (No ar, Agendada, Encerrada, Pausada). Porcentagem, valor em reais ou frete grátis; loja toda, produto, categoria, bairro ou região; dias de início e fim inclusos. Com auditoria e "Desfazer" (desfazer a criação pausa, não apaga).
+- **Lançar venda** sugere a promoção que vale ("Aplicar" preenche o desconto e zera o frete se for frete grátis). Vale só a que mais desconta; frete grátis vale junto.
+- **`/interno/catalogo`** ganha o campo opcional `promocoes` (só as no ar hoje). Sem promoção, o campo some e o catálogo fica igual ao de antes. O site ainda não usa o campo.
+- 23 testes novos no total desta fase (159 no painel).
 
 ## [0.8.0] - F4 · Pedidos do site
 

@@ -27,6 +27,8 @@ export type AcaoAuditada =
   | "bairro.alterou"
   | "equipe.criou"
   | "equipe.alterou"
+  | "promocao.criou"
+  | "promocao.alterou"
   | "site.pedido_criado"
   | "site.pedido_pago"
   | "site.pedido_estornado"

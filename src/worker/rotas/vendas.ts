@@ -9,6 +9,7 @@ import { calcularVenda, normalizarWhatsapp, numeroDoPedido, type LinhaVenda, typ
 import type { Bairro, Cliente, DadosVenda, Lancamento, PedidoDetalhe, PedidoResumo } from "../../compartilhado/pedidos";
 import type { ErroApi } from "../../compartilhado/tipos";
 import { calcularTaxa } from "../../compartilhado/financeiro";
+import type { Promocao } from "../../compartilhado/promocoes";
 import { taxasDaLoja } from "./financeiro";
 import { NAO_CONCLUIDO, PEDIDO_VALIDO } from "../consultas";
 
@@ -58,6 +59,13 @@ vendas.get("/venda/dados", async (c) => {
     produtos: (produtos!.results as Omit<DadosVenda["produtos"][number], "variacoes">[]).map((p) => ({ ...p, variacoes: porProduto.get(p.id) ?? [] })),
     bairros: bairros!.results as Bairro[],
     regras: await regrasDaVenda(db),
+    promocoes: (
+      await db
+        .prepare("SELECT id, nome, tipo, alvo_tipo, alvo, valor, inicio, fim, ativa FROM promocoes WHERE ativa = 1 AND inicio <= ? AND fim >= ? ORDER BY id")
+        .bind(hojeBelem(), hojeBelem())
+        .all<Promocao>()
+    ).results,
+    hoje: hojeBelem(),
   } satisfies DadosVenda);
 });
 

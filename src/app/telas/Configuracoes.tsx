@@ -1,6 +1,6 @@
 // Configurações: frete por bairro, regra do frete e equipe. Tudo com "Desfazer".
 import { useEffect, useMemo, useState } from "preact/hooks";
-import { ArrowLeft, ChevronRight, Globe, MapPinned, Route, UserPlus, Users, Wallet } from "lucide-preact";
+import { ArrowLeft, ChevronRight, Globe, MapPinned, Route, Tag, UserPlus, Users, Wallet } from "lucide-preact";
 import { enviar } from "../api";
 import { avisarErro, avisarSalvo } from "../avisos";
 import { useDados } from "../usarDados";
@@ -14,6 +14,7 @@ import { centavosParaTexto, paraCentavos, type Mudanca } from "../../compartilha
 
 const ATALHOS = [
   { caminho: "/configuracoes/frete", icone: MapPinned, titulo: "Frete", texto: "Preço por bairro e a regra de cálculo" },
+  { caminho: "/configuracoes/promocoes", icone: Tag, titulo: "Promoções", texto: "Descontos e frete grátis por período" },
   { caminho: "/configuracoes/equipe", icone: Users, titulo: "Equipe", texto: "Quem pode entrar no painel" },
   { caminho: "/site", icone: Globe, titulo: "Site da loja", texto: "Pausar, aviso, atacado, acréscimo do cartão" },
   { caminho: "/financeiro", icone: Wallet, titulo: "Taxas da maquininha", texto: "Pix, débito e crédito, em Financeiro" },
