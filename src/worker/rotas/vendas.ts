@@ -8,6 +8,8 @@ import { hojeBelem, mesAtualBelem, mesValido } from "../../compartilhado/datas";
 import { calcularVenda, normalizarWhatsapp, numeroDoPedido, type LinhaVenda, type StatusLogistica } from "../../compartilhado/venda";
 import type { Bairro, Cliente, DadosVenda, Lancamento, PedidoDetalhe, PedidoResumo } from "../../compartilhado/pedidos";
 import type { ErroApi } from "../../compartilhado/tipos";
+import { calcularTaxa } from "../../compartilhado/financeiro";
+import { taxasDaLoja } from "./financeiro";
 
 const vendas = new Hono<Contexto>();
 const AGORA = "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')";
@@ -246,6 +248,8 @@ vendas.post("/vendas", corpo(esquemaVenda), async (c) => {
     };
   });
   const venda = calcularVenda(linhas, { desconto: d.desconto_centavos, pagamento: d.pagamento, frete }, regras);
+  // Taxa da maquininha do dia: fica guardada na venda (mudar a taxa depois não muda vendas antigas).
+  const taxa = calcularTaxa(venda.total, d.pagamento, await taxasDaLoja(db));
   const semMotivo = venda.itens.findIndex((it, i) => it.ajustado && !d.linhas[i]!.motivo);
   if (semMotivo >= 0) return erro(c, 400, `Diga o motivo do preço mudado em ${venda.itens[semMotivo]!.nome}.`);
 
@@ -299,11 +303,11 @@ vendas.post("/vendas", corpo(esquemaVenda), async (c) => {
         `INSERT INTO pedidos (order_nsu, origem, cliente_id, data_venda, status_pagamento, status_logistica, preco_tipo,
            subtotal_centavos, desconto_centavos, acrescimo_centavos, frete_centavos, total_centavos, taxa_pagamento_centavos,
            entrega_tipo, bairro_id, regiao, bairro, endereco, numero, complemento, referencia, observacoes, criado_por, pago_em, entregue_em)
-         VALUES (?, ?, ${clienteSql}, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ${d.pago ? AGORA : "NULL"}, ${levou ? AGORA : "NULL"})`,
+         VALUES (?, ?, ${clienteSql}, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ${d.pago ? AGORA : "NULL"}, ${levou ? AGORA : "NULL"})`,
       )
       .bind(
         nsu, d.origem, ...clienteParams, dataVenda, d.pago ? "pago" : "aguardando", levou ? "retirado" : "novo", venda.atacado ? "atacado" : "varejo",
-        venda.subtotal, venda.desconto, venda.acrescimo, venda.frete, venda.total,
+        venda.subtotal, venda.desconto, venda.acrescimo, venda.frete, venda.total, taxa,
         entregaTipo, bairro?.id ?? null, bairro?.regiao ?? null, bairro?.nome ?? null,
         d.entrega.tipo === "entrega" ? (d.entrega.endereco ?? null) : null, d.entrega.tipo === "entrega" ? (d.entrega.numero ?? null) : null,
         d.entrega.tipo === "entrega" ? (d.entrega.complemento ?? null) : null, d.entrega.tipo === "entrega" ? (d.entrega.referencia ?? null) : null,
@@ -325,9 +329,9 @@ vendas.post("/vendas", corpo(esquemaVenda), async (c) => {
     db
       .prepare(
         `INSERT INTO pagamentos (pedido_id, metodo, canal, valor_bruto_centavos, taxa_centavos, valor_liquido_centavos, status, pago_em)
-         VALUES (${pedidoId}, ?, 'loja', ?, 0, ?, ?, ${d.pago ? AGORA : "NULL"})`,
+         VALUES (${pedidoId}, ?, 'loja', ?, ?, ?, ?, ${d.pago ? AGORA : "NULL"})`,
       )
-      .bind(nsu, d.pagamento, venda.total, venda.total, d.pago ? "pago" : "aguardando"),
+      .bind(nsu, d.pagamento, venda.total, taxa, venda.total - taxa, d.pago ? "pago" : "aguardando"),
   );
   if (d.entrega.tipo === "entrega") mudancas.push(db.prepare(`INSERT INTO entregas (pedido_id) VALUES (${pedidoId})`).bind(nsu));
 

@@ -13,6 +13,7 @@ import loja from "./rotas/loja";
 import interno from "./rotas/interno";
 import siteRotas from "./rotas/site";
 import vendasRotas from "./rotas/vendas";
+import financeiroRotas from "./rotas/financeiro";
 import type { Contexto } from "./tipos";
 import type { ErroApi } from "../compartilhado/tipos";
 
@@ -71,6 +72,7 @@ api.get(
 api.route("/", loja);
 api.route("/", siteRotas);
 api.route("/", vendasRotas);
+api.route("/", financeiroRotas);
 
 api.notFound((c) => c.json<ErroApi>({ erro: "Endereço não encontrado." }, 404));
 
