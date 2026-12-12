@@ -426,6 +426,31 @@ loja.post("/desfazer/:id", async (c) => {
     case "depoimento.alterou":
       mudancas.push(db.prepare("UPDATE depoimentos SET nome = ?, texto = ?, ativo = ? WHERE id = ?").bind(antes.nome, antes.texto, antes.ativo, Number(alvo)));
       break;
+    case "pedido.alterou": {
+      const atual = await db.prepare("SELECT status_logistica, status_pagamento FROM pedidos WHERE id = ?").bind(Number(alvo)).first<Record<string, string>>();
+      if (!atual || atual.status_logistica === "cancelado") return erro(c, 409, "O pedido mudou depois disso. Ajuste à mão.");
+      for (const k of ["status_logistica", "status_pagamento"]) {
+        if (k in depois && atual[k] !== depois[k]) return erro(c, 409, "O pedido mudou depois disso. Ajuste à mão.");
+      }
+      const campos = Object.keys(antes).filter((k) => ["status_logistica", "entregue_em", "status_pagamento", "pago_em"].includes(k));
+      mudancas.push(db.prepare(`UPDATE pedidos SET ${campos.map((k) => `${k} = ?`).join(", ")}, atualizado_em = ${AGORA} WHERE id = ?`).bind(...campos.map((k) => antes[k]), Number(alvo)));
+      if ("status_pagamento" in antes) {
+        mudancas.push(db.prepare("UPDATE pagamentos SET status = ?, pago_em = ? WHERE pedido_id = ?").bind(antes.status_pagamento, antes.pago_em ?? null, Number(alvo)));
+      }
+      if (antes.status_logistica === "pronto" && depois.status_logistica === "saiu_entrega") {
+        mudancas.push(db.prepare("UPDATE entregas SET saiu_em = NULL WHERE pedido_id = ?").bind(Number(alvo)));
+      }
+      if (depois.status_logistica === "entregue") mudancas.push(db.prepare("UPDATE entregas SET entregue_em = NULL WHERE pedido_id = ?").bind(Number(alvo)));
+      break;
+    }
+    case "cliente.alterou": {
+      const campos = Object.keys(antes).filter((k) => ["nome", "whatsapp", "bairro_id", "endereco", "numero", "complemento", "referencia", "aniversario", "observacoes"].includes(k));
+      mudancas.push(db.prepare(`UPDATE clientes SET ${campos.map((k) => `${k} = ?`).join(", ")}, atualizado_em = ${AGORA} WHERE id = ?`).bind(...campos.map((k) => antes[k]), Number(alvo)));
+      break;
+    }
+    case "entrega.alterou":
+      mudancas.push(db.prepare("UPDATE entregas SET motoboy = ?, custo_motoboy_centavos = ? WHERE pedido_id = ?").bind(antes.motoboy ?? null, antes.custo_motoboy_centavos ?? null, Number(alvo)));
+      break;
     default:
       return erro(c, 400, "Esta mudança não pode ser desfeita.");
   }

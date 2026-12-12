@@ -16,6 +16,14 @@ import { Produtos } from "./telas/Produtos";
 import { ProdutoEditar } from "./telas/ProdutoEditar";
 import { Categorias } from "./telas/Categorias";
 import { Site } from "./telas/Site";
+import { NovaVenda } from "./telas/NovaVenda";
+import { Pedidos } from "./telas/Pedidos";
+import { Pedido } from "./telas/Pedido";
+import { Romaneio } from "./telas/Romaneio";
+import { Clientes } from "./telas/Clientes";
+import { ClienteDetalhe } from "./telas/ClienteDetalhe";
+import { Entregas } from "./telas/Entregas";
+import { Lancamentos } from "./telas/Lancamentos";
 import type { Usuario } from "../compartilhado/tipos";
 
 function Tela({ caminho, usuario }: { caminho: string; usuario: Usuario | null }) {
@@ -25,6 +33,17 @@ function Tela({ caminho, usuario }: { caminho: string; usuario: Usuario | null }
   if (caminho.startsWith("/produtos/")) return <ProdutoEditar key={caminho} id={decodeURIComponent(caminho.slice("/produtos/".length))} />;
   if (caminho === "/categorias") return <Categorias />;
   if (caminho === "/site") return <Site />;
+  if (caminho === "/venda") return <NovaVenda />;
+  if (caminho === "/pedidos") return <Pedidos />;
+  const romaneio = caminho.match(/^\/pedidos\/(\d+)\/romaneio$/);
+  if (romaneio) return <Romaneio key={caminho} id={Number(romaneio[1])} />;
+  const pedido = caminho.match(/^\/pedidos\/(\d+)$/);
+  if (pedido) return <Pedido key={caminho} id={Number(pedido[1])} />;
+  if (caminho === "/clientes") return <Clientes />;
+  const cliente = caminho.match(/^\/clientes\/(\d+)$/);
+  if (cliente) return <ClienteDetalhe key={caminho} id={Number(cliente[1])} />;
+  if (caminho === "/entregas") return <Entregas />;
+  if (caminho === "/lancamentos") return <Lancamentos />;
   const rota = rotaDoCaminho(caminho);
   if (rota?.fase) return <EmBreve rota={rota} />;
   return <Inicio />;
@@ -53,7 +72,7 @@ export function App() {
       <main id="conteudo" class="conteudo">
         <AvisoConexao />
         <Tela caminho={caminho} usuario={usuario} />
-        <footer class="rodape">Santana Fit · Controle da loja · versão 0.2</footer>
+        <footer class="rodape">Santana Fit · Controle da loja · versão 0.5</footer>
       </main>
       <BarraInferior caminho={caminhoDoMenu(caminho)} />
       <AvisoFlutuante />

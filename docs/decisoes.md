@@ -64,3 +64,12 @@ A tela Site edita três chaves de `configuracoes`: `site` (pausa, aviso, loja, c
 
 ### 20. Horários ficam nas páginas do site (F5b)
 O site escreve os horários de funcionamento direto no HTML (`index.html`, `about.html`, `contact limpo.html`), fora do catálogo. Mudá-los pelo painel exige uma mudança no site; até lá, a tela avisa que eles ficam nas páginas.
+
+### 21. Uma regra de venda para o app e para o servidor (F2)
+`src/compartilhado/venda.ts` calcula atacado, preço ajustado, desconto, acréscimo do cartão (sobre os itens com desconto, sem o frete), frete e total. O app usa para a prévia ao vivo; o Worker recalcula com os preços do banco antes de salvar. O navegador só manda produto, tamanho, quantidade e, quando a dona muda um preço, o valor com o motivo.
+
+### 22. Venda acima do estoque e tamanhos não contados (F2)
+Se um tamanho contado tem menos peças do que a venda, o servidor responde 409 com a lista ("Só tem N") e a dona confirma; o saldo fica negativo (decisão 8). Tamanho "não contado" vende sem movimento de estoque, para não quebrar a regra "saldo = soma dos movimentos": quando a dona contar, a contagem vale a partir dali.
+
+### 23. Três jeitos de entregar (F2)
+"Levou agora" (balcão: o pedido já nasce retirado), "Vai retirar" (separar → pronto → retirado) e "Entrega" (separar → pronto → saiu → entregue). No banco continuam os dois tipos do esquema (`entrega` e `retirada`).

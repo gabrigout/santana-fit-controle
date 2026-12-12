@@ -17,33 +17,18 @@ export interface Rota {
 
 export const ROTAS: Rota[] = [
   { caminho: "/", titulo: "Início", icone: House, grupo: "dia" },
-  {
-    caminho: "/venda", titulo: "Lançar venda", icone: ShoppingBag, grupo: "dia", fase: "F2",
-    promessa: ["Venda em menos de 30 segundos", "Atacado automático com 3 peças ou mais", "Acréscimo do cartão e frete por bairro", "Baixa o estoque ao salvar"],
-  },
-  {
-    caminho: "/pedidos", titulo: "Pedidos", icone: Package, grupo: "dia", fase: "F2",
-    promessa: ["Pedidos do site, WhatsApp, loja e Instagram juntos", "Recebi o pagamento, Saiu para entrega, Cliente retirou", "WhatsApp da cliente e romaneio"],
-  },
-  {
-    caminho: "/entregas", titulo: "Entregas", icone: Truck, grupo: "dia", fase: "F2",
-    promessa: ["Lista do dia por região e bairro", "Link do mapa para o motoboy", "Frete cobrado × custo do motoboy"],
-  },
+  { caminho: "/venda", titulo: "Lançar venda", icone: ShoppingBag, grupo: "dia" },
+  { caminho: "/pedidos", titulo: "Pedidos", icone: Package, grupo: "dia" },
+  { caminho: "/entregas", titulo: "Entregas", icone: Truck, grupo: "dia" },
   { caminho: "/estoque", titulo: "Estoque", icone: Boxes, grupo: "loja" },
   { caminho: "/produtos", titulo: "Produtos", icone: Shirt, grupo: "loja" },
   { caminho: "/categorias", titulo: "Categorias", icone: Tags, grupo: "loja" },
-  {
-    caminho: "/clientes", titulo: "Clientes", icone: Users, grupo: "loja", fase: "F2",
-    promessa: ["Busca pelo WhatsApp", "Histórico, total gasto e última compra", "Quem não compra há 60 dias"],
-  },
+  { caminho: "/clientes", titulo: "Clientes", icone: Users, grupo: "loja" },
   {
     caminho: "/despesas", titulo: "Despesas", icone: ReceiptText, grupo: "gestao", fase: "F3",
     promessa: ["Lançar despesa em poucos toques", "Contas a pagar com vencimento", "Compra de mercadoria vira entrada no estoque"],
   },
-  {
-    caminho: "/lancamentos", titulo: "Lançamentos", icone: Banknote, grupo: "gestao", fase: "F2",
-    promessa: ["Vendas e despesas do mês numa lista só", "Cancelar sem apagar, com registro de quem fez"],
-  },
+  { caminho: "/lancamentos", titulo: "Lançamentos", icone: Banknote, grupo: "gestao" },
   {
     caminho: "/mapa", titulo: "Mapa de vendas", icone: MapIcon, grupo: "gestao", fase: "F3",
     promessa: ["Bairros da Grande Belém pintados por faixa de frete", "Vendas por bairro, sem expor clientes", "Rota do dia para o motoboy"],

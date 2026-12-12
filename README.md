@@ -15,7 +15,7 @@ Junta num lugar só as vendas do site, do WhatsApp, da loja física e do Instagr
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?logo=cloudflare&logoColor=white)
 ![Cloudflare D1](https://img.shields.io/badge/Cloudflare-D1-f38020?logo=cloudflare&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-instalável-5a0fc8?logo=pwa&logoColor=white)
-![Status](https://img.shields.io/badge/status-F5b%20·%20site%20pelo%20painel-c8a35a)
+![Status](https://img.shields.io/badge/status-F2%20·%20vendas%20e%20pedidos-c8a35a)
 
 <img src="docs/prints/computador-inicio.webp" alt="Início do painel no computador, com o resumo do mês e os seis números (dados de exemplo)" width="100%">
 
@@ -32,6 +32,16 @@ Este painel é o lugar único da loja. A dona abre no celular e, em poucos segun
 É um trabalho real para uma cliente e faz parte do meu portfólio.
 
 ## Recursos
+
+Vendas e pedidos (F2):
+
+- **Venda de balcão em 2 toques**: tocar no produto e "Salvar venda" (Pix, pago e "levou agora" já vêm marcados). Atacado automático com 3 peças ou mais, crédito +10% e débito +5%, desconto, preço mudado à mão com motivo e frete pela tabela do bairro.
+- **Prévia ao vivo** do total, calculada pela mesma regra que o servidor usa para conferir antes de salvar.
+- **"Só tem N"**: se a venda passar do estoque registrado, o painel avisa e a dona confirma.
+- **Pedidos de todas as origens** (loja, WhatsApp, Instagram e, depois, o site) com os botões "Saiu para entrega", "Marcar entregue", "Cliente retirou", "Recebi o pagamento", WhatsApp da cliente e **romaneio** para imprimir. Cancelar devolve as peças ao estoque e nada é apagado.
+- **Entregas do dia** por região e bairro, com link do mapa e frete cobrado × custo do motoboy.
+- **Clientes**: busca por nome ou WhatsApp, histórico, total gasto, quem compra no atacado e quem sumiu há 60 dias.
+- **Lançamentos do mês** e a lista real de pedidos em andamento no Início.
 
 O site pelo painel (F5 e F5b):
 
@@ -64,6 +74,14 @@ Base (F0):
 A caminho: fotos pelo celular, o site lendo o catálogo do painel, venda em menos de 30 segundos, pedidos e entregas, despesas e o mapa de vendas da Grande Belém (veja o [Roteiro](#roteiro)).
 
 ## Telas
+
+| Lançar venda | Pedidos | Romaneio |
+|---|---|---|
+| <img src="docs/prints/celular-venda.webp" alt="Lançar venda com atacado, crédito, entrega e prévia do total"> | <img src="docs/prints/celular-pedidos.webp" alt="Pedidos em andamento com os botões de cada passo"> | <img src="docs/prints/celular-romaneio.webp" alt="Romaneio para imprimir"> |
+
+| Um pedido | Clientes | Lançamentos do mês |
+|---|---|---|
+| <img src="docs/prints/celular-pedido.webp" alt="Detalhe do pedido com itens, totais, entrega e histórico"> | <img src="docs/prints/celular-clientes.webp" alt="Clientes com histórico e selos de atacado"> | <img src="docs/prints/celular-lancamentos.webp" alt="Lançamentos do mês"> |
 
 | Estoque no celular | Desfazer a última mudança | Tema escuro |
 |---|---|---|
@@ -184,7 +202,7 @@ Análise sempre por bairro, sem expor clientes.
 - [ ] **F5 · Painel → site**: `/interno/catalogo` e `/interno/frete` com token ✔ (aceite local aprovado); falta ligar o site no ar
 - [x] **F5b · Site**: aviso do topo, pausar a loja, dados da loja, depoimentos, regra de cartão e atacado, demonstração
 - [ ] **F5c · Frete e promoções**
-- [ ] **F2 · Vendas, pedidos e clientes**: venda em menos de 30 s, status, romaneio, WhatsApp da cliente
+- [x] **F2 · Vendas, pedidos e clientes**: venda de balcão em 2 toques, status, romaneio, WhatsApp da cliente, entregas, lançamentos
 - [ ] **F3 · Despesas, financeiro e mapa**: lucro bruto, gráfico do mês, mapa por faixa de frete
 - [ ] **F4 · Site → painel**: pedidos do site entrando sozinhos e baixando o estoque
 - [ ] **F6 · Relatórios e extras**: CSV, produtos parados, trocas, backups, anexos

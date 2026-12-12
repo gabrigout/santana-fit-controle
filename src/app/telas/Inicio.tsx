@@ -8,6 +8,9 @@ import { buscar, FalhaApi } from "../api";
 import { link } from "../navegacao";
 import { CartaoCarregando, CartaoNumero } from "../componentes/CartaoNumero";
 import { EstadoVazio } from "../componentes/EstadoVazio";
+import { CartaoPedido } from "../componentes/CartaoPedido";
+import { useDados } from "../usarDados";
+import type { PedidoResumo } from "../../compartilhado/pedidos";
 import { formatarReal } from "../../compartilhado/dinheiro";
 import { nomeCurtoDoMes } from "../../compartilhado/datas";
 import type { Resumo } from "../../compartilhado/resumo";
@@ -126,6 +129,22 @@ function Numeros({ resumo }: { resumo: Resumo }) {
   );
 }
 
+function PedidosEmAndamento() {
+  const { dados, recarregar } = useDados<PedidoResumo[]>("/api/pedidos?situacao=andamento");
+  if (!dados) return null;
+  if (dados.length === 0) {
+    return <EstadoVazio icone={Package}>Nenhum pedido em andamento. Os pedidos lançados aparecem aqui até serem entregues e pagos.</EstadoVazio>;
+  }
+  return (
+    <>
+      <div class="lista-cartoes">
+        {dados.slice(0, 5).map((p) => <CartaoPedido key={p.id} pedido={p} aoMudar={recarregar} />)}
+      </div>
+      {dados.length > 5 && <p class="linha-apoio"><a href={link("/pedidos")}>Ver todos os {dados.length} pedidos em andamento</a></p>}
+    </>
+  );
+}
+
 function Secoes({ resumo }: { resumo: Resumo }) {
   const temVendas = resumo.atual.pedidos > 0;
   return (
@@ -134,16 +153,7 @@ function Secoes({ resumo }: { resumo: Resumo }) {
         <div class="titulo-secao">
           <h2 id="pedidos-andamento-titulo">Pedidos em andamento</h2>
         </div>
-        {resumo.entregas.total > 0 ? (
-          <EstadoVazio icone={Package}>
-            {plural(resumo.entregas.total, "pedido espera", "pedidos esperam")} entrega ou retirada. A lista com os botões
-            "Saiu para entrega" e "Cliente retirou" chega na fase F2.
-          </EstadoVazio>
-        ) : (
-          <EstadoVazio icone={Package}>
-            Nenhum pedido em andamento. Os pedidos lançados aparecem aqui até serem entregues e pagos.
-          </EstadoVazio>
-        )}
+        <PedidosEmAndamento />
       </section>
 
       <section id="vendas-por-dia" class="cartao larga" aria-labelledby="vendas-por-dia-titulo">

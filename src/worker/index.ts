@@ -12,6 +12,7 @@ import { mesAtualBelem, mesValido } from "../compartilhado/datas";
 import loja from "./rotas/loja";
 import interno from "./rotas/interno";
 import siteRotas from "./rotas/site";
+import vendasRotas from "./rotas/vendas";
 import type { Contexto } from "./tipos";
 import type { ErroApi } from "../compartilhado/tipos";
 
@@ -69,6 +70,7 @@ api.get(
 
 api.route("/", loja);
 api.route("/", siteRotas);
+api.route("/", vendasRotas);
 
 api.notFound((c) => c.json<ErroApi>({ erro: "Endereço não encontrado." }, 404));
 
