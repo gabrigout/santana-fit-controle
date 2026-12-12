@@ -1,7 +1,7 @@
 // Telas do painel. As que ainda não existem mostram em que fase chegam.
 import {
   type LucideIcon,
-  Banknote, Boxes, ChartColumn, House, MapIcon, Package, ReceiptText, Settings, Shirt, ShoppingBag, Tags, Truck, Users,
+  Banknote, Boxes, ChartColumn, Globe, House, MapIcon, Package, ReceiptText, Settings, Shirt, ShoppingBag, Tags, Truck, Users,
 } from "lucide-preact";
 
 export interface Rota {
@@ -48,6 +48,7 @@ export const ROTAS: Rota[] = [
     caminho: "/mapa", titulo: "Mapa de vendas", icone: MapIcon, grupo: "gestao", fase: "F3",
     promessa: ["Bairros da Grande Belém pintados por faixa de frete", "Vendas por bairro, sem expor clientes", "Rota do dia para o motoboy"],
   },
+  { caminho: "/site", titulo: "Site da loja", icone: Globe, grupo: "gestao" },
   {
     caminho: "/relatorios", titulo: "Relatórios", icone: ChartColumn, grupo: "gestao", fase: "F6",
     promessa: ["Mais vendidos e produtos parados", "Vendas por bairro e por forma de pagamento", "Exportar CSV"],

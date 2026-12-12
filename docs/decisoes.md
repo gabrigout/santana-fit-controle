@@ -58,3 +58,9 @@ Cada mudança devolve o id da auditoria. Desfazer só vale para a mudança mais 
 
 ### 18. Testes com SQLite do Node (F1)
 `tests/ajuda/d1-local.mjs` usa o `node:sqlite` com a mesma interface do D1 e roda todas as migrations. Os testes da API chamam o Worker de verdade, sem servidor. O `@cloudflare/vitest-pool-workers` exigiria o Vitest 4.1, que esbarra no erro do npm da decisão 11.
+
+### 19. Configurações do site num lugar só (F5b)
+A tela Site edita três chaves de `configuracoes`: `site` (pausa, aviso, loja, cartão online, demonstração), `atacado_minimo` e `loja.whatsapp`. A API trabalha com um formato único (`DadosDoSite`), grava só o que mudou e guarda o antes e o depois na auditoria; desfazer reaplica o "antes". Campos de `site.loja` que a tela não edita (ex.: `pagamento`) são preservados, e campo vazio não vai para o site.
+
+### 20. Horários ficam nas páginas do site (F5b)
+O site escreve os horários de funcionamento direto no HTML (`index.html`, `about.html`, `contact limpo.html`), fora do catálogo. Mudá-los pelo painel exige uma mudança no site; até lá, a tela avisa que eles ficam nas páginas.

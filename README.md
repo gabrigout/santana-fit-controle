@@ -15,7 +15,7 @@ Junta num lugar só as vendas do site, do WhatsApp, da loja física e do Instagr
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?logo=cloudflare&logoColor=white)
 ![Cloudflare D1](https://img.shields.io/badge/Cloudflare-D1-f38020?logo=cloudflare&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-instalável-5a0fc8?logo=pwa&logoColor=white)
-![Status](https://img.shields.io/badge/status-F1%20·%20produtos%20e%20estoque-c8a35a)
+![Status](https://img.shields.io/badge/status-F5b%20·%20site%20pelo%20painel-c8a35a)
 
 <img src="docs/prints/computador-inicio.webp" alt="Início do painel no computador, com o resumo do mês e os seis números (dados de exemplo)" width="100%">
 
@@ -32,6 +32,16 @@ Este painel é o lugar único da loja. A dona abre no celular e, em poucos segun
 É um trabalho real para uma cliente e faz parte do meu portfólio.
 
 ## Recursos
+
+O site pelo painel (F5 e F5b):
+
+- **O painel entrega o catálogo e o frete para o site** (`/interno/catalogo` e `/interno/frete`), só com um token secreto, pelo Service Binding da Cloudflare. Teste de aceite feito com o próprio Worker do site.
+- **Pausar a loja com um botão** (férias, feriado), com mensagem para as clientes. O Início avisa quando a loja está pausada.
+- **Aviso no topo do site** com data para acabar ("Frete grátis hoje em Belém!").
+- **Dados da loja no site**: endereço, e-mail, a linha "sobre a loja" e o WhatsApp dos pedidos.
+- **Regras de venda**: a partir de quantas peças vale o atacado e o acréscimo do cartão pelo site.
+- **Depoimentos**: adicionar os reais e esconder os de exemplo.
+- **Desligar o modo demonstração**, só depois de trocar o endereço de exemplo pelo real.
 
 Produtos e estoque (F1):
 
@@ -62,6 +72,10 @@ A caminho: fotos pelo celular, o site lendo o catálogo do painel, venda em meno
 | Produtos | Um produto | Categorias |
 |---|---|---|
 | <img src="docs/prints/celular-produtos.webp" alt="Lista de produtos com foto, preço e selo No site"> | <img src="docs/prints/celular-produto.webp" alt="Produto com dados do site, tamanhos e estoque, fotos e histórico"> | <img src="docs/prints/celular-categorias.webp" alt="Categorias com ordem, renomear e desativar"> |
+
+| Site da loja | Pausar a loja | Início com a loja pausada |
+|---|---|---|
+| <img src="docs/prints/celular-site.webp" alt="Tela Site da loja: pausa, aviso, dados, regras, depoimentos e demonstração"> | <img src="docs/prints/celular-site-pausar.webp" alt="Loja pausada com o botão Desfazer"> | <img src="docs/prints/celular-inicio-pausada.webp" alt="Início avisando que a loja está pausada no site"> |
 
 <img src="docs/prints/computador-estoque.webp" alt="Estoque no computador" width="100%">
 
@@ -168,7 +182,7 @@ Análise sempre por bairro, sem expor clientes.
 - [x] **F1 · Produtos e estoque**: os 26 produtos do site importados, categorias, tamanhos, movimentos, alertas, auditoria e desfazer
 - [ ] **F1b · Fotos**: enviar do celular, reduzir no aparelho, ordenar, guardar no R2
 - [ ] **F5 · Painel → site**: `/interno/catalogo` e `/interno/frete` com token ✔ (aceite local aprovado); falta ligar o site no ar
-- [ ] **F5b · Site**: aviso do topo, pausar a loja, textos, depoimentos, regra de cartão e atacado, demonstração
+- [x] **F5b · Site**: aviso do topo, pausar a loja, dados da loja, depoimentos, regra de cartão e atacado, demonstração
 - [ ] **F5c · Frete e promoções**
 - [ ] **F2 · Vendas, pedidos e clientes**: venda em menos de 30 s, status, romaneio, WhatsApp da cliente
 - [ ] **F3 · Despesas, financeiro e mapa**: lucro bruto, gráfico do mês, mapa por faixa de frete

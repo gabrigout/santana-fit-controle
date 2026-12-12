@@ -4,6 +4,7 @@ import { Hono } from "hono";
 import { zValidator } from "@hono/zod-validator";
 import { z, type ZodType } from "zod";
 import { auditar, criarComAuditoria, gravarComAuditoria, ID_RECEM_CRIADO, type LinhaAuditoria } from "../auditoria";
+import { gravarMudancaSite, lerConfigSite, type MudancaSite } from "../config-site";
 import type { Contexto } from "../tipos";
 import { gerarId, nomeVariacao, type Categoria, type Movimento, type ProdutoDetalhe, type ProdutoResumo, type Variacao } from "../../compartilhado/produtos";
 import type { ErroApi } from "../../compartilhado/tipos";
@@ -416,6 +417,15 @@ loja.post("/desfazer/:id", async (c) => {
       }
       break;
     }
+    case "configuracao.alterou":
+      mudancas.push(...gravarMudancaSite(db, await lerConfigSite(db), antes as MudancaSite));
+      break;
+    case "depoimento.criou":
+      mudancas.push(db.prepare("UPDATE depoimentos SET ativo = 0 WHERE id = ?").bind(Number(alvo)));
+      break;
+    case "depoimento.alterou":
+      mudancas.push(db.prepare("UPDATE depoimentos SET nome = ?, texto = ?, ativo = ? WHERE id = ?").bind(antes.nome, antes.texto, antes.ativo, Number(alvo)));
+      break;
     default:
       return erro(c, 400, "Esta mudança não pode ser desfeita.");
   }
