@@ -1,7 +1,7 @@
 // Telas do painel. As que ainda não existem mostram em que fase chegam.
 import {
   type LucideIcon,
-  Banknote, Boxes, ChartColumn, House, MapIcon, Package, ReceiptText, Settings, ShoppingBag, Truck, Users,
+  Banknote, Boxes, ChartColumn, House, MapIcon, Package, ReceiptText, Settings, Shirt, ShoppingBag, Tags, Truck, Users,
 } from "lucide-preact";
 
 export interface Rota {
@@ -29,10 +29,9 @@ export const ROTAS: Rota[] = [
     caminho: "/entregas", titulo: "Entregas", icone: Truck, grupo: "dia", fase: "F2",
     promessa: ["Lista do dia por região e bairro", "Link do mapa para o motoboy", "Frete cobrado × custo do motoboy"],
   },
-  {
-    caminho: "/estoque", titulo: "Estoque", icone: Boxes, grupo: "loja", fase: "F1",
-    promessa: ["Os 26 produtos do site, por tamanho e cor", "Botões − e + com histórico de cada mudança", "Avisos de acabando e esgotado"],
-  },
+  { caminho: "/estoque", titulo: "Estoque", icone: Boxes, grupo: "loja" },
+  { caminho: "/produtos", titulo: "Produtos", icone: Shirt, grupo: "loja" },
+  { caminho: "/categorias", titulo: "Categorias", icone: Tags, grupo: "loja" },
   {
     caminho: "/clientes", titulo: "Clientes", icone: Users, grupo: "loja", fase: "F2",
     promessa: ["Busca pelo WhatsApp", "Histórico, total gasto e última compra", "Quem não compra há 60 dias"],
@@ -65,6 +64,12 @@ export const GRUPOS: Record<Rota["grupo"], string> = {
   gestao: "Gestão",
 };
 
+/** "/produtos/conjunto-aliny" → rota "/produtos". */
 export function rotaDoCaminho(caminho: string): Rota | undefined {
-  return ROTAS.find((r) => r.caminho === caminho);
+  return ROTAS.find((r) => r.caminho === caminho) ?? ROTAS.find((r) => r.caminho !== "/" && caminho.startsWith(r.caminho + "/"));
+}
+
+/** Item do menu que fica marcado: o da rota, mesmo numa página interna. */
+export function caminhoDoMenu(caminho: string): string {
+  return rotaDoCaminho(caminho)?.caminho ?? caminho;
 }

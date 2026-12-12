@@ -15,7 +15,7 @@ Junta num lugar só as vendas do site, do WhatsApp, da loja física e do Instagr
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?logo=cloudflare&logoColor=white)
 ![Cloudflare D1](https://img.shields.io/badge/Cloudflare-D1-f38020?logo=cloudflare&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-instalável-5a0fc8?logo=pwa&logoColor=white)
-![Status](https://img.shields.io/badge/status-F0%20·%20base-c8a35a)
+![Status](https://img.shields.io/badge/status-F1%20·%20produtos%20e%20estoque-c8a35a)
 
 <img src="docs/prints/computador-inicio.webp" alt="Início do painel no computador, com o resumo do mês e os seis números (dados de exemplo)" width="100%">
 
@@ -33,7 +33,16 @@ Este painel é o lugar único da loja. A dona abre no celular e, em poucos segun
 
 ## Recursos
 
-Já pronto (F0):
+Produtos e estoque (F1):
+
+- **Catálogo do site dentro do painel**: os 26 produtos, as 9 categorias, as fotos e os tamanhos foram importados do site, e o painel monta o catálogo no formato que o site já usa. Um teste garante que ele nasce **idêntico** ao do site.
+- **Estoque por tamanho**, com − / + num toque e contagem ao tocar no número. Avisos de "acabando" e "esgotado", e "não contado" até a dona contar.
+- **Nada some sem rastro**: toda mudança de estoque vira um movimento (contagem, entrada, ajuste com motivo), e toda mudança de produto ou categoria vai para a auditoria com o antes e o depois.
+- **Desfazer** a última mudança, direto no aviso de "Salvo".
+- **Produtos**: criar, editar preço, atacado, custo (que nunca vai para o site), tecido, descrição, destaque e tamanhos, e tirar do site sem apagar.
+- **Categorias**: criar, renomear (os produtos vão junto), ordenar e desativar.
+
+Base (F0):
 
 - **Início com o mês num relance**: frase-resumo ("Em dezembro de 2026: R$ 323,24 vendidos em 3 pedidos…"), seletor de mês e seis números: vendido, recebido, a receber, despesas, resultado e entregas pendentes, com a comparação com o mês anterior.
 - **Celular primeiro**: barra de navegação no pé da tela, botão "Vender" no centro, toques de 44 px, campos de 16 px. No computador vira menu lateral.
@@ -42,9 +51,19 @@ Já pronto (F0):
 - **Login por e-mail** com o Cloudflare Access, conferido de novo pelo próprio painel.
 - **Banco completo** desde o início: produtos e variações, movimentos de estoque, pedidos, pagamentos, entregas, despesas, trocas, promoções, auditoria e os 89 bairros atendidos.
 
-A caminho: estoque por tamanho e cor, venda em menos de 30 segundos, pedidos e entregas, despesas, mapa de vendas da Grande Belém e a ligação com o site (veja o [Roteiro](#roteiro)).
+A caminho: fotos pelo celular, o site lendo o catálogo do painel, venda em menos de 30 segundos, pedidos e entregas, despesas e o mapa de vendas da Grande Belém (veja o [Roteiro](#roteiro)).
 
 ## Telas
+
+| Estoque no celular | Desfazer a última mudança | Tema escuro |
+|---|---|---|
+| <img src="docs/prints/celular-estoque.webp" alt="Estoque no celular, com − e + por tamanho"> | <img src="docs/prints/celular-desfazer.webp" alt="Aviso de salvo com o botão Desfazer"> | <img src="docs/prints/celular-estoque-escuro.webp" alt="Estoque no tema escuro"> |
+
+| Produtos | Um produto | Categorias |
+|---|---|---|
+| <img src="docs/prints/celular-produtos.webp" alt="Lista de produtos com foto, preço e selo No site"> | <img src="docs/prints/celular-produto.webp" alt="Produto com dados do site, tamanhos e estoque, fotos e histórico"> | <img src="docs/prints/celular-categorias.webp" alt="Categorias com ordem, renomear e desativar"> |
+
+<img src="docs/prints/computador-estoque.webp" alt="Estoque no computador" width="100%">
 
 | Início no celular | Tema escuro | Ainda sem lançamentos |
 |---|---|---|
@@ -145,12 +164,15 @@ Análise sempre por bairro, sem expor clientes.
 
 ## Roteiro
 
-- [x] **F0 · Base**: Worker + Hono + D1 com migrations, login com Access, Início no layout do protótipo, PWA, testes e deploy pelo Git
-- [ ] **F1 · Produtos e estoque**: os 26 produtos do site, tamanhos e cores, movimentos e alertas
+- [x] **F0 · Base**: Worker + Hono + D1 com migrations, login com Access, Início no layout do protótipo, PWA, testes e deploy
+- [x] **F1 · Produtos e estoque**: os 26 produtos do site importados, categorias, tamanhos, movimentos, alertas, auditoria e desfazer
+- [ ] **F1b · Fotos**: enviar do celular, reduzir no aparelho, ordenar, guardar no R2
+- [ ] **F5 · Painel → site**: `/interno/catalogo` e `/interno/frete` com token, e o site lendo daqui
+- [ ] **F5b · Site**: aviso do topo, pausar a loja, textos, depoimentos, regra de cartão e atacado, demonstração
+- [ ] **F5c · Frete e promoções**
 - [ ] **F2 · Vendas, pedidos e clientes**: venda em menos de 30 s, status, romaneio, WhatsApp da cliente
 - [ ] **F3 · Despesas, financeiro e mapa**: lucro bruto, gráfico do mês, mapa por faixa de frete
 - [ ] **F4 · Site → painel**: pedidos do site entrando sozinhos e baixando o estoque
-- [ ] **F5 · Painel → site**: o site lê produtos, preços, estoque e frete daqui
 - [ ] **F6 · Relatórios e extras**: CSV, produtos parados, trocas, backups, anexos
 
 O histórico de versões está no [CHANGELOG](CHANGELOG.md).

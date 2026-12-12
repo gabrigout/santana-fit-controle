@@ -43,3 +43,9 @@ export function nomeCurtoDoMes(mes: string): string {
 export function diaEMes(data: string): string {
   return `${data.slice(8, 10)}/${data.slice(5, 7)}`;
 }
+
+/** Instante em UTC ("2026-12-02T18:04:00.000Z") → "02/12 15:04" no horário de Belém. */
+export function dataHoraBelem(iso: string): string {
+  const d = new Date(new Date(iso).getTime() + DESLOCAMENTO_MS).toISOString();
+  return `${d.slice(8, 10)}/${d.slice(5, 7)} ${d.slice(11, 16)}`;
+}

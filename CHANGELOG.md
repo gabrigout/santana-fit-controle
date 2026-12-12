@@ -3,7 +3,18 @@
 Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem as fases do [Roteiro](README.md#roteiro).
 
-## [Não lançado]
+## [Não lançado] - F1 · Produtos e estoque
+
+### Adicionado
+- Importação do catálogo do site (`scripts/importar-catalogo-site.mjs` → `migrations/0005`): 26 produtos, 9 categorias, fotos e tamanhos, com estoque "não contado" e custo em branco.
+- Tabelas `categorias` e `depoimentos`; colunas `produtos.ordem`, `produtos.nota`, `variacoes.ordem` e `auditoria.desfeito_em` (`migrations/0004`); configuração `site`.
+- Montagem do catálogo no formato do contrato do site (`src/worker/catalogo.ts`), testada para nascer idêntica ao `produtos.js` do site e passar no filtro do site. Ainda não exposta: a rota `/interno/catalogo` chega na F5.
+- API de produtos, categorias, tamanhos e estoque (contagem, entrada, ajuste com motivo), com validação Zod, auditoria de antes e depois e desfazer da última mudança.
+- Telas Estoque (resumo, filtros, − / + por tamanho), Produtos (busca, filtro, selo "no site"), Produto (dados do site, tamanhos e estoque, fotos, histórico, tirar do site), Novo produto e Categorias.
+- Aviso de "Salvo" / "Não foi salvo" com o botão Desfazer.
+- Testes da API contra um banco SQLite em memória com todas as migrations (`tests/ajuda/d1-local.mjs`).
+
+## [0.2.0] - 2026-12-02
 
 ### Adicionado
 - Deploy direto (`npm run deploy:direto`), com os arquivos do app embutidos no Worker (`wrangler.direto.jsonc`), para publicar sem o Workers Builds.
