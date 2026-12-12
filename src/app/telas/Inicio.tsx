@@ -1,11 +1,12 @@
 // Início: o mês da loja num relance (layout do protótipo "Painel Santana Fit").
 import { useCallback, useEffect, useState } from "preact/hooks";
 import {
-  Banknote, Boxes, ChartColumn, CircleAlert, ChevronDown, Clock, CreditCard, Package, ReceiptText, RefreshCw,
+  Banknote, Boxes, ChartColumn, CircleAlert, Clock, CreditCard, Package, ReceiptText, RefreshCw,
   ShoppingBag, Truck,
 } from "lucide-preact";
 import { buscar, FalhaApi } from "../api";
 import { link } from "../navegacao";
+import { SeletorMes } from "../componentes/Comuns";
 import { CartaoCarregando, CartaoNumero } from "../componentes/CartaoNumero";
 import { EstadoVazio } from "../componentes/EstadoVazio";
 import { CartaoPedido } from "../componentes/CartaoPedido";
@@ -15,6 +16,9 @@ import { formatarReal } from "../../compartilhado/dinheiro";
 import { nomeCurtoDoMes } from "../../compartilhado/datas";
 import type { Resumo } from "../../compartilhado/resumo";
 import type { MesDisponivel } from "../../compartilhado/tipos";
+import type { Financeiro } from "../../compartilhado/financeiro";
+import { NOME_PAGAMENTO } from "../../compartilhado/venda";
+import { BarrasDeitadas, VendasDespesasPorDia } from "../componentes/Graficos";
 
 const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
 
@@ -38,21 +42,6 @@ function useResumo(mes: string | null) {
   return { resumo, erro, tentarDeNovo };
 }
 
-function SeletorMes({ meses, valor, aoMudar }: { meses: MesDisponivel[]; valor: string; aoMudar: (m: string) => void }) {
-  return (
-    <label class="seletor-mes">
-      <span class="so-leitor">Mês</span>
-      <select value={valor} onChange={(e) => aoMudar((e.target as HTMLSelectElement).value)}>
-        {meses.map((m) => (
-          <option key={m.mes} value={m.mes}>
-            {m.nome.charAt(0).toUpperCase() + m.nome.slice(1)}
-          </option>
-        ))}
-      </select>
-      <ChevronDown size={18} aria-hidden />
-    </label>
-  );
-}
 
 function Numeros({ resumo }: { resumo: Resumo }) {
   const { atual: a, anterior: b, entregas } = resumo;
@@ -72,22 +61,16 @@ function Numeros({ resumo }: { resumo: Resumo }) {
         id="recebido"
         titulo="Recebido"
         valor={formatarReal(a.recebidoCentavos)}
-        apoio="pagamentos confirmados"
-        comparacao={cmp(a.recebidoCentavos, b.recebidoCentavos)}
-      />
-      <CartaoNumero
-        id="a-receber"
-        titulo="A receber"
-        valor={formatarReal(a.aReceberCentavos)}
-        apoio={a.pedidosSemPagamento > 0 ? plural(a.pedidosSemPagamento, "pedido sem pagamento", "pedidos sem pagamento") : "tudo recebido"}
+        apoio={a.aReceberCentavos > 0 ? `falta receber ${formatarReal(a.aReceberCentavos)}` : "tudo recebido"}
         situacao={a.aReceberCentavos > 0 ? "atencao" : null}
         extra={
-          a.aReceberCentavos > 0 && (
-            <span class="situacao atencao">
-              <Clock size={14} aria-hidden /> cobrar
-            </span>
+          a.pedidosSemPagamento > 0 && (
+            <a class="situacao atencao" href={link("/pedidos")}>
+              <Clock size={14} aria-hidden /> cobrar {plural(a.pedidosSemPagamento, "pedido", "pedidos")}
+            </a>
           )
         }
+        comparacao={cmp(a.recebidoCentavos, b.recebidoCentavos)}
       />
       <CartaoNumero
         id="despesas"
@@ -95,6 +78,21 @@ function Numeros({ resumo }: { resumo: Resumo }) {
         valor={formatarReal(a.despesasCentavos)}
         apoio={plural(a.lancamentosDespesa, "lançamento", "lançamentos")}
         comparacao={cmp(a.despesasCentavos, b.despesasCentavos, false)}
+      />
+      <CartaoNumero
+        id="lucro-bruto"
+        titulo="Lucro bruto"
+        valor={formatarReal(a.lucroBrutoCentavos)}
+        apoio={a.margemBruta === null ? "vendas − custo − taxas − motoboy" : `margem de ${Math.round(a.margemBruta * 100)}%`}
+        situacao={a.lucroBrutoCentavos < 0 ? "problema" : null}
+        extra={
+          a.pecasSemCusto > 0 && (
+            <a class="situacao atencao" href={link("/financeiro")}>
+              <CircleAlert size={14} aria-hidden /> {plural(a.pecasSemCusto, "peça sem custo", "peças sem custo")}
+            </a>
+          )
+        }
+        comparacao={cmp(a.lucroBrutoCentavos, b.lucroBrutoCentavos)}
       />
       <CartaoNumero
         id="resultado"
@@ -145,8 +143,65 @@ function PedidosEmAndamento() {
   );
 }
 
+function Graficos({ mes }: { mes: string }) {
+  const { dados: f } = useDados<Financeiro>(`/api/financeiro?mes=${mes}`);
+  const temMovimento = f?.porDia.some((d) => d.vendasCentavos || d.despesasCentavos) ?? false;
+  const totalPago = f?.porPagamento.reduce((s, p) => s + p.total_centavos, 0) ?? 0;
+  return (
+    <>
+      <section id="vendas-por-dia" class="cartao larga" aria-labelledby="vendas-por-dia-titulo">
+        <div class="titulo-secao">
+          <h2 id="vendas-por-dia-titulo">Vendas e despesas por dia</h2>
+          <a class="link-secao" href={link("/financeiro")}>Financeiro</a>
+        </div>
+        {!f ? <span class="esqueleto" style={{ display: "block", height: 220 }} /> : temMovimento ? (
+          <VendasDespesasPorDia dias={f.porDia} />
+        ) : (
+          <EstadoVazio icone={ChartColumn}>Nenhuma venda ou despesa neste mês ainda.</EstadoVazio>
+        )}
+      </section>
+
+      <section id="mais-vendidos" class="cartao" aria-labelledby="mais-vendidos-titulo">
+        <div class="titulo-secao">
+          <h2 id="mais-vendidos-titulo">Mais vendidos</h2>
+        </div>
+        {f && f.maisVendidos.length > 0 ? (
+          <BarrasDeitadas
+            rotuloTabela="Produto"
+            rotuloValor="Peças"
+            itens={f.maisVendidos.map((m) => ({
+              chave: m.produto_id ?? m.nome, rotulo: m.nome, valor: m.pecas,
+              textoValor: plural(m.pecas, "peça", "peças"), apoio: formatarReal(m.total_centavos),
+            }))}
+          />
+        ) : (
+          f && <EstadoVazio icone={Boxes}>Nenhuma venda neste mês ainda.</EstadoVazio>
+        )}
+      </section>
+
+      <section id="como-pagaram" class="cartao" aria-labelledby="como-pagaram-titulo">
+        <div class="titulo-secao">
+          <h2 id="como-pagaram-titulo">Como as clientes pagaram</h2>
+        </div>
+        {f && f.porPagamento.length > 0 ? (
+          <BarrasDeitadas
+            rotuloTabela="Forma de pagamento"
+            rotuloValor="Parte das vendas"
+            itens={f.porPagamento.map((p) => ({
+              chave: p.metodo, rotulo: NOME_PAGAMENTO[p.metodo], valor: p.total_centavos,
+              textoValor: `${Math.round((p.total_centavos / totalPago) * 100)}%`,
+              apoio: `${formatarReal(p.total_centavos)} · ${plural(p.pedidos, "pedido", "pedidos")}${p.taxa_centavos ? ` · ${formatarReal(p.taxa_centavos)} de taxa` : ""}`,
+            }))}
+          />
+        ) : (
+          f && <EstadoVazio icone={CreditCard}>Nenhuma venda neste mês ainda.</EstadoVazio>
+        )}
+      </section>
+    </>
+  );
+}
+
 function Secoes({ resumo }: { resumo: Resumo }) {
-  const temVendas = resumo.atual.pedidos > 0;
   return (
     <div class="secoes">
       <section id="pedidos-andamento" class="cartao larga" aria-labelledby="pedidos-andamento-titulo">
@@ -155,33 +210,7 @@ function Secoes({ resumo }: { resumo: Resumo }) {
         </div>
         <PedidosEmAndamento />
       </section>
-
-      <section id="vendas-por-dia" class="cartao larga" aria-labelledby="vendas-por-dia-titulo">
-        <div class="titulo-secao">
-          <h2 id="vendas-por-dia-titulo">Vendas e despesas por dia</h2>
-        </div>
-        <EstadoVazio icone={ChartColumn}>
-          {temVendas ? "O gráfico do mês chega na fase F3." : "Nenhuma venda neste mês ainda."}
-        </EstadoVazio>
-      </section>
-
-      <section id="mais-vendidos" class="cartao" aria-labelledby="mais-vendidos-titulo">
-        <div class="titulo-secao">
-          <h2 id="mais-vendidos-titulo">Mais vendidos</h2>
-        </div>
-        <EstadoVazio icone={Boxes}>
-          {temVendas ? "O ranking dos 6 mais vendidos chega na fase F3." : "Nenhuma venda neste mês ainda."}
-        </EstadoVazio>
-      </section>
-
-      <section id="como-pagaram" class="cartao" aria-labelledby="como-pagaram-titulo">
-        <div class="titulo-secao">
-          <h2 id="como-pagaram-titulo">Como as clientes pagaram</h2>
-        </div>
-        <EstadoVazio icone={CreditCard}>
-          {temVendas ? "Pix, dinheiro e cartão lado a lado chegam na fase F3." : "Nenhuma venda neste mês ainda."}
-        </EstadoVazio>
-      </section>
+      <Graficos mes={resumo.mes} />
     </div>
   );
 }

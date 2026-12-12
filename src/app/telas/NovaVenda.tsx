@@ -6,7 +6,7 @@ import { buscar, enviar, FalhaApi } from "../api";
 import { avisarErro, avisarSalvo } from "../avisos";
 import { useDados } from "../usarDados";
 import { link } from "../navegacao";
-import { Cabecalho, Carregando, ErroComBotao, FotoProduto } from "../componentes/Comuns";
+import { Escolhas, Cabecalho, Carregando, ErroComBotao, FotoProduto } from "../componentes/Comuns";
 import { formatarReal } from "../../compartilhado/dinheiro";
 import { hojeBelem } from "../../compartilhado/datas";
 import { centavosParaTexto, paraCentavos } from "../../compartilhado/produtos";
@@ -38,20 +38,6 @@ const ENTREGAS: { valor: TipoEntrega; texto: string }[] = [
 
 const nomeTamanho = (v: { tamanho: string; cor: string }) => [v.tamanho, v.cor].filter(Boolean).join(" · ") || "sem tamanho";
 
-function Escolhas<T extends string>({ rotulo, opcoes, valor, aoMudar }: { rotulo: string; opcoes: { valor: T; texto: string }[]; valor: T; aoMudar: (v: T) => void }) {
-  return (
-    <fieldset class="campo">
-      <legend>{rotulo}</legend>
-      <div class="atalhos escolhas">
-        {opcoes.map((o) => (
-          <button key={o.valor} type="button" class={valor === o.valor ? "principal" : undefined} aria-pressed={valor === o.valor} onClick={() => aoMudar(o.valor)}>
-            {o.texto}
-          </button>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
 
 export function NovaVenda() {
   const { dados, erro, recarregar } = useDados<DadosVenda>("/api/venda/dados");

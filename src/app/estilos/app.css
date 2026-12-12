@@ -787,3 +787,5 @@ textarea {
 .em-breve .cartao p {
   margin-top: 0;
 }
+
+.link-secao { font-size: 13px; font-weight: 600; color: var(--destaque-texto); }

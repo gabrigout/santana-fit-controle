@@ -3,7 +3,23 @@
 Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem as fases do [Roteiro](README.md#roteiro).
 
-## [Não lançado] - F2 · Vendas, pedidos e clientes
+## [Não lançado] - F3 · Despesas e financeiro
+
+### Adicionado
+- **Despesas**: lançar em poucos toques (valor, categoria, o que foi, fornecedor, data), **contas a pagar** com vencimento ("atrasada", "vence hoje"), "Marcar como paga" com desfazer e cancelar sem apagar.
+- **Compra de mercadoria com entrada no estoque**: escolher produto, tamanho e quantidade; vira movimento de entrada ligado à despesa. Desfazer na hora tira as peças (se o estoque não mudou no meio).
+- **Taxas da maquininha** por forma de pagamento (Pix, dinheiro, débito, crédito), editadas no Financeiro. Começam sem valor: nada inventado. Cada venda nova guarda a taxa do dia em `pedidos.taxa_pagamento_centavos` e no pagamento (bruto, taxa e líquido).
+- **Financeiro**: lucro bruto (vendas − custo das peças − taxas − motoboy), lucro do mês (lucro bruto − despesas da loja), sobra no caixa, contas a pagar, compras de mercadoria, o mês linha a linha comparado ao anterior, despesas por categoria e taxas por forma de pagamento. Avisos quando falta taxa, custo de peça ou valor do motoboy.
+- **Início**: cartão de lucro bruto (com margem e "peças sem custo"), "Recebido" junta o que falta receber, e os três gráficos chegam: vendas e despesas por dia, mais vendidos (6) e como as clientes pagaram.
+- Gráficos em SVG próprio, sem biblioteca: legenda, dica ao tocar (ou com as setas do teclado), "Ver em tabela" e cores validadas para daltonismo e contraste nos temas claro e escuro.
+- Migration `0006_financeiro.sql` (taxas vazias, índice de contas a pagar, `movimentos_estoque.despesa_id`).
+- API: `GET/POST /api/despesas`, `PATCH /api/despesas/:id`, `POST /api/despesas/:id/cancelar`, `GET/PUT /api/financeiro/taxas`, `GET /api/financeiro?mes=`. Auditoria `despesa.criou|alterou|cancelou` e `taxas.alterou`, todas com desfazer.
+- 23 testes novos (111 no total).
+
+### Mudado
+- O menu ganha **Financeiro** e **Despesas**. O mapa de vendas passa a ser a fase M1 (precisa do R2) e as Configurações ficam para a F5c.
+
+## [0.6.0] - 2026-12-12 - F2 · Vendas, pedidos e clientes
 
 ### Adicionado
 - **Lançar venda**: busca de produto, tamanho, quantidade, atacado automático, preço mudado à mão com motivo, desconto, Pix/dinheiro/crédito (+10%)/débito (+5%), "já recebi", levou agora / vai retirar / entrega com frete pelo bairro (ou valor combinado), origem (loja, WhatsApp, Instagram), cliente nova ou existente (busca por nome ou WhatsApp), data e observação. Prévia ao vivo e barra de salvar sempre à mão.

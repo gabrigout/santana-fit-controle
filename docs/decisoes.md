@@ -73,3 +73,26 @@ Se um tamanho contado tem menos peças do que a venda, o servidor responde 409 c
 
 ### 23. Três jeitos de entregar (F2)
 "Levou agora" (balcão: o pedido já nasce retirado), "Vai retirar" (separar → pronto → retirado) e "Entrega" (separar → pronto → saiu → entregue). No banco continuam os dois tipos do esquema (`entrega` e `retirada`).
+
+### 24. Lucro bruto, lucro do mês e caixa (F3)
+- **Lucro bruto** = vendas − custo das peças vendidas − taxas da maquininha − motoboy das entregas.
+- **Lucro do mês** = lucro bruto − despesas da loja.
+- **Compra de mercadoria fica fora do lucro**: vira estoque, e o custo entra quando a peça é vendida (pelo `custo_unit_centavos` gravado no item). Sem isso, a mesma peça contaria duas vezes.
+- **Caixa** = vendas pagas − despesas pagas (com mercadoria), pelo mês do pagamento.
+- Pedido cancelado ou estornado não conta em nada.
+- Peça sem custo informado e entrega sem valor do motoboy aparecem como aviso, porque deixam o lucro maior do que é.
+
+### 25. Taxa da maquininha guardada em cada venda (F3)
+A taxa é configurada por forma de pagamento, em pontos-base (`configuracoes.taxas_pagamento`). Ela começa vazia (`null` = não informada, conta zero) e o painel avisa enquanto faltar. Ao salvar uma venda, o servidor calcula `round(total × taxa)` e guarda em `pedidos.taxa_pagamento_centavos` e em `pagamentos` (taxa e líquido). Mudar a taxa depois não reescreve vendas antigas, como na maquininha de verdade. A taxa é sobre o total cobrado, frete incluído. Por enquanto há uma taxa por forma de pagamento, sem parcelamento; parcelas entram quando o site mandar pedidos (F4).
+
+### 26. Despesa: data, vencimento e pagamento (F3)
+- `data` é o dia da despesa (não pode ser no futuro); conta futura usa `vencimento`.
+- `pago_em` guarda o **dia de Belém** em que foi paga (a data da despesa, quando ela já nasce paga).
+- Cancelar preenche `cancelado_em` e nada é apagado. As peças que entraram no estoque ficam lá, e o aviso manda ajustar em Estoque. Só o "Desfazer" logo depois de lançar devolve o estoque, e só se ninguém mexeu nele no meio.
+- Motoboy de pedido é anotado na entrega, não como despesa, para não contar duas vezes; a tela lembra disso.
+
+### 27. Gráficos sem biblioteca (F3)
+São só três gráficos, então SVG e HTML próprios, sem biblioteca, o que mantém o app leve (cerca de 41 kB gzip).
+- **Vendas × despesas por dia**: vendas sobem e despesas descem a partir da mesma linha do zero, com um eixo só. Assim cabe um dia por coluna no celular.
+- **Cores**: vendas em dourado e despesas em azul (`--serie-vendas` e `--serie-despesas`). O validador de paleta aprovou brilho, saturação, separação para daltonismo e contraste, sobre o fundo claro e sobre o escuro. O preto da marca não serve como série: lê como cinza.
+- **Acessibilidade**: dica ao tocar, com as setas do teclado ou ao passar o mouse, e "Ver em tabela" com os mesmos números.

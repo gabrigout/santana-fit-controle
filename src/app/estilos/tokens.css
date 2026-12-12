@@ -44,7 +44,9 @@
   --bom: var(--sf-bom);
   --atencao: var(--sf-atencao);
   --problema: var(--sf-problema);
-  --serie-comparacao: var(--sf-ink);
+  /* Séries dos gráficos (validadas: daltonismo, contraste e brilho, sobre #ffffff). */
+  --serie-vendas: #a8823a;
+  --serie-despesas: #3a5a96;
   --resumo-fundo: var(--sf-ink);
   --resumo-borda: transparent;
   --sombra: 0 1px 2px rgba(14, 12, 9, 0.05);
@@ -64,7 +66,8 @@
     --bom: #7cc79a;
     --atencao: #e2a54e;
     --problema: #e5806f;
-    --serie-comparacao: var(--sf-gold-light);
+    --serie-vendas: #bb944b;
+    --serie-despesas: #7592d4;
     --resumo-fundo: var(--sf-ink-2);
     --resumo-borda: rgba(200, 163, 90, 0.35);
     --sombra: none;
@@ -83,7 +86,8 @@
   --bom: #7cc79a;
   --atencao: #e2a54e;
   --problema: #e5806f;
-  --serie-comparacao: var(--sf-gold-light);
+  --serie-vendas: #bb944b;
+  --serie-despesas: #7592d4;
   --resumo-fundo: var(--sf-ink-2);
   --resumo-borda: rgba(200, 163, 90, 0.35);
   --sombra: none;
