@@ -24,6 +24,8 @@ import { Clientes } from "./telas/Clientes";
 import { ClienteDetalhe } from "./telas/ClienteDetalhe";
 import { Entregas } from "./telas/Entregas";
 import { Lancamentos } from "./telas/Lancamentos";
+import { Despesas } from "./telas/Despesas";
+import { Financeiro } from "./telas/Financeiro";
 import type { Usuario } from "../compartilhado/tipos";
 
 function Tela({ caminho, usuario }: { caminho: string; usuario: Usuario | null }) {
@@ -44,6 +46,8 @@ function Tela({ caminho, usuario }: { caminho: string; usuario: Usuario | null }
   if (cliente) return <ClienteDetalhe key={caminho} id={Number(cliente[1])} />;
   if (caminho === "/entregas") return <Entregas />;
   if (caminho === "/lancamentos") return <Lancamentos />;
+  if (caminho === "/despesas") return <Despesas />;
+  if (caminho === "/financeiro") return <Financeiro />;
   const rota = rotaDoCaminho(caminho);
   if (rota?.fase) return <EmBreve rota={rota} />;
   return <Inicio />;
@@ -72,7 +76,7 @@ export function App() {
       <main id="conteudo" class="conteudo">
         <AvisoConexao />
         <Tela caminho={caminho} usuario={usuario} />
-        <footer class="rodape">Santana Fit · Controle da loja · versão 0.5</footer>
+        <footer class="rodape">Santana Fit · Controle da loja · versão 0.7</footer>
       </main>
       <BarraInferior caminho={caminhoDoMenu(caminho)} />
       <AvisoFlutuante />

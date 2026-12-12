@@ -1,7 +1,7 @@
 // Telas do painel. As que ainda não existem mostram em que fase chegam.
 import {
   type LucideIcon,
-  Banknote, Boxes, ChartColumn, Globe, House, MapIcon, Package, ReceiptText, Settings, Shirt, ShoppingBag, Tags, Truck, Users,
+  Banknote, Boxes, ChartColumn, Globe, House, MapIcon, Package, ReceiptText, Settings, Shirt, ShoppingBag, Tags, Truck, Users, Wallet,
 } from "lucide-preact";
 
 export interface Rota {
@@ -24,13 +24,11 @@ export const ROTAS: Rota[] = [
   { caminho: "/produtos", titulo: "Produtos", icone: Shirt, grupo: "loja" },
   { caminho: "/categorias", titulo: "Categorias", icone: Tags, grupo: "loja" },
   { caminho: "/clientes", titulo: "Clientes", icone: Users, grupo: "loja" },
-  {
-    caminho: "/despesas", titulo: "Despesas", icone: ReceiptText, grupo: "gestao", fase: "F3",
-    promessa: ["Lançar despesa em poucos toques", "Contas a pagar com vencimento", "Compra de mercadoria vira entrada no estoque"],
-  },
+  { caminho: "/financeiro", titulo: "Financeiro", icone: Wallet, grupo: "gestao" },
+  { caminho: "/despesas", titulo: "Despesas", icone: ReceiptText, grupo: "gestao" },
   { caminho: "/lancamentos", titulo: "Lançamentos", icone: Banknote, grupo: "gestao" },
   {
-    caminho: "/mapa", titulo: "Mapa de vendas", icone: MapIcon, grupo: "gestao", fase: "F3",
+    caminho: "/mapa", titulo: "Mapa de vendas", icone: MapIcon, grupo: "gestao", fase: "M1",
     promessa: ["Bairros da Grande Belém pintados por faixa de frete", "Vendas por bairro, sem expor clientes", "Rota do dia para o motoboy"],
   },
   { caminho: "/site", titulo: "Site da loja", icone: Globe, grupo: "gestao" },
@@ -39,8 +37,8 @@ export const ROTAS: Rota[] = [
     promessa: ["Mais vendidos e produtos parados", "Vendas por bairro e por forma de pagamento", "Exportar CSV"],
   },
   {
-    caminho: "/configuracoes", titulo: "Configurações", icone: Settings, grupo: "gestao", fase: "F3",
-    promessa: ["Tabela de frete, taxas e regra do atacado", "Dados da loja e modo demonstração do site"],
+    caminho: "/configuracoes", titulo: "Configurações", icone: Settings, grupo: "gestao", fase: "F5c",
+    promessa: ["Tabela de frete por bairro e regra do atacado", "Promoções do site", "As taxas da maquininha já estão em Financeiro"],
   },
 ];
 

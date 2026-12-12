@@ -398,6 +398,68 @@ a.aviso { color: inherit; text-decoration: none; }
 .tabela-lancamentos .sai { color: var(--problema); font-weight: 600; }
 .tabela-lancamentos tr.cancelado td { color: var(--texto-suave); text-decoration: line-through; }
 
+/* ---------- Gráficos (F3) ---------- */
+.grafico { display: grid; gap: 10px; }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--texto-suave); }
+.legenda li { display: inline-flex; align-items: center; gap: 6px; }
+.legenda .amostra { width: 12px; height: 12px; border-radius: 3px; }
+.area-grafico { position: relative; min-height: 220px; border-radius: 8px; outline-offset: 4px; touch-action: pan-y; }
+.area-grafico svg { display: block; overflow: visible; }
+.area-grafico .grade { stroke: var(--linha); stroke-width: 1; }
+.area-grafico .eixo-base { stroke: var(--texto-suave); stroke-opacity: 0.5; stroke-width: 1; }
+.area-grafico .rotulo-eixo { fill: var(--texto-suave); font: 500 11px/1 var(--f-texto); font-variant-numeric: tabular-nums; }
+.area-grafico .realce { fill: var(--superficie-2); }
+.area-grafico .toque { fill: transparent; cursor: crosshair; }
+.dica {
+  position: absolute; top: 4px; transform: translateX(-50%); z-index: 2;
+  display: grid; gap: 4px; min-width: 170px; padding: 10px 12px;
+  border: 1px solid var(--linha); border-radius: 10px; background: var(--superficie); box-shadow: 0 6px 20px rgba(14, 12, 9, 0.14);
+  font-size: 13px; color: var(--texto-suave); pointer-events: none;
+}
+.dica-titulo { font-size: 12px; font-weight: 600; color: var(--texto-suave); }
+.dica-linha { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.dica-linha strong { color: var(--texto); font-variant-numeric: tabular-nums lining-nums; }
+.dica .chave { width: 12px; height: 2px; border-radius: 1px; }
+.ver-tabela summary { display: inline-flex; min-height: 32px; align-items: center; font-size: 13px; font-weight: 600; color: var(--destaque-texto); cursor: pointer; }
+.ver-tabela[open] summary { margin-bottom: 6px; }
+.tabela-simples { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tabela-simples th, .tabela-simples td { padding: 7px 8px; border-bottom: 1px solid var(--linha); text-align: left; }
+.tabela-simples th { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--texto-suave); font-weight: 600; }
+.barras-deitadas { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.barras-deitadas li { display: grid; gap: 4px; padding: 2px 4px; border-radius: 6px; }
+.barras-deitadas li:hover { background: var(--superficie-2); }
+.barra-cabeca { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 14px; }
+.barra-nome { font-weight: 600; }
+.barra-apoio { font-size: 12.5px; color: var(--texto-suave); }
+.barra-trilho { display: flex; align-items: center; gap: 8px; }
+.barra-trilho .barra { height: 12px; border-radius: 0 4px 4px 0; }
+.barra-valor { font-size: 13px; font-weight: 600; white-space: nowrap; }
+
+/* ---------- Despesas e financeiro (F3) ---------- */
+.tela-financeiro .cartao { margin-bottom: 14px; }
+.demonstrativo { width: 100%; border-collapse: collapse; font-size: 14px; }
+.demonstrativo th, .demonstrativo td { padding: 9px 8px; border-bottom: 1px solid var(--linha); text-align: left; }
+.demonstrativo thead th { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--texto-suave); font-weight: 600; }
+.demonstrativo td.direita, .demonstrativo th.direita { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+.demonstrativo tr.subtotal td { font-weight: 700; border-bottom-color: var(--texto-suave); }
+.demonstrativo tr.total td { font-weight: 700; font-size: 15px; border-bottom: 2px solid var(--texto); }
+.demonstrativo .menos { color: var(--texto-suave); }
+.demonstrativo tr.fora td { color: var(--texto-suave); font-size: 13px; }
+.taxas-campos { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 720px) { .taxas-campos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.campo-sufixo { display: flex; align-items: center; gap: 6px; }
+.campo-sufixo input { flex: 1; min-width: 0; }
+.cartao-conta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 0; border-top: 1px solid var(--linha); }
+.cartao-conta:first-child { border-top: 0; padding-top: 0; }
+.conta-info { flex: 1; min-width: 180px; }
+.cartao-conta strong { font-variant-numeric: tabular-nums lining-nums; }
+.selo.atrasada { color: var(--problema); }
+.selo.hoje { color: var(--atencao); }
+.entradas-estoque { display: grid; gap: 8px; padding: 12px; border-radius: 10px; background: var(--superficie-2); }
+.linha-entrada { display: grid; gap: 8px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 72px 44px; align-items: end; }
+.linha-entrada select, .linha-entrada input { width: 100%; min-height: var(--toque); padding: 8px 10px; border: 1px solid var(--linha); border-radius: 10px; background: var(--superficie); }
+@media (max-width: 520px) { .linha-entrada { grid-template-columns: 1fr 1fr; } }
+
 /* ---------- Romaneio (impressão) ---------- */
 .romaneio { max-width: 620px; padding: 24px; border: 1px solid var(--linha); border-radius: var(--raio); background: #fff; color: #111; }
 .romaneio header { display: flex; flex-direction: column; gap: 2px; padding-bottom: 12px; border-bottom: 2px solid #111; }
@@ -418,3 +480,10 @@ a.aviso { color: inherit; text-decoration: none; }
   .romaneio { border: 0; padding: 0; max-width: none; }
 }
 .linha-baixo .numero-estoque { display: inline-grid; place-items: center; min-width: 48px; }
+
+/* F3: ajustes de largura no celular */
+.dupla > * { min-width: 0; }
+.campo input[type="date"] { min-width: 0; max-width: 100%; }
+.demonstrativo th:first-child, .demonstrativo td:first-child { padding-left: 16px; min-width: 120px; }
+.demonstrativo th:last-child, .demonstrativo td:last-child { padding-right: 16px; }
+.tabela-lancamentos button.link { margin-top: 4px; font-size: 13px; }

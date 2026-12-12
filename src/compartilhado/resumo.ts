@@ -13,6 +13,11 @@ export interface NumerosDoMes {
   despesasCentavos: number;
   lancamentosDespesa: number;
   resultadoCentavos: number;
+  /** Vendas − custo das peças − taxas da maquininha − motoboy (F3). */
+  lucroBrutoCentavos: number;
+  margemBruta: number | null;
+  /** Peças vendidas sem custo informado: o lucro bruto aparece maior do que é. */
+  pecasSemCusto: number;
 }
 
 export interface EntregasPendentes {

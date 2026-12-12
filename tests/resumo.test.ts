@@ -5,6 +5,7 @@ import { fraseDoMes, type NumerosDoMes } from "../src/compartilhado/resumo";
 const zerado: NumerosDoMes = {
   vendidoCentavos: 0, pedidos: 0, pecas: 0, ticketCentavos: 0, recebidoCentavos: 0,
   aReceberCentavos: 0, pedidosSemPagamento: 0, despesasCentavos: 0, lancamentosDespesa: 0, resultadoCentavos: 0,
+  lucroBrutoCentavos: 0, margemBruta: null, pecasSemCusto: 0,
 };
 const semEntregas = { total: 0, separar: 0, caminho: 0 };
 

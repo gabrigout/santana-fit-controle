@@ -15,7 +15,7 @@ Junta num lugar só as vendas do site, do WhatsApp, da loja física e do Instagr
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?logo=cloudflare&logoColor=white)
 ![Cloudflare D1](https://img.shields.io/badge/Cloudflare-D1-f38020?logo=cloudflare&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-instalável-5a0fc8?logo=pwa&logoColor=white)
-![Status](https://img.shields.io/badge/status-F2%20·%20vendas%20e%20pedidos-c8a35a)
+![Status](https://img.shields.io/badge/status-F3%20·%20despesas%20e%20financeiro-c8a35a)
 
 <img src="docs/prints/computador-inicio.webp" alt="Início do painel no computador, com o resumo do mês e os seis números (dados de exemplo)" width="100%">
 
@@ -32,6 +32,15 @@ Este painel é o lugar único da loja. A dona abre no celular e, em poucos segun
 É um trabalho real para uma cliente e faz parte do meu portfólio.
 
 ## Recursos
+
+Despesas e financeiro (F3):
+
+- **Lucro de verdade**: lucro bruto = vendas − custo das peças − taxas da maquininha − motoboy. Lucro do mês e sobra no caixa, o mês linha a linha comparado ao anterior e avisos quando falta custo, taxa ou valor do motoboy.
+- **Taxas da maquininha** por forma de pagamento; cada venda guarda a taxa do dia.
+- **Despesas em poucos toques**, **contas a pagar** com vencimento e "atrasada", e a compra de mercadoria já dando **entrada no estoque**.
+- **Gráficos no Início**: vendas e despesas por dia, os 6 mais vendidos e como as clientes pagaram. SVG próprio, com legenda, dica ao tocar, teclado, tabela e cores validadas para daltonismo nos dois temas.
+
+<img src="docs/prints/computador-financeiro.webp" alt="Tela Financeiro no computador: lucro bruto, gráfico de vendas e despesas por dia e o mês linha a linha (dados de exemplo)" width="100%">
 
 Vendas e pedidos (F2):
 
@@ -64,16 +73,26 @@ Produtos e estoque (F1):
 
 Base (F0):
 
-- **Início com o mês num relance**: frase-resumo ("Em dezembro de 2026: R$ 323,24 vendidos em 3 pedidos…"), seletor de mês e seis números: vendido, recebido, a receber, despesas, resultado e entregas pendentes, com a comparação com o mês anterior.
+- **Início com o mês num relance**: frase-resumo ("Em dezembro de 2026: R$ 323,24 vendidos em 3 pedidos…"), seletor de mês e seis números: vendido, recebido (com o que falta receber), despesas, lucro bruto, resultado e entregas pendentes, com a comparação com o mês anterior.
 - **Celular primeiro**: barra de navegação no pé da tela, botão "Vender" no centro, toques de 44 px, campos de 16 px. No computador vira menu lateral.
 - **Identidade da marca**: preto, dourado champanhe e off-white, Cormorant Garamond e Montserrat, iguais ao site. Tema claro e escuro, seguindo o celular.
 - **Instalável como app** (PWA), com ícone na tela inicial.
 - **Login por e-mail** com o Cloudflare Access, conferido de novo pelo próprio painel.
 - **Banco completo** desde o início: produtos e variações, movimentos de estoque, pedidos, pagamentos, entregas, despesas, trocas, promoções, auditoria e os 89 bairros atendidos.
 
-A caminho: fotos pelo celular, o site lendo o catálogo do painel, venda em menos de 30 segundos, pedidos e entregas, despesas e o mapa de vendas da Grande Belém (veja o [Roteiro](#roteiro)).
+A caminho: fotos pelo celular, o site lendo o catálogo do painel no ar, pedidos do site entrando sozinhos e o mapa de vendas da Grande Belém (veja o [Roteiro](#roteiro)).
 
 ## Telas
+
+| Início com gráficos | Dica do gráfico | Tema escuro |
+|---|---|---|
+| <img src="docs/prints/celular-inicio.webp" alt="Início com lucro bruto, gráfico por dia, mais vendidos e formas de pagamento"> | <img src="docs/prints/celular-grafico.webp" alt="Gráfico de vendas e despesas por dia com a dica do dia tocado"> | <img src="docs/prints/celular-grafico-escuro.webp" alt="Gráfico no tema escuro"> |
+
+| Financeiro | Nova despesa | Contas a pagar |
+|---|---|---|
+| <img src="docs/prints/celular-financeiro.webp" alt="Financeiro no celular"> | <img src="docs/prints/celular-despesas.webp" alt="Nova despesa: compra de mercadoria com entrada no estoque"> | <img src="docs/prints/celular-contas.webp" alt="Contas a pagar com atrasada e vence em"> |
+
+<img src="docs/prints/computador-despesas.webp" alt="Despesas no computador" width="100%">
 
 | Lançar venda | Pedidos | Romaneio |
 |---|---|---|
@@ -97,9 +116,9 @@ A caminho: fotos pelo celular, o site lendo o catálogo do painel, venda em meno
 
 <img src="docs/prints/computador-estoque.webp" alt="Estoque no computador" width="100%">
 
-| Início no celular | Tema escuro | Ainda sem lançamentos |
+| Pedidos no Início | Tema escuro | Ainda sem lançamentos |
 |---|---|---|
-| <img src="docs/prints/celular-inicio.webp" alt="Início no celular, tema claro"> | <img src="docs/prints/celular-inicio-escuro.webp" alt="Início no celular, tema escuro"> | <img src="docs/prints/celular-vazio.webp" alt="Início sem lançamentos, com a frase que diz o que fazer"> |
+| <img src="docs/prints/celular-inicio-pedidos.webp" alt="Pedidos em andamento no Início"> | <img src="docs/prints/celular-inicio-escuro.webp" alt="Início no celular, tema escuro"> | <img src="docs/prints/celular-vazio.webp" alt="Início sem lançamentos, com a frase que diz o que fazer"> |
 
 | Menu no celular | Tela que ainda vai chegar | Computador, tema escuro |
 |---|---|---|
@@ -188,7 +207,7 @@ As migrations do D1 são aplicadas em todo deploy. O passo a passo (deploy, Acce
 
 ## Mapa de vendas
 
-Planejado junto com a F3: mapa da Grande Belém (Belém, Icoaraci, Outeiro, Mosqueiro, Ananindeua, Marituba e Benevides) com os bairros pintados por faixa de frete, vendas por bairro e a rota do dia. Será feito com [MapLibre GL JS](https://maplibre.org) e um recorte do mapa [Protomaps](https://protomaps.com) servido pelo próprio painel, sem chave paga.
+Fase M1 (depois de ligar o R2): mapa da Grande Belém (Belém, Icoaraci, Outeiro, Mosqueiro, Ananindeua, Marituba e Benevides) com os bairros pintados por faixa de frete, vendas por bairro e a rota do dia. Será feito com [MapLibre GL JS](https://maplibre.org) e um recorte do mapa [Protomaps](https://protomaps.com) servido pelo próprio painel, sem chave paga.
 
 Os 89 bairros, com distância e frete desde a loja, já estão em [`data/bairros-grande-belem.json`](data/bairros-grande-belem.json) e no banco. Centro de cada bairro pelo OpenStreetMap (Nominatim) e distância de carro pelo OSRM. Dados de mapa © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
@@ -203,7 +222,8 @@ Análise sempre por bairro, sem expor clientes.
 - [x] **F5b · Site**: aviso do topo, pausar a loja, dados da loja, depoimentos, regra de cartão e atacado, demonstração
 - [ ] **F5c · Frete e promoções**
 - [x] **F2 · Vendas, pedidos e clientes**: venda de balcão em 2 toques, status, romaneio, WhatsApp da cliente, entregas, lançamentos
-- [ ] **F3 · Despesas, financeiro e mapa**: lucro bruto, gráfico do mês, mapa por faixa de frete
+- [x] **F3 · Despesas e financeiro**: despesas, contas a pagar, taxas da maquininha, lucro bruto, gráficos do mês
+- [ ] **M1 · Mapa de vendas**: bairros por faixa de frete e vendas por bairro (precisa do R2)
 - [ ] **F4 · Site → painel**: pedidos do site entrando sozinhos e baixando o estoque
 - [ ] **F6 · Relatórios e extras**: CSV, produtos parados, trocas, backups, anexos
 

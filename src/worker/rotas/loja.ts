@@ -6,6 +6,7 @@ import { z, type ZodType } from "zod";
 import { auditar, criarComAuditoria, gravarComAuditoria, ID_RECEM_CRIADO, type LinhaAuditoria } from "../auditoria";
 import { gravarMudancaSite, lerConfigSite, type MudancaSite } from "../config-site";
 import type { Contexto } from "../tipos";
+import { desfazerFinanceiro } from "./financeiro";
 import { gerarId, nomeVariacao, type Categoria, type Movimento, type ProdutoDetalhe, type ProdutoResumo, type Variacao } from "../../compartilhado/produtos";
 import type { ErroApi } from "../../compartilhado/tipos";
 
@@ -451,8 +452,12 @@ loja.post("/desfazer/:id", async (c) => {
     case "entrega.alterou":
       mudancas.push(db.prepare("UPDATE entregas SET motoboy = ?, custo_motoboy_centavos = ? WHERE pedido_id = ?").bind(antes.motoboy ?? null, antes.custo_motoboy_centavos ?? null, Number(alvo)));
       break;
-    default:
-      return erro(c, 400, "Esta mudança não pode ser desfeita.");
+    default: {
+      const financeiras = await desfazerFinanceiro(db, linha, usuario);
+      if (financeiras === null) return erro(c, 400, "Esta mudança não pode ser desfeita.");
+      if (typeof financeiras === "string") return erro(c, 409, financeiras);
+      mudancas.push(...financeiras);
+    }
   }
 
   mudancas.push(db.prepare(`UPDATE auditoria SET desfeito_em = ${AGORA} WHERE id = ?`).bind(id));
