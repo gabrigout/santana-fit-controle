@@ -120,9 +120,12 @@ No `wrangler dev`, o login é simulado com o e-mail de `.dev.vars`. Isso só fun
 
 ## Deploy
 
-O deploy é pelo Git: o Workers Builds da Cloudflare acompanha a `main` e, a cada push, roda `npm run build` e `npm run deploy`. No primeiro deploy, o banco D1 é criado sozinho; as migrations são aplicadas em seguida.
+Duas formas, que publicam o mesmo painel e usam o mesmo banco:
 
-O passo a passo de configuração (Workers Builds, Access, usuários e backup) está em [docs/cloudflare.md](docs/cloudflare.md).
+- **Pelo Git** (Workers Builds): a Cloudflare acompanha a `main` e, a cada merge, roda `npm run build` e `npm run deploy`.
+- **Direto**: `npm run deploy:direto`, com um token da Cloudflare. Os arquivos do app vão embutidos no Worker.
+
+As migrations do D1 são aplicadas em todo deploy. O passo a passo (deploy, Access, usuários e backup) está em [docs/cloudflare.md](docs/cloudflare.md).
 
 ## Segurança e privacidade
 

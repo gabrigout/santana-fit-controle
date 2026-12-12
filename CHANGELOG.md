@@ -3,7 +3,16 @@
 Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem as fases do [Roteiro](README.md#roteiro).
 
-## [Não lançado] - F0 · Base
+## [Não lançado]
+
+### Adicionado
+- Deploy direto (`npm run deploy:direto`), com os arquivos do app embutidos no Worker (`wrangler.direto.jsonc`), para publicar sem o Workers Builds.
+
+### Alterado
+- Login ligado à equipe `santanafit.cloudflareaccess.com` e à aplicação "Santana Fit · Painel" do Access (`ACCESS_EQUIPE` e `ACCESS_AUD`).
+- `workers_dev` explícito nas duas configurações; sem URLs de teste no deploy direto.
+
+## [0.1.0] - 2026-12-02 - F0 · Base
 
 ### Adicionado
 - Worker do painel em TypeScript com Hono e Zod, servindo a API (`/api/eu`, `/api/meses`, `/api/resumo`) e o app.

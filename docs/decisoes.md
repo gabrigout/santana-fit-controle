@@ -37,3 +37,6 @@ MapLibre deixa pintar o mapa com a paleta da marca, nos temas claro e escuro. O 
 
 ### 11. Vitest 4.0 (F0)
 O Vitest 4.1 dispara um erro interno do npm 10 (`Cannot read properties of null (reading 'edgesOut')`) ao montar as dependências. A 4.0 funciona e foi fixada até o npm corrigir.
+
+### 12. Deploy direto com os arquivos embutidos (F0)
+O envio de *assets* do wrangler usa uma chave temporária no cabeçalho `Authorization`, e o proxy do ambiente onde o painel foi criado troca esse cabeçalho pelo token da conta, o que faz o envio falhar. A saída foi uma segunda entrada (`src/worker/embutido/entrada.ts` + `wrangler.direto.jsonc`) que embute os arquivos do app no código do Worker e entrega o mesmo `index.ts` com um `ASSETS` próprio. São 271 KB, bem abaixo do limite do Worker. O deploy pelo Git continua sendo o caminho normal.
