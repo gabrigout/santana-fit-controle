@@ -139,3 +139,10 @@ Assim o estoque nunca baixa duas vezes, sem trava e sem tabela extra.
 - "Parado" = tem peça (ou ainda não foi contado) e a última venda, ou o cadastro se nunca vendeu, passou do prazo. Enquanto o estoque real não for informado, produto sem contagem aparece como "estoque não contado".
 - CSV em português para planilha: `;` como separador, vírgula decimal, BOM UTF-8. Texto que o Excel leria como fórmula ganha uma aspa na frente.
 - Ficam para as próximas partes da F6: trocas e devoluções, backup e anexos (anexos precisam do R2).
+
+### 34. Mapa de vendas leve (M1)
+- Em vez de mapa de ruas (MapLibre + Protomaps, que pedem R2), o mapa é um SVG: cada bairro vira um ponto na posição do seu centro (projeção simples com o norte em cima). Zero custo, zero chave, funciona sem rede de tiles.
+- Cor = faixa do frete do bairro (até R$ 5, 5 a 10, 10 a 15, acima de 15, "a combinar" tracejado); tamanho = entregas no mês. Nunca só cor: há legenda, rótulos e uma tabela alternativa.
+- Só entram entregas (`entrega_tipo = 'entrega'`) de pedidos válidos. A resposta traz só bairro, região e totais: sem cliente (LGPD: análise por bairro, nunca por pessoa).
+- Pedido antigo sem `bairro_id` é ligado ao bairro por nome e região.
+- O mapa de ruas e a rota do dia continuam como melhoria futura.

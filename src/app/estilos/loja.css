@@ -539,3 +539,27 @@ a.aviso { color: inherit; text-decoration: none; }
 .ranking-barra { height: 8px; margin-top: 6px; border-radius: 4px; background: color-mix(in srgb, currentColor 10%, transparent); overflow: hidden; }
 .ranking-barra span { display: block; height: 100%; border-radius: 4px; background: var(--serie-vendas, var(--sf-dourado, #c8a35a)); }
 .tela-relatorios .linha-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Mapa de vendas (M1) */
+.legenda-mapa { display: grid; gap: 6px; margin-bottom: 10px; }
+.amostra-mapa { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 6px; vertical-align: -2px; }
+.m-f1 { fill: var(--mapa-1); background: var(--mapa-1); }
+.m-f2 { fill: var(--mapa-2); background: var(--mapa-2); }
+.m-f3 { fill: var(--mapa-3); background: var(--mapa-3); }
+.m-f4 { fill: var(--mapa-4); background: var(--mapa-4); }
+.m-fcombinar { fill: none; background: transparent; border: 1.5px dashed var(--texto-suave); }
+.mapa-caixa { width: 100%; overflow: hidden; border-radius: 12px; background: var(--superficie-2); }
+.mapa-caixa svg { display: block; }
+.mapa-bairro { cursor: pointer; outline: none; }
+.mapa-bairro .alvo { fill: transparent; }
+.mapa-bairro .ponto { stroke: var(--superficie); stroke-width: 2; }
+.mapa-bairro .ponto.m-fcombinar { stroke: var(--texto-suave); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.mapa-bairro:hover .ponto, .mapa-bairro:focus-visible .ponto { stroke: var(--texto); }
+.mapa-bairro.ativo .ponto { stroke: var(--texto); stroke-width: 3; }
+.mapa-rotulo { fill: var(--texto); font-size: 11px; font-weight: 600; paint-order: stroke; stroke: var(--superficie-2); stroke-width: 3px; pointer-events: none; }
+.mapa-loja rect { fill: var(--texto); stroke: var(--superficie-2); stroke-width: 2; }
+.mapa-loja text { fill: var(--texto); font-size: 11px; font-weight: 700; paint-order: stroke; stroke: var(--superficie-2); stroke-width: 3px; }
+.detalhe-mapa { display: grid; gap: 2px; margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--superficie-2); }
+.tabela-mapa { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabela-mapa th, .tabela-mapa td { padding: 8px 6px; text-align: left; border-top: 1px solid var(--linha); }
+.tabela-mapa .num { text-align: right; white-space: nowrap; }
