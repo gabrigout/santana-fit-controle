@@ -1,7 +1,7 @@
 // Relatórios do mês: o que mais vende, o que está parado, como a cliente paga e para onde vai.
 // Só por produto, forma de pagamento, origem e bairro. Nunca por pessoa (LGPD).
 import { useState } from "preact/hooks";
-import { Download, PackageX, Trophy } from "lucide-preact";
+import { Download, PackageX, Repeat2, Trophy } from "lucide-preact";
 import { useDados } from "../usarDados";
 import { link } from "../navegacao";
 import { Cabecalho, Carregando, Escolhas, ErroComBotao, SeletorMes } from "../componentes/Comuns";
@@ -9,6 +9,7 @@ import { CartaoNumero } from "../componentes/CartaoNumero";
 import { EstadoVazio } from "../componentes/EstadoVazio";
 import { formatarReal } from "../../compartilhado/dinheiro";
 import { diaEMes, mesAtualBelem } from "../../compartilhado/datas";
+import { NOME_TROCA, type Troca } from "../../compartilhado/trocas";
 import type { MesDisponivel } from "../../compartilhado/tipos";
 
 interface Dados {
@@ -61,6 +62,7 @@ export function Relatorios() {
   const [dias, setDias] = useState<"30" | "60" | "90">("60");
   const { dados: meses } = useDados<MesDisponivel[]>("/api/meses");
   const { dados: r, erro, recarregar } = useDados<Dados>(`/api/relatorios?mes=${mes}&dias=${dias}`);
+  const { dados: tr } = useDados<{ trocas: Troca[]; totais: { quantidade: number; devolvido_centavos: number; credito_centavos: number; diferenca_centavos: number } }>(`/api/trocas?mes=${mes}`);
 
   return (
     <div class="tela-relatorios">
@@ -105,6 +107,29 @@ export function Relatorios() {
               <Ranking
                 linhas={r.por_bairro.map((p) => ({ chave: `${p.regiao}-${p.bairro}`, rotulo: p.bairro, apoio: `${p.regiao ? `${p.regiao} · ` : ""}${plural(p.pedidos, "pedido", "pedidos")} · ${formatarReal(p.total)}`, valor: p.pedidos }))}
               />
+            )}
+          </Bloco>
+
+          <Bloco titulo="Trocas e devoluções" icone={Repeat2}>
+            {!tr || tr.totais.quantidade === 0 ? (
+              <p class="linha-apoio">Nenhuma troca ou devolução em {r.nomeMes}.</p>
+            ) : (
+              <>
+                <p class="linha-apoio numero">
+                  {plural(tr.totais.quantidade, "registro", "registros")} · devolvido {formatarReal(tr.totais.devolvido_centavos)} · crédito {formatarReal(tr.totais.credito_centavos)} · diferença das trocas {formatarReal(tr.totais.diferenca_centavos)}
+                </p>
+                <ul class="lista-bairros">
+                  {tr.trocas.slice(0, 10).map((t) => (
+                    <li key={t.id} class="linha-bairro">
+                      <div class="bairro-nome">
+                        <a href={link(`/pedidos/${t.pedido_id}`)}><strong>{NOME_TROCA[t.tipo]} · {t.order_nsu}</strong></a>
+                        <small>{t.motivo}</small>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <p class="linha-apoio">As vendas acima não descontam as devoluções: elas aparecem aqui à parte.</p>
+              </>
             )}
           </Bloco>
 

@@ -1,11 +1,12 @@
 // Um pedido: itens, valores, cliente, entrega, pagamento, histórico e ações.
 import { useState } from "preact/hooks";
-import { ArrowLeft, MapPin, MessageCircle, Printer, XCircle } from "lucide-preact";
+import { ArrowLeft, MapPin, MessageCircle, Printer, Repeat2, XCircle } from "lucide-preact";
 import { enviar } from "../api";
 import { avisarErro, avisarSalvo } from "../avisos";
 import { useDados } from "../usarDados";
 import { link } from "../navegacao";
 import { Cabecalho, Carregando, ErroComBotao } from "../componentes/Comuns";
+import { FormTroca, TrocasDoPedido } from "../componentes/FormTroca";
 import { linkWhatsapp, mudarStatus } from "../componentes/CartaoPedido";
 import { formatarReal } from "../../compartilhado/dinheiro";
 import { dataHoraBelem, diaEMes } from "../../compartilhado/datas";
@@ -17,6 +18,7 @@ const ACOES: Record<string, string> = {
   "pedido.criou": "Pedido lançado",
   "pedido.alterou": "Situação mudou",
   "pedido.cancelou": "Pedido cancelado",
+  "troca.criou": "Troca ou devolução registrada",
   "entrega.alterou": "Entrega atualizada",
   "site.pedido_criado": "Cliente fez o pedido no site",
   "site.pedido_pago": "Pago no site",
@@ -36,6 +38,8 @@ export function Pedido({ id }: { id: number }) {
   const [cancelando, setCancelando] = useState(false);
   const [motivo, setMotivo] = useState("");
   const [custo, setCusto] = useState<string | null>(null);
+  const [trocando, setTrocando] = useState(false);
+  const [versaoTrocas, setVersaoTrocas] = useState(0);
 
   async function acao(metodo: "POST" | "PATCH", caminho: string, corpo: unknown) {
     try {
@@ -150,6 +154,17 @@ export function Pedido({ id }: { id: number }) {
               ))}
             </ul>
           </section>
+
+          <TrocasDoPedido pedidoId={p.id} versao={versaoTrocas} />
+          {p.status_logistica !== "cancelado" && p.status_pagamento === "pago" && (
+            trocando ? (
+              <FormTroca pedidoId={p.id} aoFechar={() => setTrocando(false)} aoSalvar={() => { setTrocando(false); setVersaoTrocas((v) => v + 1); recarregar(); }} />
+            ) : (
+              <div class="linha-acoes">
+                <button type="button" class="botao contorno" onClick={() => setTrocando(true)}><Repeat2 size={18} aria-hidden /> Troca ou devolução</button>
+              </div>
+            )
+          )}
 
           {p.status_logistica !== "cancelado" && (
             cancelando ? (
