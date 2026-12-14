@@ -16,6 +16,7 @@ export type AcaoAuditada =
   | "pedido.criou"
   | "pedido.alterou"
   | "pedido.cancelou"
+  | "troca.criou"
   | "cliente.criou"
   | "cliente.alterou"
   | "entrega.alterou"

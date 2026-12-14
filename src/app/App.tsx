@@ -87,7 +87,7 @@ export function App() {
       <main id="conteudo" class="conteudo">
         <AvisoConexao />
         <Tela caminho={caminho} usuario={usuario} />
-        <footer class="rodape">Santana Fit · Controle da loja · versão 0.11</footer>
+        <footer class="rodape">Santana Fit · Controle da loja · versão 0.12</footer>
       </main>
       <BarraInferior caminho={caminhoDoMenu(caminho)} />
       <AvisoFlutuante />

@@ -3,6 +3,16 @@
 Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem as fases do [Roteiro](README.md#roteiro).
 
+## [Não lançado] - F6b · Trocas e devoluções
+
+### Adicionado
+- No pedido pago, o botão **Troca ou devolução**: escolhe as peças que voltam (até o que foi vendido), o tipo (devolver, trocar ou crédito na loja), o motivo e, na troca, a peça nova. A tela já mostra a diferença: "A cliente paga R$ 15,00", "Sobram R$ 10,00 para a cliente" ou "Devolver R$ 50,00".
+- O estoque se ajusta sozinho pelos movimentos (`troca` e `devolucao`). Peça com defeito pode ficar de fora da prateleira.
+- Nada se apaga: o pedido continua como foi vendido e a troca aparece num cartão "Trocas e devoluções" no pedido, com auditoria (`troca.criou`).
+- Relatórios ganha o bloco **Trocas e devoluções** do mês (devolvido, crédito e diferença das trocas).
+- `GET/POST /api/pedidos/:id/trocas` e `GET /api/trocas?mes=`. 10 testes novos (187 no total).
+- Fica de fora: desfazer pela auditoria (para corrigir, registre outra troca) e abater o crédito numa venda futura.
+
 ## [Não lançado] - Estoque fictício
 
 ### Adicionado

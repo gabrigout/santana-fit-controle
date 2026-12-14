@@ -146,3 +146,11 @@ Assim o estoque nunca baixa duas vezes, sem trava e sem tabela extra.
 - Só entram entregas (`entrega_tipo = 'entrega'`) de pedidos válidos. A resposta traz só bairro, região e totais: sem cliente (LGPD: análise por bairro, nunca por pessoa).
 - Pedido antigo sem `bairro_id` é ligado ao bairro por nome e região.
 - O mapa de ruas e a rota do dia continuam como melhoria futura.
+
+### 35. Trocas, devoluções e crédito (F6b)
+- Só pedido **pago e não cancelado** tem troca. Cada peça só volta até a quantidade vendida menos o que já voltou (várias trocas no mesmo pedido somam).
+- Valor: devolução e crédito = o que a cliente pagou pelas peças que voltam (preço do item no pedido). Troca = preço de tabela (varejo) da peça nova menos o que voltou; positivo a cliente paga, negativo sobra para ela.
+- Estoque pelos movimentos `devolucao`/`troca`, ligados ao pedido, de modo que cancelar o pedido depois devolve só o que ainda estava fora. Peça com defeito (`repor: false`) não volta ao estoque.
+- As vendas e o lucro do mês **não são alterados**: a devolução aparece à parte no Relatórios. Assim o número que a dona já conhece não muda sozinho; o ajuste do caixa é decisão dela.
+- Sem "Desfazer" na auditoria: a troca mexe em estoque, caixa e cliente ao mesmo tempo. Para corrigir, registra-se outra troca (nada é apagado).
+- O crédito na loja fica só registrado; abater numa venda futura é uma melhoria para depois.
