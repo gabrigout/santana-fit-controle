@@ -3,6 +3,11 @@
 Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem as fases do [Roteiro](README.md#roteiro).
 
+## [Não lançado] - Estoque fictício
+
+### Adicionado
+- `scripts/estoque-ficticio.mjs` gera `scripts/estoque-ficticio.sql`: os 13 produtos de exemplo do site com estoque de exemplo (18 variações, 101 peças, ids `exemplo-...`, movimentos "Estoque de exemplo"). Custo fica em branco. Aplicado na produção a pedido da dona, para o painel e o site terem o que mostrar.
+
 ## [Não lançado] - F6a · Relatórios
 
 ### Adicionado
