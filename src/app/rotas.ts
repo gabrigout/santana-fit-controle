@@ -27,10 +27,7 @@ export const ROTAS: Rota[] = [
   { caminho: "/financeiro", titulo: "Financeiro", icone: Wallet, grupo: "gestao" },
   { caminho: "/despesas", titulo: "Despesas", icone: ReceiptText, grupo: "gestao" },
   { caminho: "/lancamentos", titulo: "Lançamentos", icone: Banknote, grupo: "gestao" },
-  {
-    caminho: "/mapa", titulo: "Mapa de vendas", icone: MapIcon, grupo: "gestao", fase: "M1",
-    promessa: ["Bairros da Grande Belém pintados por faixa de frete", "Vendas por bairro, sem expor clientes", "Rota do dia para o motoboy"],
-  },
+  { caminho: "/mapa", titulo: "Mapa de vendas", icone: MapIcon, grupo: "gestao" },
   { caminho: "/site", titulo: "Site da loja", icone: Globe, grupo: "gestao" },
   {
     caminho: "/relatorios", titulo: "Relatórios", icone: ChartColumn, grupo: "gestao" },

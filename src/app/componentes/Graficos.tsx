@@ -9,7 +9,7 @@ import { formatarReal } from "../../compartilhado/dinheiro";
 import { diasComRotulo, nomeDoDia, passoRedondo, rotuloReais, topoDoEixo } from "../../compartilhado/eixo";
 import type { DiaFinanceiro } from "../../compartilhado/financeiro";
 
-function useLargura<T extends HTMLElement>() {
+export function useLargura<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const [largura, setLargura] = useState(0);
   useEffect(() => {

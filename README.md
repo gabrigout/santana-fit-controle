@@ -15,7 +15,7 @@ Junta num lugar só as vendas do site, do WhatsApp, da loja física e do Instagr
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?logo=cloudflare&logoColor=white)
 ![Cloudflare D1](https://img.shields.io/badge/Cloudflare-D1-f38020?logo=cloudflare&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-instalável-5a0fc8?logo=pwa&logoColor=white)
-![Status](https://img.shields.io/badge/status-F6a%20·%20relat%C3%B3rios-c8a35a)
+![Status](https://img.shields.io/badge/status-M1%20·%20mapa%20de%20vendas-c8a35a)
 
 <img src="docs/prints/computador-inicio.webp" alt="Início do painel no computador, com o resumo do mês e os seis números (dados de exemplo)" width="100%">
 
@@ -32,6 +32,8 @@ Este painel é o lugar único da loja. A dona abre no celular e, em poucos segun
 É um trabalho real para uma cliente e faz parte do meu portfólio.
 
 ## Recursos
+
+Mapa de vendas (M1): ![Mapa no celular](docs/prints/celular-mapa.webp) ![Mapa no computador](docs/prints/computador-mapa.webp)
 
 Relatórios (F6a):
 
@@ -255,7 +257,7 @@ As migrations do D1 são aplicadas em todo deploy. O passo a passo (deploy, Acce
 
 ## Mapa de vendas
 
-Fase M1 (depois de ligar o R2): mapa da Grande Belém (Belém, Icoaraci, Outeiro, Mosqueiro, Ananindeua, Marituba e Benevides) com os bairros pintados por faixa de frete, vendas por bairro e a rota do dia. Será feito com [MapLibre GL JS](https://maplibre.org) e um recorte do mapa [Protomaps](https://protomaps.com) servido pelo próprio painel, sem chave paga.
+Fase M1 ✔ (versão leve, sem servidor de mapa e sem R2): mapa da Grande Belém desenhado em SVG com o centro de cada bairro, pintado pela faixa de frete e dimensionado pelas entregas do mês, filtro por região e tabela alternativa. Ficam para depois o mapa de ruas (abaixo) e a rota do dia. Plano original: mapa da Grande Belém (Belém, Icoaraci, Outeiro, Mosqueiro, Ananindeua, Marituba e Benevides) com os bairros pintados por faixa de frete, vendas por bairro e a rota do dia. Será feito com [MapLibre GL JS](https://maplibre.org) e um recorte do mapa [Protomaps](https://protomaps.com) servido pelo próprio painel, sem chave paga.
 
 Os 89 bairros, com distância e frete desde a loja, já estão em [`data/bairros-grande-belem.json`](data/bairros-grande-belem.json) e no banco. Centro de cada bairro pelo OpenStreetMap (Nominatim) e distância de carro pelo OSRM. Dados de mapa © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
@@ -271,7 +273,7 @@ Análise sempre por bairro, sem expor clientes.
 - [ ] **F5c · Frete, equipe e promoções**: frete por bairro, regra do frete, equipe e promoções no painel ✔; falta o checkout do site aplicar as promoções
 - [x] **F2 · Vendas, pedidos e clientes**: venda de balcão em 2 toques, status, romaneio, WhatsApp da cliente, entregas, lançamentos
 - [x] **F3 · Despesas e financeiro**: despesas, contas a pagar, taxas da maquininha, lucro bruto, gráficos do mês
-- [ ] **M1 · Mapa de vendas**: bairros por faixa de frete e vendas por bairro (precisa do R2)
+- [x] **M1 · Mapa de vendas**: bairros por faixa de frete e entregas por bairro ✔; falta a rota do dia do motoboy
 - [x] **F4 · Site → painel**: pedidos, pagamento, estorno e não concluídos chegam sozinhos (o webhook da InfinitePay fica ligado só depois de um teste com pagamento real)
 - [ ] **F6 · Relatórios e extras**: relatórios, produtos parados e CSV ✔ (F6a); faltam trocas e devoluções, backups e anexos
 

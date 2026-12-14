@@ -8,6 +8,15 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 ### Adicionado
 - `scripts/estoque-ficticio.mjs` gera `scripts/estoque-ficticio.sql`: os 13 produtos de exemplo do site com estoque de exemplo (18 variações, 101 peças, ids `exemplo-...`, movimentos "Estoque de exemplo"). Custo fica em branco. Aplicado na produção a pedido da dona, para o painel e o site terem o que mostrar.
 
+## [Não lançado] - M1 · Mapa de vendas
+
+### Adicionado
+- **Mapa de vendas** deixa de ser "em breve": cada bairro da Grande Belém é um ponto na posição real, colorido pela faixa de frete e com tamanho pelas entregas do mês. Filtro por região, escolha do mês, cartão de detalhe, marcador da loja e tabela alternativa ("Ver em tabela").
+- `GET /api/mapa?mes=AAAA-MM`: só entregas válidas do mês, agrupadas por bairro, sem nenhum dado de cliente.
+- Não precisa de R2 nem de servidor de mapa: usa a latitude e longitude dos bairros que já estão no banco.
+- 9 testes novos (177 no total).
+- Fica de fora: a rota do dia para o motoboy.
+
 ## [Não lançado] - F6a · Relatórios
 
 ### Adicionado
